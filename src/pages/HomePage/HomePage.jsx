@@ -99,6 +99,14 @@ const RUSSIAN_TITLES = {
   33352: 'Вайолет Эвергарден',
   52991: 'Провожающая в последний путь Фрирен',
 }
+const RUSSIAN_SYNOPSIS = {
+  28851: 'Повзрослев, Сёя пытается загладить ошибки прошлого и заново научиться слышать тех, кто рядом.',
+  32281: 'Таки и Мицуха неожиданно начинают меняться телами. Их странная связь превращается в поиски, которые пересекают расстояние и время.',
+  33352: 'Вайолет пишет письма, помогая людям выразить чувства, и пытается понять последние слова человека, которого любила.',
+  52299: 'Слабейший охотник Сон Джину получает шанс становиться сильнее после каждого испытания.',
+  52991: 'После победы над Королём демонов Фрирен отправляется в новое путешествие и учится понимать людей, с которыми провела годы.',
+  57334: 'Момо верит в призраков, а Окарун — в пришельцев. После спора о сверхъестественном их ждёт череда невероятных встреч.',
+}
 
 function normalizeAnime(anime, index) {
   const genres = (anime.genres || []).map((genre) => GENRE_LABELS[genre.name] || genre.name)
@@ -117,7 +125,7 @@ function normalizeAnime(anime, index) {
     art: ART_STYLES[index % ART_STYLES.length],
     artLabel: ART_LABELS[index % ART_LABELS.length],
     image: anime.images?.webp?.large_image_url || anime.images?.jpg?.large_image_url || anime.images?.jpg?.image_url,
-    synopsis: anime.synopsis || 'Описание для этой истории пока не добавлено.',
+    synopsis: RUSSIAN_SYNOPSIS[anime.mal_id] || (/\p{Script=Cyrillic}/u.test(anime.synopsis || '') ? anime.synopsis : ''),
   }
 }
 
@@ -338,7 +346,7 @@ const HomePage = () => {
             <p className={styles.heroLabel}>МИР, КОТОРЫЙ ХОЧЕТСЯ ПОМНИТЬ</p>
             <h1 id="hero-title">{featuredAnime.title}</h1>
             <div className={styles.heroMeta}><span>{featuredAnime.year}</span><i /><span>{featuredAnime.genre}</span><i /><span>{featuredAnime.episodes}</span><span className={styles.heroRating}><StarIcon filled size={13} /> {featuredAnime.rating}</span></div>
-            <p className={styles.heroDescription}>{featuredAnime.synopsis}</p>
+            {featuredAnime.synopsis && <p className={styles.heroDescription}>{featuredAnime.synopsis}</p>}
             <div className={styles.heroActions}>
               <button className={styles.primaryButton} onClick={() => navigate(`/anime/${featuredAnime.id}`)}><PlayIcon /> Подробнее</button>
               <button className={styles.secondaryButton} onClick={scrollToCatalog}>Открыть каталог <span>↗</span></button>
