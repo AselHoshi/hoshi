@@ -14,13 +14,10 @@
   overflow: hidden;
   color: var(--ink);
   background:
-    radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--teal) 28%, transparent), transparent 34rem),
-    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--mint) 14%, transparent), transparent 30rem),
-    radial-gradient(ellipse at 0% 100%, color-mix(in srgb, var(--mint) 15%, transparent), transparent 35rem),
-    radial-gradient(ellipse at 100% 100%, color-mix(in srgb, var(--pale-mint) 12%, transparent), transparent 31rem),
-    radial-gradient(ellipse at 17% 22%, rgba(27, 77, 143, .22), transparent 36rem),
-    radial-gradient(ellipse at 93% 66%, rgba(22, 71, 134, .16), transparent 32rem),
-    #071326;
+    radial-gradient(ellipse at 9% 5%, color-mix(in srgb, var(--teal) 20%, transparent), transparent 42rem),
+    radial-gradient(ellipse at 94% 76%, color-mix(in srgb, var(--mint) 9%, transparent), transparent 44rem),
+    radial-gradient(ellipse at 53% 43%, color-mix(in srgb, var(--pale-mint) 4%, transparent), transparent 49rem),
+    linear-gradient(145deg, #081923 0%, #0b202b 48%, #071722 100%);
   font-family: 'DM Sans', sans-serif;
 }
 
@@ -30,7 +27,7 @@
   inset: 0;
   pointer-events: none;
   content: '';
-  opacity: .58;
+  opacity: .38;
   background-image:
     radial-gradient(1px 1px at 8% 8%, #e9f7ff 98%, transparent),
     radial-gradient(1px 1px at 28% 17%, #b7dfff 98%, transparent),
@@ -54,7 +51,7 @@
   inset: 0;
   pointer-events: none;
   content: '';
-  opacity: .72;
+  opacity: .43;
   background-image:
     radial-gradient(circle at 0 0, transparent 0 27px, color-mix(in srgb, var(--pale-mint) 27%, transparent) 28px 29px, transparent 30px 49px, color-mix(in srgb, var(--mint) 20%, transparent) 50px 51px, transparent 52px 71px, color-mix(in srgb, var(--teal) 20%, transparent) 72px 73px, transparent 74px 100%),
     radial-gradient(circle at 100% 0, transparent 0 27px, color-mix(in srgb, var(--pale-mint) 27%, transparent) 28px 29px, transparent 30px 49px, color-mix(in srgb, var(--mint) 20%, transparent) 50px 51px, transparent 52px 71px, color-mix(in srgb, var(--teal) 20%, transparent) 72px 73px, transparent 74px 100%),
@@ -71,8 +68,8 @@
   height: 38rem;
   border-radius: 50%;
   pointer-events: none;
-  background: rgba(24, 98, 172, .1);
-  filter: blur(100px);
+  background: rgba(30, 220, 139, .075);
+  filter: blur(125px);
 }
 
 .header, .content { position: relative; z-index: 1; }
