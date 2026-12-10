@@ -56,7 +56,19 @@ function formatCount(value) {
 
 function pickTrailer(anime, videos) {
   const choices = [anime?.trailer, ...(videos?.promo || []).map((item) => item.trailer)]
-  return choices.find((video) => video?.youtube_id && /^[\w-]{11}$/.test(video.youtube_id)) || null
+  return choices.find((video) => video?.youtube_id && /^[\w-]{11}$/.test(video.youtube_id) && video.embeddable !== false) || null
+}
+
+function CharacterPhoto({ src, alt, className, fallbackClassName }) {
+  const [failed, setFailed] = useState(false)
+
+  return (
+    <>
+      {src && !failed
+        ? <img className={className} src={src} alt={alt} loading="lazy" onError={() => setFailed(true)} />
+        : <span className={fallbackClassName} aria-hidden="true">✧</span>}
+    </>
+  )
 }
 
 function StarIcon({ size = 17 }) {
@@ -170,6 +182,7 @@ function AnimeDetailPage() {
   const mainCharacters = characters.filter((item) => item.role === 'Main')
   const titleTokens = `${anime?.title || ''} ${anime?.title_english || ''} ${anime?.title_japanese || ''}`.toLocaleLowerCase()
   const featuredCharacter = mainCharacters.find((item) => titleTokens.includes(item.character?.name?.toLocaleLowerCase() || '\u0000')) || mainCharacters[0]
+  const featuredCharacterImage = imageFor(featuredCharacter?.character)
   const trailer = anime ? pickTrailer(anime, state.videos) : null
   const providers = state.providers.filter((provider) => safeExternalUrl(provider.url))
   const watchProvider = providers[0]
@@ -259,8 +272,8 @@ function AnimeDetailPage() {
             <div className={styles.columns}>
               <div className={styles.mainColumn}>
                 {featuredCharacter && <section className={styles.featuredCharacter}>
-                  <div className={styles.featuredImage} style={imageFor(featuredCharacter.character) ? { backgroundImage: `url("${imageFor(featuredCharacter.character)}")` } : undefined}>
-                    {!imageFor(featuredCharacter.character) && <span>✧</span>}
+                  <div className={styles.featuredImage}>
+                    <CharacterPhoto key={featuredCharacterImage || featuredCharacter.character?.mal_id} src={featuredCharacterImage} alt={featuredCharacter.character?.name || 'Главный персонаж'} className={styles.featuredPhoto} fallbackClassName={styles.featuredFallback} />
                   </div>
                   <div className={styles.featuredCopy}><p className={styles.eyebrow}>ГЛАВНЫЙ ПЕРСОНАЖ <span>✦</span></p><h2>{featuredCharacter.character?.name || 'Главный герой'}</h2><p>{featuredCharacter.character?.name_kanji || 'Один из главных персонажей этой истории.'}</p></div>
                   <span className={styles.roleBadge}>MAIN CAST</span>
@@ -273,7 +286,7 @@ function AnimeDetailPage() {
                     const voice = item.voice_actors?.find((actor) => actor.language === 'Japanese') || item.voice_actors?.[0]
                     const portrait = imageFor(character)
                     return <article className={styles.characterCard} key={`${character.mal_id}-${item.role}`}>
-                      <div className={styles.characterImage} style={portrait ? { backgroundImage: `url("${portrait}")` } : undefined}>{!portrait && <span>✧</span>}<span className={styles.characterRole}>{item.role === 'Main' ? 'ГЛАВНЫЙ' : 'ПЕРСОНАЖ'}</span></div>
+                      <div className={styles.characterImage}><CharacterPhoto key={portrait || character.mal_id} src={portrait} alt={character.name || 'Персонаж'} className={styles.characterPhoto} fallbackClassName={styles.characterFallback} /><span className={styles.characterRole}>{item.role === 'Main' ? 'ГЛАВНЫЙ' : 'ПЕРСОНАЖ'}</span></div>
                       <div className={styles.characterInfo}><h3>{character.name || 'Без имени'}</h3>{voice?.person?.name && <p>Сэйю · {voice.person.name}</p>}</div>
                     </article>
                   })}</div> : <p className={styles.emptyNote}>Данные о персонажах для этого тайтла пока не указаны.</p>}
