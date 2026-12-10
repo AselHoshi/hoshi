@@ -35,6 +35,10 @@
   justify-content: space-between;
 }
 
+.topbarActions { display: flex; align-items: center; gap: 22px; }
+.accountButton { min-height: 31px; padding: 0 12px; border: 1px solid rgba(167, 255, 217, .3); border-radius: 7px; color: #a7ffd9; background: rgba(30, 220, 139, .08); cursor: pointer; font: inherit; font-size: 10px; transition: color .18s, border-color .18s, background .18s; }
+.accountButton:hover { color: #f2fff9; border-color: rgba(167, 255, 217, .6); background: rgba(30, 220, 139, .15); }
+
 .brand,
 .footer > a:first-child {
   color: #f1f8ff;
@@ -286,6 +290,8 @@
   .topbar,
   .content { width: min(100% - 32px, 520px); }
   .topbar { height: 65px; }
+  .topbarActions { gap: 11px; }
+  .accountButton { min-height: 29px; padding: 0 9px; font-size: 9px; }
   .hero { min-height: 590px; align-items: end; border-radius: 14px; }
   .heroImage { background-position: 62% center; opacity: .55; }
   .heroShade { background: linear-gradient(0deg, #071526 0%, #09192be8 46%, #08182c55 100%); }

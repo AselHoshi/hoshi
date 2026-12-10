@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { fetchTenrai } from '../../api/tenrai'
+import { useAuth } from '../../auth/AuthContext'
 import styles from './AnimeDetailPage.module.css'
 
 const RUSSIAN_TITLES = {
@@ -77,6 +78,7 @@ function StarIcon({ size = 17 }) {
 
 function AnimeDetailPage() {
   const { animeId } = useParams()
+  const { user, openAuth, logout } = useAuth()
   const [state, setState] = useState({ status: 'loading', anime: null, characters: [], episodes: [], videos: [], providers: [] })
   const [activeEpisode, setActiveEpisode] = useState(null)
   const [episodePage, setEpisodePage] = useState(1)
@@ -195,7 +197,10 @@ function AnimeDetailPage() {
       <div className={styles.stars} aria-hidden="true" />
       <header className={styles.topbar}>
         <Link to="/" className={styles.brand}><span className={styles.brandStar}>✦</span>hoshi<span>.</span></Link>
-        <Link to="/" className={styles.backLink}><span>←</span> Назад в каталог</Link>
+        <div className={styles.topbarActions}>
+          <button className={styles.accountButton} type="button" onClick={user ? logout : openAuth}>{user ? 'Выйти' : 'Войти'}</button>
+          <Link to="/" className={styles.backLink}><span>←</span> Назад в каталог</Link>
+        </div>
       </header>
 
       {state.status === 'loading' && <div className={styles.stateCard}><span className={styles.loader} /><p>Собираем историю из звёзд…</p></div>}

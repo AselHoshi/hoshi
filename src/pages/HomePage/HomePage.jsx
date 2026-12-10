@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import styles from './HomePage.module.css'
 import { fetchTenrai } from '../../api/tenrai'
+import { useAuth } from '../../auth/AuthContext'
 
 const fallbackAnime = [
   {
@@ -187,6 +188,7 @@ function AnimeCard({ anime, isFavorite, onFavorite, onDetails }) {
 
 const HomePage = () => {
   const navigate = useNavigate()
+  const { user, openAuth, logout } = useAuth()
   const [activeFilter, setActiveFilter] = useState('Все')
   const [search, setSearch] = useState('')
   const [animeList, setAnimeList] = useState(fallbackAnime)
@@ -317,6 +319,7 @@ const HomePage = () => {
           <a href="#catalog" onClick={() => setFavoritesOnly(false)}>Каталог</a>
           <a href="#catalog" onClick={() => { setFavoritesOnly(false); setActiveFilter('Фантастика') }}>Жанры</a>
           <a href="#catalog" onClick={() => { setFavoritesOnly(true); setActiveFilter('Все') }}>Избранное{favorites.length > 0 && <span className={styles.favoriteCount}>{favorites.length}</span>}</a>
+          <button className={styles.accountButton} type="button" onClick={user ? logout : openAuth}>{user ? 'Выйти' : 'Войти'}</button>
         </nav>
         <label className={styles.searchBox}>
           <SearchIcon />
