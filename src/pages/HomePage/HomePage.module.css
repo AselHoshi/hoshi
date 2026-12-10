@@ -248,6 +248,15 @@
 .emptyState p { margin: 7px 0 14px; font-size: 10px; }
 .emptyState button { padding: 8px 12px; color: #9bdfff; border: 1px solid rgba(143, 215, 252, .24); border-radius: 7px; background: rgba(81, 153, 201, .1); cursor: pointer; font: inherit; font-size: 9px; }
 
+.pagination { display: flex; flex-direction: column; align-items: center; gap: 9px; padding: 30px 0 4px; }
+.pagination p, .paginationEnd { margin: 0; color: #7189a7; font-size: 9px; }
+.pagination button { display: inline-flex; min-height: 38px; align-items: center; justify-content: center; gap: 10px; padding: 0 16px; color: #c8edff; border: 1px solid rgba(132, 210, 250, .28); border-radius: 7px; background: rgba(69, 141, 191, .13); cursor: pointer; font: inherit; font-size: 10px; transition: border-color .18s, background .18s, transform .18s; }
+.pagination button:hover:not(:disabled) { transform: translateY(-1px); border-color: rgba(144, 224, 255, .55); background: rgba(69, 141, 191, .23); }
+.pagination button:disabled { cursor: wait; opacity: .7; }
+.pagination button span { color: #8bd9ff; font-size: 14px; }
+.paginationError { color: #f3bbcf; font-size: 9px; }
+.paginationEnd { padding-top: 26px; text-align: center; }
+
 .footer { display: flex; align-items: center; justify-content: space-between; margin-top: 67px; padding: 22px 0 25px; border-top: 1px solid var(--line); }
 .footer .brand { font-size: 17px; }
 .footer .brandMark { width: 26px; height: 26px; border-radius: 8px; }

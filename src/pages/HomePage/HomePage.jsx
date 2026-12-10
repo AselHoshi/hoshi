@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import styles from './HomePage.module.css'
 import { fetchTenrai } from '../../api/tenrai'
@@ -185,13 +185,26 @@ const HomePage = () => {
   const [apiStatus, setApiStatus] = useState('loading')
   const [favorites, setFavorites] = useState([])
   const [favoritesOnly, setFavoritesOnly] = useState(false)
+  const [currentPage, setCurrentPage] = useState(1)
+  const [hasNextPage, setHasNextPage] = useState(false)
+  const [catalogTotal, setCatalogTotal] = useState(null)
+  const [isLoadingMore, setIsLoadingMore] = useState(false)
+  const [loadMoreError, setLoadMoreError] = useState(false)
+  const loadMoreController = useRef(null)
+
   useEffect(() => {
     const controller = new AbortController()
+    loadMoreController.current?.abort()
+    setCurrentPage(1)
+    setHasNextPage(false)
+    setCatalogTotal(null)
+    setIsLoadingMore(false)
+    setLoadMoreError(false)
     const timeout = window.setTimeout(async () => {
       setApiStatus('loading')
 
       try {
-        const params = new URLSearchParams({ limit: '24', 'sfw-strict': 'true' })
+        const params = new URLSearchParams({ limit: '24', page: '1', 'sfw-strict': 'true' })
         const query = search.trim()
         const genreId = GENRE_IDS[activeFilter]
         if (query) params.set('q', query)
@@ -199,18 +212,63 @@ const HomePage = () => {
 
         const endpoint = !query && !genreId ? `/top/anime?${params}` : `/anime?${params}`
         const result = await fetchTenrai(endpoint, { signal: controller.signal })
-        setAnimeList((result.data || []).map(normalizeAnime))
+        const records = result.data || []
+        setAnimeList(records.map(normalizeAnime))
+        setCurrentPage(Number(result.pagination?.current_page) || 1)
+        setHasNextPage(Boolean(result.pagination?.has_next_page))
+        setCatalogTotal(Number(result.pagination?.items?.total) || records.length)
         setApiStatus('ready')
       } catch (error) {
-        if (error.name !== 'AbortError') setApiStatus('fallback')
+        if (error.name !== 'AbortError') {
+          setApiStatus('fallback')
+          setHasNextPage(false)
+        }
       }
     }, search.trim() ? 420 : 0)
 
     return () => {
       window.clearTimeout(timeout)
       controller.abort()
+      loadMoreController.current?.abort()
     }
   }, [activeFilter, search])
+
+  const loadNextPage = async () => {
+    if (!hasNextPage || isLoadingMore) return
+
+    const controller = new AbortController()
+    loadMoreController.current?.abort()
+    loadMoreController.current = controller
+    const nextPage = currentPage + 1
+    setIsLoadingMore(true)
+    setLoadMoreError(false)
+
+    try {
+      const params = new URLSearchParams({ limit: '24', page: String(nextPage), 'sfw-strict': 'true' })
+      const query = search.trim()
+      const genreId = GENRE_IDS[activeFilter]
+      if (query) params.set('q', query)
+      if (genreId) params.set('genres', String(genreId))
+
+      const endpoint = !query && !genreId ? `/top/anime?${params}` : `/anime?${params}`
+      const result = await fetchTenrai(endpoint, { signal: controller.signal })
+      const records = (result.data || []).map((anime, index) => normalizeAnime(anime, (nextPage - 1) * 24 + index))
+      setAnimeList((current) => {
+        const knownIds = new Set(current.map((anime) => anime.id))
+        return [...current, ...records.filter((anime) => !knownIds.has(anime.id))]
+      })
+      setCurrentPage(Number(result.pagination?.current_page) || nextPage)
+      setHasNextPage(Boolean(result.pagination?.has_next_page))
+      setCatalogTotal(Number(result.pagination?.items?.total) || catalogTotal)
+    } catch (error) {
+      if (error.name !== 'AbortError') setLoadMoreError(true)
+    } finally {
+      if (loadMoreController.current === controller) {
+        loadMoreController.current = null
+        setIsLoadingMore(false)
+      }
+    }
+  }
 
   const visibleAnime = useMemo(() => animeList.filter((anime) => {
     const matchesFilter = activeFilter === 'Все' || anime.genres.includes(activeFilter)
@@ -293,7 +351,7 @@ const HomePage = () => {
               <p className={styles.eyebrow}>ТВОЯ СЛЕДУЮЩАЯ ИСТОРИЯ</p>
               <h2>Аниме для тебя<span>.</span></h2>
             </div>
-            <div className={styles.sectionAside}><span className={styles.liveDot} /> {apiStatus === 'fallback' ? 'ДЕМО-КОЛЛЕКЦИЯ' : 'КОЛЛЕКЦИЯ HOSHI'} <span className={styles.asideDivider}>/</span> {visibleAnime.length.toString().padStart(2, '0')} ТАЙТЛОВ</div>
+            <div className={styles.sectionAside}><span className={styles.liveDot} /> {apiStatus === 'fallback' ? 'ДЕМО-КОЛЛЕКЦИЯ' : 'КОЛЛЕКЦИЯ HOSHI'} <span className={styles.asideDivider}>/</span> {visibleAnime.length.toLocaleString('ru-RU')}{catalogTotal && apiStatus === 'ready' && !favoritesOnly ? ` ИЗ ${catalogTotal.toLocaleString('ru-RU')}` : ''} ТАЙТЛОВ</div>
           </div>
 
           <div className={styles.filterRow}>
@@ -311,6 +369,12 @@ const HomePage = () => {
             ))}
           </div>
           {visibleAnime.length === 0 && <div className={styles.emptyState}><span>✧</span><strong>{favoritesOnly && favorites.length === 0 ? 'Здесь пока пусто' : 'Пока ничего не найдено'}</strong><p>{favoritesOnly && favorites.length === 0 ? 'Добавляй понравившееся аниме в избранное — оно появится здесь.' : 'Попробуй другой запрос или выбери другой жанр.'}</p><button onClick={() => { setSearch(''); setActiveFilter('Все'); setFavoritesOnly(false) }}>Сбросить фильтры</button></div>}
+          {!favoritesOnly && apiStatus === 'ready' && (hasNextPage || loadMoreError) && <div className={styles.pagination}>
+            <p>Показано {animeList.length.toLocaleString('ru-RU')} из {(catalogTotal || animeList.length).toLocaleString('ru-RU')} аниме</p>
+            <button onClick={loadNextPage} disabled={isLoadingMore}>{isLoadingMore ? 'Загружаем…' : loadMoreError ? 'Повторить загрузку' : 'Показать ещё аниме'}<span>↓</span></button>
+            {loadMoreError && <span className={styles.paginationError} role="status">Не удалось загрузить следующую часть. Попробуй ещё раз.</span>}
+          </div>}
+          {!favoritesOnly && apiStatus === 'ready' && !hasNextPage && animeList.length > 0 && <p className={styles.paginationEnd}>Показаны все найденные аниме</p>}
         </section>
 
         <footer className={styles.footer} id="favorites">
