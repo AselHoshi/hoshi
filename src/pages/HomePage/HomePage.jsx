@@ -328,17 +328,7 @@ const HomePage = () => {
       <div className={styles.content} id="top">
         <section className={styles.hero} aria-labelledby="hero-title">
           <div className={styles.heroScene} aria-hidden="true">
-            {featuredAnime.image && <div className={styles.heroImage} style={{ backgroundImage: `url("${featuredAnime.image}")` }} />}
-            <div className={styles.heroStars} />
-            <div className={styles.heroMoon} />
-            <div className={styles.heroOrbit} />
-            <div className={`${styles.heroCloud} ${styles.heroCloudOne}`} />
-            <div className={`${styles.heroCloud} ${styles.heroCloudTwo}`} />
-            <div className={styles.heroMountainBack} />
-            <div className={styles.heroMountainFront} />
-            <div className={styles.heroWater} />
-            <div className={styles.heroReflection} />
-            <span className={styles.heroKanji} lang="ja">星の旅</span>
+            <img className={styles.heroImage} src="/images/hoshi-hero.jpg" alt="" />
           </div>
           <div className={styles.heroShade} />
           <div className={styles.heroCopy}>

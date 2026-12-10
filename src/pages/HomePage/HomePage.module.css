@@ -147,24 +147,9 @@
 }
 
 .heroScene, .heroShade { position: absolute; inset: 0; overflow: hidden; }
-.heroScene { background: radial-gradient(ellipse at 74% 52%, rgba(101, 182, 233, .58), transparent 38%), linear-gradient(103deg, #142f52 5%, #224e78 51%, #84bdd7 100%); }
-.heroImage { position: absolute; inset: 0; opacity: .39; background-repeat: no-repeat; background-size: cover; background-position: center 28%; filter: saturate(.8); }
+.heroScene { background: #15375b; }
+.heroImage { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 48%; }
 .heroShade { background: linear-gradient(90deg, rgba(7, 20, 39, .97) 0%, rgba(9, 26, 49, .91) 35%, rgba(11, 34, 59, .35) 60%, rgba(10, 36, 59, .02) 100%), linear-gradient(0deg, rgba(7, 18, 35, .51), transparent 39%); }
-.heroStars { position: absolute; inset: 0 0 34%; opacity: .9; background-image: radial-gradient(1px 1px at 12% 18%, white 98%, transparent), radial-gradient(1.5px 1.5px at 32% 33%, #e5f7ff 98%, transparent), radial-gradient(1px 1px at 47% 13%, white 98%, transparent), radial-gradient(1px 1px at 64% 26%, white 98%, transparent), radial-gradient(1.5px 1.5px at 83% 16%, #ebf8ff 98%, transparent), radial-gradient(1px 1px at 92% 42%, white 98%, transparent), radial-gradient(1px 1px at 71% 8%, white 98%, transparent); background-size: 330px 220px; }
-.heroMoon { position: absolute; top: 49px; right: 19%; width: 170px; height: 170px; border-radius: 50%; background: linear-gradient(135deg, #eef9ff 0%, #b8e7f3 55%, #82c5de 100%); box-shadow: 0 0 38px rgba(204, 242, 255, .58), 0 0 130px rgba(144, 218, 246, .43); }
-.heroMoon::before, .heroMoon::after { position: absolute; border-radius: 50%; background: rgba(86, 155, 190, .1); content: ''; }
-.heroMoon::before { top: 38px; left: 38px; width: 29px; height: 17px; transform: rotate(-28deg); }
-.heroMoon::after { top: 91px; left: 96px; width: 19px; height: 19px; box-shadow: -62px 19px 0 -5px rgba(86, 155, 190, .12); }
-.heroOrbit { position: absolute; top: 15px; right: 7%; width: 415px; height: 226px; border: 1px solid rgba(220, 246, 255, .25); border-radius: 50%; transform: rotate(-17deg); }
-.heroCloud { position: absolute; width: 240px; height: 42px; border-radius: 50%; background: rgba(194, 231, 243, .14); filter: blur(16px); }
-.heroCloudOne { top: 240px; right: 2%; }
-.heroCloudTwo { top: 194px; right: 29%; width: 165px; opacity: .7; }
-.heroMountainBack, .heroMountainFront { position: absolute; right: -2%; bottom: 69px; left: 35%; height: 206px; clip-path: polygon(0 100%, 15% 52%, 27% 72%, 46% 16%, 57% 47%, 70% 24%, 100% 100%); }
-.heroMountainBack { background: linear-gradient(160deg, rgba(72, 133, 164, .86), rgba(35, 81, 118, .93)); }
-.heroMountainFront { right: 8%; bottom: 68px; left: 53%; height: 158px; clip-path: polygon(0 100%, 31% 46%, 41% 62%, 63% 9%, 100% 100%); background: linear-gradient(140deg, #295977, #183c5c); }
-.heroWater { position: absolute; right: 0; bottom: 0; left: 35%; height: 112px; opacity: .9; background: linear-gradient(180deg, #316e91, #123b5a 69%, #102a47); clip-path: polygon(0 8%, 12% 0, 22% 5%, 40% 2%, 51% 7%, 69% 1%, 82% 6%, 100% 0, 100% 100%, 0 100%); }
-.heroReflection { position: absolute; right: 18%; bottom: 18px; width: 164px; height: 102px; background: linear-gradient(180deg, rgba(199, 241, 255, .42), rgba(114, 201, 236, .03)); clip-path: polygon(45% 0, 56% 0, 100% 100%, 0 100%); filter: blur(6px); }
-.heroKanji { position: absolute; top: 73px; right: 8%; color: rgba(230, 249, 255, .19); font-family: serif; font-size: 56px; font-weight: 300; letter-spacing: .12em; writing-mode: vertical-rl; }
 
 .heroCopy { position: relative; z-index: 2; width: min(550px, 62%); padding: 49px 0 46px 55px; }
 .heroKicker { display: flex; align-items: center; gap: 9px; color: #9fddf5; font-size: 9px; font-weight: 700; letter-spacing: .17em; }
@@ -352,16 +337,8 @@
   .navigation a { font-size: 10px; }
   .searchBox { width: min(190px, 53%); height: 34px; }
   .hero { min-height: 494px; margin-top: 17px; border-radius: 13px; }
-  .heroScene { background: radial-gradient(ellipse at 78% 35%, rgba(101, 182, 233, .58), transparent 39%), linear-gradient(180deg, #15375b 0%, #214f76 55%, #1a4567 100%); }
+  .heroImage { object-position: 68% center; }
   .heroShade { background: linear-gradient(0deg, rgba(7, 18, 35, .9), rgba(7, 18, 35, .08) 85%), linear-gradient(90deg, rgba(7, 20, 39, .47), transparent 100%); }
-  .heroMoon { top: 43px; right: 16%; width: 124px; height: 124px; }
-  .heroOrbit { top: 24px; right: -8%; width: 300px; height: 163px; }
-  .heroMountainBack { right: -15%; bottom: 154px; left: 12%; height: 192px; }
-  .heroMountainFront { right: 2%; bottom: 150px; left: 37%; height: 139px; }
-  .heroWater { right: 0; bottom: 95px; left: 0; height: 100px; }
-  .heroReflection { right: 21%; bottom: 110px; width: 120px; height: 72px; }
-  .heroCloudOne { top: 230px; right: -10%; }
-  .heroCloudTwo { top: 176px; right: 32%; }
   .heroCopy { position: absolute; right: 0; bottom: 0; left: 0; width: 100%; padding: 23px 22px 31px; }
   .heroKicker { font-size: 8px; }
   .heroLabel { margin-top: 17px; font-size: 8px; }
