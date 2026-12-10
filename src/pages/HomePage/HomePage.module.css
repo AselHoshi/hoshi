@@ -4,12 +4,20 @@
   --ink: #f4f8ff;
   --muted: #92a7c6;
   --blue: #8ddcff;
+  --teal: #009999;
+  --mint: #1EDC8B;
+  --pale-mint: #A7FFD9;
+  --anime-card: #028CCF;
   --line: rgba(176, 209, 255, .12);
   position: relative;
   min-height: 100vh;
   overflow: hidden;
   color: var(--ink);
   background:
+    radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--teal) 28%, transparent), transparent 34rem),
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--mint) 14%, transparent), transparent 30rem),
+    radial-gradient(ellipse at 0% 100%, color-mix(in srgb, var(--mint) 15%, transparent), transparent 35rem),
+    radial-gradient(ellipse at 100% 100%, color-mix(in srgb, var(--pale-mint) 12%, transparent), transparent 31rem),
     radial-gradient(ellipse at 17% 22%, rgba(27, 77, 143, .22), transparent 36rem),
     radial-gradient(ellipse at 93% 66%, rgba(22, 71, 134, .16), transparent 32rem),
     #071326;
@@ -38,6 +46,20 @@
     radial-gradient(1px 1px at 31% 86%, #cde7ff 98%, transparent),
     radial-gradient(1.5px 1.5px at 68% 92%, #e9f7ff 98%, transparent);
   background-size: 370px 330px;
+}
+
+.page::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  content: '';
+  opacity: .72;
+  background-image:
+    radial-gradient(circle at 0 0, transparent 0 27px, color-mix(in srgb, var(--pale-mint) 27%, transparent) 28px 29px, transparent 30px 49px, color-mix(in srgb, var(--mint) 20%, transparent) 50px 51px, transparent 52px 71px, color-mix(in srgb, var(--teal) 20%, transparent) 72px 73px, transparent 74px 100%),
+    radial-gradient(circle at 100% 0, transparent 0 27px, color-mix(in srgb, var(--pale-mint) 27%, transparent) 28px 29px, transparent 30px 49px, color-mix(in srgb, var(--mint) 20%, transparent) 50px 51px, transparent 52px 71px, color-mix(in srgb, var(--teal) 20%, transparent) 72px 73px, transparent 74px 100%),
+    radial-gradient(circle at 0 100%, transparent 0 27px, color-mix(in srgb, var(--pale-mint) 27%, transparent) 28px 29px, transparent 30px 49px, color-mix(in srgb, var(--mint) 20%, transparent) 50px 51px, transparent 52px 71px, color-mix(in srgb, var(--teal) 20%, transparent) 72px 73px, transparent 74px 100%),
+    radial-gradient(circle at 100% 100%, transparent 0 27px, color-mix(in srgb, var(--pale-mint) 27%, transparent) 28px 29px, transparent 30px 49px, color-mix(in srgb, var(--mint) 20%, transparent) 50px 51px, transparent 52px 71px, color-mix(in srgb, var(--teal) 20%, transparent) 72px 73px, transparent 74px 100%);
 }
 
 .ambientGlow {
@@ -198,8 +220,9 @@
 .filterHint span { margin: 0 4px; color: #82d5ff; }
 
 .cardGrid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; padding-top: 21px; }
-.card { min-width: 0; }
-.poster { position: relative; display: flex; width: 100%; aspect-ratio: .735; flex-direction: column; align-items: flex-start; justify-content: flex-end; padding: 16px 14px; overflow: hidden; color: white; text-align: left; border: 1px solid rgba(191, 230, 255, .14); border-radius: 10px; background: #153958; cursor: pointer; isolation: isolate; transition: transform .28s, box-shadow .28s, border-color .28s; }
+.card { min-width: 0; padding: 6px 6px 10px; overflow: hidden; border: 1px solid rgba(167, 255, 217, .24); border-radius: 13px; background: var(--anime-card); box-shadow: 0 8px 24px rgba(0, 30, 54, .22); transition: transform .25s, box-shadow .25s, border-color .25s; }
+.card:hover { transform: translateY(-3px); border-color: rgba(167, 255, 217, .58); box-shadow: 0 14px 32px rgba(0, 27, 51, .34), 0 0 20px rgba(2, 140, 207, .2); }
+.poster { position: relative; display: flex; width: 100%; aspect-ratio: .735; flex-direction: column; align-items: flex-start; justify-content: flex-end; padding: 16px 14px; overflow: hidden; color: white; text-align: left; border: 1px solid rgba(191, 230, 255, .14); border-radius: 9px; background: var(--anime-card); cursor: pointer; isolation: isolate; transition: box-shadow .28s, border-color .28s; }
 .poster:hover { z-index: 2; transform: translateY(-5px); border-color: rgba(164, 226, 255, .52); box-shadow: 0 14px 30px rgba(0, 0, 0, .32), 0 0 24px rgba(87, 177, 235, .15); }
 .posterHasImage .posterTexture, .posterHasImage .posterGlyph { display: none; }
 .poster::before, .poster::after { position: absolute; z-index: -1; content: ''; pointer-events: none; }
@@ -231,16 +254,17 @@
 .art_voice { background: radial-gradient(ellipse at 53% 28%, rgba(231, 251, 255, .88) 0%, rgba(140, 206, 232, .56) 18%, transparent 41%), linear-gradient(149deg, #7cb6c8, #397f9c 49%, #193f5b); }
 .art_voice::before { background-image: linear-gradient(161deg, transparent 60%, rgba(19, 57, 76, .87) 61%), linear-gradient(15deg, transparent 67%, rgba(46, 104, 126, .78) 68%); }
 
-.cardInfo { padding: 11px 2px 0; }
+.cardInfo { padding: 11px 3px 0; }
 .cardHeading { display: flex; align-items: start; justify-content: space-between; gap: 5px; }
-.titleButton { padding: 0; color: #dceaf7; text-align: left; border: 0; background: transparent; cursor: pointer; font: inherit; font-size: 10px; font-weight: 600; line-height: 1.5; }
-.titleButton:hover { color: #a3e5ff; }
-.rating { flex: 0 0 auto; gap: 3px; padding-top: 2px; color: #a8c4df; font-size: 9px; }
-.cardInfo p { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 5px 0 10px; color: #7086a4; font-size: 8px; }
+.titleButton { padding: 0; color: #f5fdff; text-align: left; border: 0; background: transparent; cursor: pointer; font: inherit; font-size: 10px; font-weight: 600; line-height: 1.5; }
+.titleButton:hover { color: var(--pale-mint); }
+.rating { flex: 0 0 auto; gap: 3px; padding-top: 2px; color: #e5f9ff; font-size: 9px; }
+.cardInfo p { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 5px 0 10px; color: rgba(242, 252, 255, .84); font-size: 8px; }
 .cardInfo p span { width: 2px; height: 2px; }
-.favoriteButton { display: inline-flex; align-items: center; gap: 6px; padding: 0; color: #718aa8; border: 0; background: transparent; cursor: pointer; font: inherit; font-size: 8px; transition: color .18s; }
-.favoriteButton:hover, .favoriteActive { color: #92dcff; }
-.favoriteActive svg { color: #92dcff; }
+.cardInfo p span { background: var(--pale-mint); }
+.favoriteButton { display: inline-flex; align-items: center; gap: 6px; padding: 0; color: #c5f1ff; border: 0; background: transparent; cursor: pointer; font: inherit; font-size: 8px; transition: color .18s; }
+.favoriteButton:hover, .favoriteActive { color: var(--pale-mint); }
+.favoriteActive svg { color: var(--pale-mint); }
 
 .emptyState { display: flex; min-height: 240px; flex-direction: column; align-items: center; justify-content: center; color: #94abc5; text-align: center; }
 .emptyState > span { color: #8bd9ff; font-size: 29px; }
