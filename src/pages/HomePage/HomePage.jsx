@@ -186,20 +186,22 @@ const HomePage = () => {
   const [favorites, setFavorites] = useState([])
   const [favoritesOnly, setFavoritesOnly] = useState(false)
   const [currentPage, setCurrentPage] = useState(1)
-  const [hasNextPage, setHasNextPage] = useState(false)
+  const [pageCount, setPageCount] = useState(1)
   const [catalogTotal, setCatalogTotal] = useState(null)
-  const [isLoadingMore, setIsLoadingMore] = useState(false)
-  const [loadMoreError, setLoadMoreError] = useState(false)
-  const loadMoreController = useRef(null)
+  const [isLoadingPage, setIsLoadingPage] = useState(false)
+  const [pageLoadError, setPageLoadError] = useState(false)
+  const [requestedPage, setRequestedPage] = useState(null)
+  const pageController = useRef(null)
 
   useEffect(() => {
     const controller = new AbortController()
-    loadMoreController.current?.abort()
+    pageController.current?.abort()
     setCurrentPage(1)
-    setHasNextPage(false)
+    setPageCount(1)
     setCatalogTotal(null)
-    setIsLoadingMore(false)
-    setLoadMoreError(false)
+    setIsLoadingPage(false)
+    setPageLoadError(false)
+    setRequestedPage(null)
     const timeout = window.setTimeout(async () => {
       setApiStatus('loading')
 
@@ -213,15 +215,16 @@ const HomePage = () => {
         const endpoint = !query && !genreId ? `/top/anime?${params}` : `/anime?${params}`
         const result = await fetchTenrai(endpoint, { signal: controller.signal })
         const records = result.data || []
+        const total = Number(result.pagination?.items?.total) || records.length
         setAnimeList(records.map(normalizeAnime))
         setCurrentPage(Number(result.pagination?.current_page) || 1)
-        setHasNextPage(Boolean(result.pagination?.has_next_page))
-        setCatalogTotal(Number(result.pagination?.items?.total) || records.length)
+        setPageCount(Number(result.pagination?.last_visible_page) || Math.max(1, Math.ceil(total / 24)))
+        setCatalogTotal(total)
         setApiStatus('ready')
       } catch (error) {
         if (error.name !== 'AbortError') {
           setApiStatus('fallback')
-          setHasNextPage(false)
+          setPageCount(1)
         }
       }
     }, search.trim() ? 420 : 0)
@@ -229,22 +232,22 @@ const HomePage = () => {
     return () => {
       window.clearTimeout(timeout)
       controller.abort()
-      loadMoreController.current?.abort()
+      pageController.current?.abort()
     }
   }, [activeFilter, search])
 
-  const loadNextPage = async () => {
-    if (!hasNextPage || isLoadingMore) return
+  const loadPage = async (targetPage) => {
+    if (!targetPage || targetPage < 1 || targetPage > pageCount || targetPage === currentPage || isLoadingPage) return
 
     const controller = new AbortController()
-    loadMoreController.current?.abort()
-    loadMoreController.current = controller
-    const nextPage = currentPage + 1
-    setIsLoadingMore(true)
-    setLoadMoreError(false)
+    pageController.current?.abort()
+    pageController.current = controller
+    setRequestedPage(targetPage)
+    setIsLoadingPage(true)
+    setPageLoadError(false)
 
     try {
-      const params = new URLSearchParams({ limit: '24', page: String(nextPage), 'sfw-strict': 'true' })
+      const params = new URLSearchParams({ limit: '24', page: String(targetPage), 'sfw-strict': 'true' })
       const query = search.trim()
       const genreId = GENRE_IDS[activeFilter]
       if (query) params.set('q', query)
@@ -252,23 +255,30 @@ const HomePage = () => {
 
       const endpoint = !query && !genreId ? `/top/anime?${params}` : `/anime?${params}`
       const result = await fetchTenrai(endpoint, { signal: controller.signal })
-      const records = (result.data || []).map((anime, index) => normalizeAnime(anime, (nextPage - 1) * 24 + index))
-      setAnimeList((current) => {
-        const knownIds = new Set(current.map((anime) => anime.id))
-        return [...current, ...records.filter((anime) => !knownIds.has(anime.id))]
-      })
-      setCurrentPage(Number(result.pagination?.current_page) || nextPage)
-      setHasNextPage(Boolean(result.pagination?.has_next_page))
-      setCatalogTotal(Number(result.pagination?.items?.total) || catalogTotal)
+      const records = result.data || []
+      const total = Number(result.pagination?.items?.total) || catalogTotal || records.length
+      setAnimeList(records.map((anime, index) => normalizeAnime(anime, (targetPage - 1) * 24 + index)))
+      setCurrentPage(Number(result.pagination?.current_page) || targetPage)
+      setPageCount(Number(result.pagination?.last_visible_page) || Math.max(1, Math.ceil(total / 24)))
+      setCatalogTotal(total)
+      setRequestedPage(null)
+      document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     } catch (error) {
-      if (error.name !== 'AbortError') setLoadMoreError(true)
+      if (error.name !== 'AbortError') setPageLoadError(true)
     } finally {
-      if (loadMoreController.current === controller) {
-        loadMoreController.current = null
-        setIsLoadingMore(false)
+      if (pageController.current === controller) {
+        pageController.current = null
+        setIsLoadingPage(false)
       }
     }
   }
+
+  const visiblePages = useMemo(() => {
+    if (pageCount <= 12) return Array.from({ length: pageCount }, (_, index) => index + 1)
+    if (currentPage <= 6) return [...Array.from({ length: 10 }, (_, index) => index + 1), 'right-ellipsis', pageCount]
+    if (currentPage >= pageCount - 5) return [1, 'left-ellipsis', ...Array.from({ length: 10 }, (_, index) => pageCount - 9 + index)]
+    return [1, 'left-ellipsis', currentPage - 2, currentPage - 1, currentPage, currentPage + 1, currentPage + 2, 'right-ellipsis', pageCount]
+  }, [currentPage, pageCount])
 
   const visibleAnime = useMemo(() => animeList.filter((anime) => {
     const matchesFilter = activeFilter === 'Все' || anime.genres.includes(activeFilter)
@@ -369,12 +379,18 @@ const HomePage = () => {
             ))}
           </div>
           {visibleAnime.length === 0 && <div className={styles.emptyState}><span>✧</span><strong>{favoritesOnly && favorites.length === 0 ? 'Здесь пока пусто' : 'Пока ничего не найдено'}</strong><p>{favoritesOnly && favorites.length === 0 ? 'Добавляй понравившееся аниме в избранное — оно появится здесь.' : 'Попробуй другой запрос или выбери другой жанр.'}</p><button onClick={() => { setSearch(''); setActiveFilter('Все'); setFavoritesOnly(false) }}>Сбросить фильтры</button></div>}
-          {!favoritesOnly && apiStatus === 'ready' && (hasNextPage || loadMoreError) && <div className={styles.pagination}>
-            <p>Показано {animeList.length.toLocaleString('ru-RU')} из {(catalogTotal || animeList.length).toLocaleString('ru-RU')} аниме</p>
-            <button onClick={loadNextPage} disabled={isLoadingMore}>{isLoadingMore ? 'Загружаем…' : loadMoreError ? 'Повторить загрузку' : 'Показать ещё аниме'}<span>↓</span></button>
-            {loadMoreError && <span className={styles.paginationError} role="status">Не удалось загрузить следующую часть. Попробуй ещё раз.</span>}
-          </div>}
-          {!favoritesOnly && apiStatus === 'ready' && !hasNextPage && animeList.length > 0 && <p className={styles.paginationEnd}>Показаны все найденные аниме</p>}
+          {!favoritesOnly && apiStatus === 'ready' && animeList.length > 0 && <nav className={styles.pagination} aria-label="Страницы каталога">
+            <p>Страница {currentPage.toLocaleString('ru-RU')} из {pageCount.toLocaleString('ru-RU')}<span aria-hidden="true"> · </span>{(catalogTotal || animeList.length).toLocaleString('ru-RU')} аниме</p>
+            <div className={styles.paginationPages}>
+              <button className={styles.pageArrow} type="button" aria-label="Предыдущая страница" onClick={() => loadPage(currentPage - 1)} disabled={currentPage <= 1 || isLoadingPage}>‹</button>
+              {visiblePages.map((page) => typeof page === 'number'
+                ? <button key={page} className={currentPage === page ? styles.pageActive : undefined} type="button" aria-label={`Страница ${page}`} aria-current={currentPage === page ? 'page' : undefined} onClick={() => loadPage(page)} disabled={isLoadingPage}>{page.toLocaleString('ru-RU')}</button>
+                : <span key={page} className={styles.pageEllipsis} aria-hidden="true">…</span>)}
+              <button className={styles.pageArrow} type="button" aria-label="Следующая страница" onClick={() => loadPage(currentPage + 1)} disabled={currentPage >= pageCount || isLoadingPage}>›</button>
+            </div>
+            {isLoadingPage && <span className={styles.paginationStatus} role="status">Загружаем страницу {requestedPage?.toLocaleString('ru-RU')}…</span>}
+            {pageLoadError && <span className={styles.paginationError} role="status">Не удалось загрузить страницу. Нажми её номер, чтобы попробовать ещё раз.</span>}
+          </nav>}
         </section>
 
         <footer className={styles.footer} id="favorites">
