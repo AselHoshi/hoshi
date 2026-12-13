@@ -175,6 +175,7 @@ export default function WatchPage() {
   const [watchStatus, setWatchStatus] = useState(() => window.localStorage.getItem(`hoshi:watch:${releaseId}`) || '')
   const [isFavorite, setIsFavorite] = useState(() => window.localStorage.getItem(`hoshi:favorite:${releaseId}`) === 'true')
   const [moreStatuses, setMoreStatuses] = useState(false)
+  const [showAllTrending, setShowAllTrending] = useState(false)
   const [reviewSort, setReviewSort] = useState('new')
 
   useEffect(() => {
@@ -317,10 +318,11 @@ export default function WatchPage() {
         </div>
         <aside className={styles.topPanel}>
           <p className={styles.sideTitle}>Сейчас смотрят<span>.</span></p>
-          <div className={styles.topList}>{related.slice(0, 10).map((item, index) => {
+          <div className={styles.topList}>{related.slice(0, showAllTrending ? 10 : 5).map((item, index) => {
             const itemTitle = releaseTitle(item)
             return <Link className={styles.topItem} key={item.id || item.alias} to={`/watch/${encodeURIComponent(item.id || item.alias)}`} state={{ release: item }}><span className={styles.topRank}>{String(index + 1).padStart(2, '0')}</span><span className={styles.topPoster}>{imageFor(item) ? <img src={imageFor(item)} alt="" /> : '✦'}</span><span className={styles.topCopy}><strong>{itemTitle}</strong><small>{textValue(item.year)} · {textValue(item.type) || 'Аниме'}</small></span></Link>
           })}</div>
+          {related.length > 5 && <button type="button" className={styles.topExpand} aria-expanded={showAllTrending} onClick={() => setShowAllTrending((value) => !value)}>{showAllTrending ? 'Свернуть' : 'Показать ещё 5'}</button>}
         </aside>
       </div>
       <section className={styles.watchSection} id="watch">

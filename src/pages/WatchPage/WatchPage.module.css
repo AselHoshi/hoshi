@@ -49,6 +49,8 @@
 .sideTitle { margin: 2px 0 13px; color: #ecf7ff; font: 600 17px Manrope, sans-serif; }
 .sideTitle span { color: #8ddcff; }
 .topList { display: grid; gap: 9px; }
+.topExpand { width: 100%; min-height: 34px; margin-top: 10px; color: #9fdfff; border: 1px solid rgba(141, 220, 255, .2); border-radius: 7px; background: rgba(48, 116, 151, .14); font: inherit; font-size: 10px; cursor: pointer; transition: background .18s, border-color .18s; }
+.topExpand:hover { border-color: rgba(141, 220, 255, .48); background: rgba(48, 116, 151, .26); }
 .topItem { display: grid; grid-template-columns: 20px 56px minmax(0, 1fr); align-items: center; gap: 8px; padding: 6px; border: 1px solid transparent; border-radius: 8px; color: inherit; text-decoration: none; transition: border-color .18s, background .18s; }
 .topItem:hover { border-color: rgba(141, 220, 255, .2); background: rgba(119, 194, 231, .07); }
 .topRank { color: #7290aa; font: 700 10px Manrope, sans-serif; }
