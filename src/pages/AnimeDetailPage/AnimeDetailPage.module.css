@@ -234,6 +234,17 @@
 
 .watchSection { scroll-margin-top: 24px; }
 .watchPanel { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(220px, .65fr); overflow: hidden; border: 1px solid #a5d5f52b; border-radius: 10px; background: #0a1c2d; }
+.watchMedia { min-width: 0; }
+.playerWrap { min-width: 0; background: #020a11; }
+.playerFrame { width: 100%; aspect-ratio: 16 / 9; background: #020a11; }
+.playerFrame video { display: block; width: 100%; height: 100%; background: #020a11; object-fit: contain; }
+.playerTools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; border-top: 1px solid #a5d5f51a; background: #091a2a; }
+.playerTools label { display: inline-flex; align-items: center; gap: 7px; color: #8faac2; font-size: 9px; }
+.playerTools select, .playerTools button { min-height: 29px; padding: 0 9px; color: #cfe8f8; border: 1px solid #9bd8ff2b; border-radius: 5px; background: #102c44; font: inherit; font-size: 9px; }
+.playerTools select { cursor: pointer; }
+.playerTools button { cursor: pointer; }
+.playerTools button:hover { border-color: #9bd8ff66; background: #163b59; }
+.streamError { margin: 0; padding: 9px 12px; color: #f4c9c9; background: #341c25; font-size: 10px; }
 .watchScreen { min-height: 255px; aspect-ratio: 16 / 9; position: relative; display: flex; align-items: center; justify-content: center; background-color: #0e2a42; background-image: radial-gradient(ellipse at 55% 35%, #255674, #0c2035 72%); background-size: cover; background-position: center 30%; }
 .watchScreenTag,
 .watchEpisodeNumber { position: absolute; top: 14px; padding: 6px 8px; border: 1px solid #d2edff2e; border-radius: 4px; color: #d7eeff; background: #061625a8; font-size: 7px; letter-spacing: .14em; }

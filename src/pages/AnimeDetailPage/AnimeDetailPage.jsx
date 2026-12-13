@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import Hls from 'hls.js'
+import { Link, useLocation, useParams } from 'react-router-dom'
+import { findAniLibertyRelease } from '../../api/aniliberty'
 import { fetchTenrai } from '../../api/tenrai'
 import { useAuth } from '../../auth/AuthContext'
 import styles from './AnimeDetailPage.module.css'
@@ -33,10 +35,19 @@ const RUSSIAN_SYNOPSIS = {
 
 function safeExternalUrl(value) {
   try {
-    const url = new URL(value)
+    const url = new URL(value?.startsWith('//') ? `https:${value}` : value)
     if (url.protocol === 'http:' && (url.hostname === 'crunchyroll.com' || url.hostname.endsWith('.crunchyroll.com'))) {
       url.protocol = 'https:'
     }
+    return url.protocol === 'https:' ? url.href : null
+  } catch {
+    return null
+  }
+}
+
+function safeStreamUrl(value) {
+  try {
+    const url = new URL(value?.startsWith('//') ? `https:${value}` : value)
     return url.protocol === 'https:' ? url.href : null
   } catch {
     return null
@@ -76,11 +87,68 @@ function StarIcon({ size = 17 }) {
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.8 2.8 5.7 6.3.9-4.55 4.45 1.08 6.28L12 17.16l-5.63 2.97 1.08-6.28L2.9 9.4l6.3-.92L12 2.8Z" /></svg>
 }
 
+function HlsPlayer({ src, poster, title, opening, ending, qualityOptions, quality, onQualityChange }) {
+  const videoRef = useRef(null)
+  const [streamError, setStreamError] = useState(false)
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video || !src) return undefined
+    setStreamError(false)
+
+    if (video.canPlayType('application/vnd.apple.mpegurl')) {
+      video.src = src
+      video.play().catch(() => {})
+      return () => { video.removeAttribute('src'); video.load() }
+    }
+
+    if (!Hls.isSupported()) {
+      setStreamError(true)
+      return undefined
+    }
+
+    const hls = new Hls()
+    hls.loadSource(src)
+    hls.attachMedia(video)
+    hls.on(Hls.Events.MANIFEST_PARSED, () => video.play().catch(() => {}))
+    hls.on(Hls.Events.ERROR, (_event, data) => {
+      if (data.fatal) setStreamError(true)
+    })
+    return () => hls.destroy()
+  }, [src])
+
+  const skipTo = (time) => {
+    if (Number.isFinite(Number(time))) videoRef.current.currentTime = Number(time)
+  }
+
+  return (
+    <div className={styles.playerWrap}>
+      <div className={styles.playerFrame}>
+        <video ref={videoRef} controls playsInline autoPlay poster={poster || undefined} aria-label={title} />
+      </div>
+      <div className={styles.playerTools}>
+        <label>Качество
+          <select value={quality} onChange={(event) => onQualityChange(event.target.value)}>
+            {qualityOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+          </select>
+        </label>
+        {opening?.stop != null && <button type="button" onClick={() => skipTo(opening.stop)}>Пропустить опенинг</button>}
+        {ending?.stop != null && <button type="button" onClick={() => skipTo(ending.stop)}>Пропустить эндинг</button>}
+      </div>
+      {streamError && <p className={styles.streamError}>Поток не загрузился. Выбери другое качество или открой внешнюю площадку.</p>}
+    </div>
+  )
+}
+
 function AnimeDetailPage() {
   const { animeId } = useParams()
+  const location = useLocation()
   const { user, openAuth, logout } = useAuth()
   const [state, setState] = useState({ status: 'loading', anime: null, characters: [], episodes: [], videos: [], providers: [] })
+  const [aniLiberty, setAniLiberty] = useState({ status: 'loading', release: null, episodes: [] })
   const [activeEpisode, setActiveEpisode] = useState(null)
+  const [activeAniEpisode, setActiveAniEpisode] = useState(null)
+  const [quality, setQuality] = useState('720')
   const [episodePage, setEpisodePage] = useState(1)
   const [hasMoreEpisodes, setHasMoreEpisodes] = useState(false)
   const [isLoadingMoreEpisodes, setIsLoadingMoreEpisodes] = useState(false)
@@ -95,6 +163,9 @@ function AnimeDetailPage() {
     setIsLoadingMoreEpisodes(false)
     setEpisodeLoadError(false)
     setState({ status: 'loading', anime: null, characters: [], episodes: [], videos: [], providers: [] })
+    setAniLiberty({ status: 'loading', release: null, episodes: [] })
+    setActiveAniEpisode(null)
+    setQuality('720')
 
     Promise.allSettled([
       fetchTenrai(`/anime/${animeId}/full?sfw-strict=true`, { signal: controller.signal }),
@@ -121,6 +192,18 @@ function AnimeDetailPage() {
       setEpisodePage(Number(episodeResponse?.pagination?.current_page) || 1)
       setHasMoreEpisodes(Boolean(episodeResponse?.pagination?.has_next_page))
       setActiveEpisode(sortedEpisodes[0] || null)
+
+      findAniLibertyRelease(animeId, [RUSSIAN_TITLES[animeId], anime.title_english, anime.title], { signal: controller.signal })
+        .then(({ release, episodes: aniEpisodes }) => {
+          if (controller.signal.aborted) return
+          setAniLiberty({ status: aniEpisodes.length ? 'ready' : 'empty', release, episodes: aniEpisodes })
+          setActiveAniEpisode(aniEpisodes[0] || null)
+        })
+        .catch((error) => {
+          if (!controller.signal.aborted && error.name !== 'AbortError') {
+            setAniLiberty({ status: 'error', release: null, episodes: [] })
+          }
+        })
     }).catch(() => {
       if (!controller.signal.aborted) setState({ status: 'error', anime: null, characters: [], episodes: [], videos: [], providers: [] })
     })
@@ -130,6 +213,11 @@ function AnimeDetailPage() {
       episodeMoreController.current?.abort()
     }
   }, [animeId])
+
+  useEffect(() => {
+    if (location.hash !== '#watch' || state.status !== 'ready') return
+    window.requestAnimationFrame(() => document.getElementById('watch')?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+  }, [location.hash, state.status, aniLiberty.status])
 
   const loadMoreEpisodes = async () => {
     if (!hasMoreEpisodes || isLoadingMoreEpisodes) return
@@ -189,6 +277,15 @@ function AnimeDetailPage() {
   const providers = state.providers.filter((provider) => safeExternalUrl(provider.url))
   const watchProvider = providers[0]
   const activeEpisodeImage = imageFor(activeEpisode)
+  const watchEpisodes = aniLiberty.episodes.length ? aniLiberty.episodes : state.episodes
+  const qualityOptions = activeAniEpisode
+    ? ['1080', '720', '480'].map((value) => ({ value, label: `${value}p`, url: safeStreamUrl(activeAniEpisode[`hls_${value}`]) })).filter((item) => item.url)
+    : []
+  const activeQuality = qualityOptions.some((item) => item.value === quality) ? quality : qualityOptions[0]?.value || quality
+  const streamUrl = qualityOptions.find((item) => item.value === activeQuality)?.url || null
+  const activeEpisodeNumber = activeAniEpisode?.ordinal ?? activeEpisode?.mal_id ?? 1
+  const activeEpisodeTitle = activeAniEpisode?.name || activeEpisode?.title || activeEpisode?.episode || `Серия ${activeEpisodeNumber}`
+  const episodePreview = activeAniEpisode?.preview?.thumbnail?.url || activeAniEpisode?.preview?.optimized?.thumbnail?.url || activeEpisodeImage
   const year = anime?.year || anime?.aired?.prop?.from?.year
   const episodeCount = anime?.episodes ? `${anime.episodes} серий` : anime?.type === 'Movie' ? 'Полнометражный фильм' : 'Выходит'
 
@@ -199,12 +296,12 @@ function AnimeDetailPage() {
         <Link to="/" className={styles.brand}><span className={styles.brandStar}>✦</span>hoshi<span>.</span></Link>
         <div className={styles.topbarActions}>
           <button className={styles.accountButton} type="button" onClick={user ? logout : openAuth}>{user ? 'Выйти' : 'Войти'}</button>
-          <Link to="/" className={styles.backLink}><span>←</span> Назад в каталог</Link>
+          <Link to="/catalog" className={styles.backLink}><span>←</span> Назад в каталог</Link>
         </div>
       </header>
 
       {state.status === 'loading' && <div className={styles.stateCard}><span className={styles.loader} /><p>Собираем историю из звёзд…</p></div>}
-      {state.status === 'error' && <div className={styles.stateCard}><span className={styles.stateIcon}>✧</span><h1>Не удалось загрузить аниме</h1><p>Проверь соединение и попробуй ещё раз.</p><button onClick={() => window.location.reload()}>Повторить</button><Link to="/">Вернуться в каталог</Link></div>}
+      {state.status === 'error' && <div className={styles.stateCard}><span className={styles.stateIcon}>✧</span><h1>Не удалось загрузить аниме</h1><p>Проверь соединение и попробуй ещё раз.</p><button onClick={() => window.location.reload()}>Повторить</button><Link to="/catalog">Вернуться в каталог</Link></div>}
 
       {anime && (
         <>
@@ -249,29 +346,42 @@ function AnimeDetailPage() {
               })}</div>
             </section>
 
-            {state.episodes.length > 0 && <section className={styles.watchSection} id="watch">
-              <div className={styles.sectionHeader}><div><p className={styles.eyebrow}>ПОЛНАЯ ИСТОРИЯ · СЕЗОН {seasonNumber}</p><h2>Смотреть серию<span>.</span></h2></div><span>{state.episodes.length} СЕРИЙ</span></div>
+            <section className={styles.watchSection} id="watch">
+              <div className={styles.sectionHeader}><div><p className={styles.eyebrow}>ПОЛНАЯ ИСТОРИЯ · СЕЗОН {seasonNumber}</p><h2>Смотреть серию<span>.</span></h2></div><span>{watchEpisodes.length} СЕРИЙ</span></div>
               <div className={styles.watchPanel}>
-                <div className={styles.watchScreen} style={activeEpisodeImage ? { backgroundImage: `linear-gradient(0deg, rgba(4, 14, 25, .84), rgba(4, 14, 25, .12)), url("${activeEpisodeImage}")` } : undefined}>
-                  <span className={styles.watchScreenTag}>СЕЗОН {seasonNumber} · HOSHI</span>
-                  <span className={styles.watchEpisodeNumber}>СЕРИЯ {String(activeEpisode?.mal_id || 1).padStart(2, '0')}</span>
-                  {watchProvider ? <a className={styles.watchPlayButton} href={safeExternalUrl(watchProvider.url)} target="_blank" rel="noopener noreferrer"><span>▶</span> Смотреть на {watchProvider.name}</a> : <span className={styles.watchUnavailable}>Официальная площадка не найдена</span>}
+                <div className={styles.watchMedia}>
+                  {streamUrl
+                    ? <HlsPlayer src={streamUrl} poster={episodePreview} title={activeEpisodeTitle} opening={activeAniEpisode?.opening} ending={activeAniEpisode?.ending} qualityOptions={qualityOptions} quality={activeQuality} onQualityChange={setQuality} />
+                    : <div className={styles.watchScreen} style={activeEpisodeImage ? { backgroundImage: `linear-gradient(0deg, rgba(4, 14, 25, .84), rgba(4, 14, 25, .12)), url("${activeEpisodeImage}")` } : undefined}>
+                      <span className={styles.watchScreenTag}>СЕЗОН {seasonNumber} · HOSHI</span>
+                      <span className={styles.watchEpisodeNumber}>СЕРИЯ {String(activeEpisodeNumber).padStart(2, '0')}</span>
+                      {aniLiberty.status === 'loading' ? <span className={styles.watchUnavailable}>Ищем серию для просмотра…</span>
+                        : watchProvider ? <a className={styles.watchPlayButton} href={safeExternalUrl(watchProvider.url)} target="_blank" rel="noopener noreferrer"><span>▶</span> Смотреть на {watchProvider.name}</a>
+                          : aniLiberty.release?.external_player ? <a className={styles.watchPlayButton} href={safeExternalUrl(aniLiberty.release.external_player)} target="_blank" rel="noopener noreferrer"><span>▶</span> Открыть внешний плеер</a>
+                            : <span className={styles.watchUnavailable}>Для этого аниме пока нет потока</span>}
+                    </div>}
                 </div>
                 <div className={styles.watchDetails}>
-                  <p className={styles.eyebrow}>ВЫБРАНА СЕРИЯ {String(activeEpisode?.mal_id || 1).padStart(2, '0')}</p>
-                  <h3>{activeEpisode?.title || `Серия ${activeEpisode?.mal_id || 1}`}</h3>
-                  <p>Выбери эпизод ниже. Полный просмотр доступен на официальной площадке, если она указана для этого аниме.</p>
-                  {watchProvider && <span className={styles.watchProviderLabel}>ПЛОЩАДКА · {watchProvider.name}</span>}
+                  <p className={styles.eyebrow}>СЕРИЯ {String(activeEpisodeNumber).padStart(2, '0')}</p>
+                  <h3>{activeEpisodeTitle}</h3>
+                  <p>{aniLiberty.release?.name?.main || 'Выбери серию из списка ниже.'}</p>
+                  {aniLiberty.release && <span className={styles.watchProviderLabel}>РУССКАЯ ОЗВУЧКА · ANILIBERTY</span>}
                 </div>
               </div>
-            </section>}
+            </section>
 
             <section className={styles.section} id="episodes">
-              <div className={styles.sectionHeader}><div><p className={styles.eyebrow}>СЕЗОН {seasonNumber} · ВЫБЕРИ ЭПИЗОД</p><h2>Серии<span>.</span></h2></div><span>{state.episodes.length ? `${state.episodes.length} В СПИСКЕ` : episodeCount.toUpperCase()}</span></div>
-              {activeEpisode && <p className={styles.activeEpisode}>Выбрана серия {activeEpisode.mal_id}: {activeEpisode.title || activeEpisode.episode || ''}</p>}
-              {state.episodes.length ? <div className={styles.episodeGrid}>{state.episodes.map((episode) => <button key={episode.mal_id} className={`${styles.episodeButton} ${activeEpisode?.mal_id === episode.mal_id ? styles.episodeActive : ''}`} onClick={() => setActiveEpisode(episode)} aria-label={`Выбрать серию ${episode.mal_id}`} aria-pressed={activeEpisode?.mal_id === episode.mal_id}><span className={styles.episodeNo}>{String(episode.mal_id).padStart(2, '0')}</span><span className={styles.episodeName}>{episode.title || episode.episode || `Серия ${episode.mal_id}`}</span><span className={styles.episodeArrow}>{activeEpisode?.mal_id === episode.mal_id ? '✓' : '+'}</span></button>)}</div> : <p className={styles.emptyNote}>Список серий для этого сезона пока не опубликован.</p>}
+              <div className={styles.sectionHeader}><div><p className={styles.eyebrow}>СЕЗОН {seasonNumber} · ВЫБЕРИ ЭПИЗОД</p><h2>Серии<span>.</span></h2></div><span>{watchEpisodes.length ? `${watchEpisodes.length} В СПИСКЕ` : episodeCount.toUpperCase()}</span></div>
+              {activeAniEpisode && <p className={styles.activeEpisode}>Выбрана серия {activeEpisodeNumber}: {activeEpisodeTitle}</p>}
+              {aniLiberty.status === 'loading' && !watchEpisodes.length ? <p className={styles.emptyNote}>Загружаем серии для просмотра…</p>
+                : watchEpisodes.length ? <div className={styles.episodeGrid}>{watchEpisodes.map((episode) => {
+                  const isAniEpisode = Boolean(episode.id)
+                  const episodeNumber = episode.ordinal ?? episode.mal_id ?? 1
+                  const selected = isAniEpisode ? activeAniEpisode?.id === episode.id : activeEpisode?.mal_id === episode.mal_id
+                  return <button key={episode.id || episode.mal_id} className={`${styles.episodeButton} ${selected ? styles.episodeActive : ''}`} onClick={() => isAniEpisode ? setActiveAniEpisode(episode) : setActiveEpisode(episode)} aria-label={`Выбрать серию ${episodeNumber}`} aria-pressed={selected}><span className={styles.episodeNo}>{String(episodeNumber).padStart(2, '0')}</span><span className={styles.episodeName}>{episode.name || episode.title || episode.episode || `Серия ${episodeNumber}`}</span><span className={styles.episodeArrow}>{selected ? '✓' : '+'}</span></button>
+                })}</div> : <p className={styles.emptyNote}>Список серий для этого сезона пока не опубликован.</p>}
               {(hasMoreEpisodes || episodeLoadError) && <button className={styles.episodeMoreButton} onClick={loadMoreEpisodes} disabled={isLoadingMoreEpisodes}>{isLoadingMoreEpisodes ? 'Загружаем серии…' : episodeLoadError ? 'Повторить загрузку серий' : 'Показать следующие серии'}<span>↓</span></button>}
-              <p className={styles.episodeNote}>Эпизоды и названия берутся из каталога. Доступность и перевод зависят от официальной площадки.</p>
+              <p className={styles.episodeNote}>Если поток AniLiberty доступен, серия откроется прямо на этой странице.</p>
             </section>
 
             <div className={styles.columns}>

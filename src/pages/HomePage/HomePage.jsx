@@ -316,7 +316,7 @@ const HomePage = () => {
         </a>
         <nav className={styles.navigation} aria-label="Основная навигация">
           <a className={styles.navActive} href="#top">Главная</a>
-          <a href="#catalog" onClick={() => setFavoritesOnly(false)}>Каталог</a>
+          <a href="/catalog">Каталог</a>
           <a href="#catalog" onClick={() => { setFavoritesOnly(false); setActiveFilter('Фантастика') }}>Жанры</a>
           <a href="#catalog" onClick={() => { setFavoritesOnly(true); setActiveFilter('Все') }}>Избранное{favorites.length > 0 && <span className={styles.favoriteCount}>{favorites.length}</span>}</a>
           <button className={styles.accountButton} type="button" onClick={user ? logout : openAuth}>{user ? 'Выйти' : 'Войти'}</button>
