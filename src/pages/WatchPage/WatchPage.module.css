@@ -104,6 +104,12 @@
 .videoFrame { position: relative; background: radial-gradient(ellipse at center, #102d42, #020a11 70%); }
 .videoFrame::after { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4, 15, 26, .32), transparent 21%, transparent 72%, rgba(4, 15, 26, .16)); content: ''; pointer-events: none; }
 .player video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #020a11; object-fit: contain; }
+.playerSplash { position: absolute; z-index: 3; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #eaf8ff; background: radial-gradient(circle at center, rgba(92, 176, 231, .22), transparent 32%), linear-gradient(145deg, rgba(7, 26, 45, .94), rgba(4, 15, 30, .92)); pointer-events: none; animation: splashIn .35s ease-out both; }
+.playerSplash::before, .playerSplash::after { position: absolute; width: min(32vw, 270px); aspect-ratio: 1; border: 1px solid rgba(156, 220, 255, .18); border-radius: 50%; content: ''; }
+.playerSplash::after { width: min(22vw, 190px); border-color: rgba(166, 226, 255, .12); }
+.playerSplash > span { color: #a6e3ff; font-size: clamp(56px, 10vw, 104px); line-height: 1; text-shadow: 0 0 38px rgba(100, 194, 251, .66); animation: starPulse 2.3s ease-in-out infinite; }
+.playerSplash > strong { font: 800 clamp(18px, 3vw, 28px) Manrope, sans-serif; letter-spacing: -.08em; }
+.playerSplash > small { color: #8eb6d4; font-size: 8px; letter-spacing: .2em; }
 .videoTitle { position: absolute; z-index: 2; top: 18px; left: 20px; max-width: calc(100% - 40px); overflow: hidden; color: rgba(233, 247, 255, .9); text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 2px 12px #000; font-size: 11px; }
 .playerError { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 12px; padding: 12px; color: #e7f4ff; border-top: 1px solid rgba(255, 176, 116, .2); background: #261c1a; font-size: 11px; }
 .playerError button, .noStream button { min-height: 31px; padding: 0 12px; color: #dff4ff; border: 1px solid rgba(141, 220, 255, .28); border-radius: 6px; background: rgba(41, 105, 135, .3); font: inherit; cursor: pointer; }
@@ -143,6 +149,8 @@
 .footer { display: flex; justify-content: space-between; gap: 15px; margin-top: 48px; padding: 20px 0; border-top: 1px solid rgba(176, 209, 255, .11); color: #728ba8; font-size: 10px; }
 .message, .header, .content { isolation: isolate; }
 @keyframes skipIn { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes splashIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes starPulse { 50% { transform: scale(1.12) rotate(12deg); opacity: .78; } }
 @media (max-width: 760px) { .header, .content { width: calc(100% - 32px); } .hero { min-height: 220px; margin-top: 16px; padding: 24px; } .episodeGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .footer { flex-direction: column; } }
 
 /* Keep the full detail layout readable in the narrow in-app preview and on phones. */

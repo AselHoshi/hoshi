@@ -3,6 +3,8 @@
   --muted: #92a7c6;
   --blue: #8ddcff;
   --mint: #a7ffd9;
+  position: relative;
+  isolation: isolate;
   min-height: 100vh;
   color: var(--ink);
   background:
@@ -11,6 +13,7 @@
     linear-gradient(145deg, #081923, #0b202b 48%, #071722);
   font-family: 'DM Sans', sans-serif;
 }
+.page::before { position: absolute; z-index: -1; inset: 0; background-image: radial-gradient(1px 1px at 13% 10%, rgba(214, 243, 255, .82) 98%, transparent), radial-gradient(1px 1px at 78% 16%, rgba(214, 243, 255, .76) 98%, transparent), radial-gradient(1px 1px at 34% 38%, rgba(214, 243, 255, .7) 98%, transparent), radial-gradient(1px 1px at 91% 72%, rgba(214, 243, 255, .65) 98%, transparent), radial-gradient(1px 1px at 55% 89%, rgba(214, 243, 255, .72) 98%, transparent); background-size: 310px 270px; content: ''; pointer-events: none; }
 
 .header, .content { position: relative; z-index: 1; width: min(1240px, calc(100% - 72px)); margin: 0 auto; }
 .header { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 28px; border-bottom: 1px solid rgba(176, 209, 255, .12); }
@@ -27,8 +30,9 @@
 .searchBox input { width: 100%; min-width: 0; color: #e7f4ff; border: 0; outline: 0; background: transparent; font: inherit; font-size: 11px; }
 .searchBox input::placeholder { color: #748ba9; }
 .searchBox button { padding: 0; color: #a5bedb; border: 0; background: transparent; cursor: pointer; font-size: 18px; }
-.intro { padding: 68px 0 38px; border-bottom: 1px solid rgba(176, 209, 255, .1); }
-.introRow { display: flex; align-items: end; justify-content: space-between; gap: 25px; }
+.intro { position: relative; isolation: isolate; min-height: 198px; display: flex; align-items: center; padding: 45px 0 38px; overflow: hidden; border-bottom: 1px solid rgba(176, 209, 255, .1); background: radial-gradient(circle at 84% 54%, transparent 0 82px, rgba(141, 220, 255, .2) 83px 85px, transparent 86px 128px, rgba(141, 220, 255, .12) 129px 131px, transparent 132px), radial-gradient(ellipse at 83% 60%, rgba(34, 103, 173, .3), transparent 24rem); }
+.intro::after { position: absolute; z-index: 0; top: 50%; right: 8%; color: rgba(155, 218, 250, .18); content: '✦'; font-family: Georgia, serif; font-size: clamp(180px, 25vw, 320px); line-height: 1; text-shadow: 0 0 58px rgba(89, 174, 227, .28); transform: translateY(-52%) rotate(-8deg); pointer-events: none; }
+.introRow { position: relative; z-index: 1; display: flex; align-items: end; justify-content: space-between; gap: 25px; }
 .intro h1 { margin: 0; color: #f6fbff; font-family: Manrope, sans-serif; font-size: clamp(42px, 6vw, 68px); font-weight: 600; letter-spacing: -.065em; line-height: 1; }
 .intro h1 > span { color: #8ddcff; }
 .catalog { padding: 27px 0 0; }
@@ -97,6 +101,8 @@
   .posterTitle { font-size: 16px; }
   .toolbar { align-items: end; }
   .resultCount { align-self: end; }
+  .intro { min-height: 168px; }
+  .intro::after { right: 1%; opacity: .75; }
 }
 
 @media (max-width: 620px) {
@@ -107,6 +113,7 @@
   .navigation { min-height: 35px; gap: 18px; }
   .searchBox { order: 3; width: 100%; }
   .intro { padding: 42px 0 28px; }
+  .intro::after { right: -14%; font-size: 190px; }
   .introRow { align-items: start; }
   .intro h1 { font-size: 44px; }
   .advancedFilters { gap: 9px; padding: 11px; }

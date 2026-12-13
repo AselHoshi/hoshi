@@ -58,12 +58,14 @@ function HlsVideo({ src, poster, title, opening, ending, quality, onQualityChang
   const [attempt, setAttempt] = useState(0)
   const [error, setError] = useState('')
   const [currentTime, setCurrentTime] = useState(0)
+  const [videoReady, setVideoReady] = useState(false)
   const [pseudoFullscreen, setPseudoFullscreen] = useState(false)
   useEffect(() => {
     const video = videoRef.current
     if (!video || !src) return undefined
     recoveryRef.current = { network: false, media: false }
     handledRef.current = false
+    setVideoReady(false)
     setError('')
     const handleFatal = () => {
       if (handledRef.current) return
@@ -150,7 +152,8 @@ function HlsVideo({ src, poster, title, opening, ending, quality, onQualityChang
   const skipLabel = inOpening ? 'Пропустить опенинг' : 'Пропустить эндинг'
   return <div className={styles.player}>
     <div className={`${styles.videoFrame} ${pseudoFullscreen ? styles.pseudoFullscreen : ''}`} ref={videoFrameRef}>
-      <video ref={videoRef} controls playsInline preload="metadata" poster={poster || undefined} aria-label={title} onDoubleClick={toggleFullscreen} onTimeUpdate={(event) => setCurrentTime(event.currentTarget.currentTime)} onSeeking={(event) => setCurrentTime(event.currentTarget.currentTime)} onEnded={onEnded} />
+      <video ref={videoRef} controls playsInline preload="metadata" poster={poster || undefined} aria-label={title} onDoubleClick={toggleFullscreen} onCanPlay={() => setVideoReady(true)} onPlaying={() => setVideoReady(true)} onTimeUpdate={(event) => setCurrentTime(event.currentTarget.currentTime)} onSeeking={(event) => setCurrentTime(event.currentTarget.currentTime)} onEnded={onEnded} />
+      {!videoReady && !error && <div className={styles.playerSplash} aria-label="Hoshi загружает серию"><span>✦</span><strong>hoshi.</strong><small>ПРИЯТНОГО ПРОСМОТРА</small></div>}
       {toolbar && <div className={styles.videoOverlayControls}>{toolbar}
         {options.length > 1 && <label className={styles.qualityControl}>Качество<select aria-label="Качество" value={quality} onChange={(event) => onQualityChange(event.target.value)}>{options.map((option) => <option key={option.value} value={option.value}>{option.value}p</option>)}</select></label>}
         {skipTarget !== null && <button type="button" className={styles.skipButton} onClick={() => skip(skipTarget)}>{skipLabel}</button>}
