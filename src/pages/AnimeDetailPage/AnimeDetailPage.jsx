@@ -89,33 +89,64 @@ function StarIcon({ size = 17 }) {
 
 function HlsPlayer({ src, poster, title, opening, ending, qualityOptions, quality, onQualityChange }) {
   const videoRef = useRef(null)
+  const recoveryRef = useRef({ network: false, media: false })
+  const handledRef = useRef(false)
   const [streamError, setStreamError] = useState(false)
 
   useEffect(() => {
     const video = videoRef.current
     if (!video || !src) return undefined
     setStreamError(false)
+    recoveryRef.current = { network: false, media: false }
+    handledRef.current = false
+    let hls = null
+
+    const handleFatal = () => {
+      if (handledRef.current) return
+      handledRef.current = true
+      const fallback = qualityOptions
+        .filter((option) => Number(option.value) < Number(quality))
+        .sort((a, b) => Number(b.value) - Number(a.value))[0]
+
+      if (fallback) onQualityChange(fallback.value)
+      else setStreamError(true)
+    }
+    const handleVideoError = () => handleFatal()
+    video.crossOrigin = 'anonymous'
 
     if (video.canPlayType('application/vnd.apple.mpegurl')) {
       video.src = src
       video.play().catch(() => {})
-      return () => { video.removeAttribute('src'); video.load() }
+    } else if (Hls.isSupported()) {
+      hls = new Hls({ enableWorker: true, lowLatencyMode: false, xhrSetup: (xhr) => { xhr.withCredentials = false } })
+      hls.loadSource(src)
+      hls.attachMedia(video)
+      hls.on(Hls.Events.MANIFEST_PARSED, () => video.play().catch(() => {}))
+      hls.on(Hls.Events.ERROR, (_event, data) => {
+        if (!data.fatal) return
+        if (data.type === Hls.ErrorTypes.NETWORK_ERROR && !recoveryRef.current.network) {
+          recoveryRef.current.network = true
+          hls.startLoad()
+        } else if (data.type === Hls.ErrorTypes.MEDIA_ERROR && !recoveryRef.current.media) {
+          recoveryRef.current.media = true
+          hls.recoverMediaError()
+        } else {
+          handleFatal()
+        }
+      })
+    } else {
+      queueMicrotask(handleFatal)
     }
 
-    if (!Hls.isSupported()) {
-      setStreamError(true)
-      return undefined
+    video.addEventListener('error', handleVideoError)
+    return () => {
+      video.removeEventListener('error', handleVideoError)
+      hls?.destroy()
+      video.pause()
+      video.removeAttribute('src')
+      video.load()
     }
-
-    const hls = new Hls()
-    hls.loadSource(src)
-    hls.attachMedia(video)
-    hls.on(Hls.Events.MANIFEST_PARSED, () => video.play().catch(() => {}))
-    hls.on(Hls.Events.ERROR, (_event, data) => {
-      if (data.fatal) setStreamError(true)
-    })
-    return () => hls.destroy()
-  }, [src])
+  }, [src, quality, qualityOptions, onQualityChange])
 
   const skipTo = (time) => {
     if (Number.isFinite(Number(time))) videoRef.current.currentTime = Number(time)
@@ -148,7 +179,7 @@ function AnimeDetailPage() {
   const [aniLiberty, setAniLiberty] = useState({ status: 'loading', release: null, episodes: [] })
   const [activeEpisode, setActiveEpisode] = useState(null)
   const [activeAniEpisode, setActiveAniEpisode] = useState(null)
-  const [quality, setQuality] = useState('720')
+  const [quality, setQuality] = useState('480')
   const [episodePage, setEpisodePage] = useState(1)
   const [hasMoreEpisodes, setHasMoreEpisodes] = useState(false)
   const [isLoadingMoreEpisodes, setIsLoadingMoreEpisodes] = useState(false)
@@ -165,7 +196,7 @@ function AnimeDetailPage() {
     setState({ status: 'loading', anime: null, characters: [], episodes: [], videos: [], providers: [] })
     setAniLiberty({ status: 'loading', release: null, episodes: [] })
     setActiveAniEpisode(null)
-    setQuality('720')
+    setQuality('480')
 
     Promise.allSettled([
       fetchTenrai(`/anime/${animeId}/full?sfw-strict=true`, { signal: controller.signal }),
@@ -278,9 +309,9 @@ function AnimeDetailPage() {
   const watchProvider = providers[0]
   const activeEpisodeImage = imageFor(activeEpisode)
   const watchEpisodes = aniLiberty.episodes.length ? aniLiberty.episodes : state.episodes
-  const qualityOptions = activeAniEpisode
+  const qualityOptions = useMemo(() => activeAniEpisode
     ? ['1080', '720', '480'].map((value) => ({ value, label: `${value}p`, url: safeStreamUrl(activeAniEpisode[`hls_${value}`]) })).filter((item) => item.url)
-    : []
+    : [], [activeAniEpisode])
   const activeQuality = qualityOptions.some((item) => item.value === quality) ? quality : qualityOptions[0]?.value || quality
   const streamUrl = qualityOptions.find((item) => item.value === activeQuality)?.url || null
   const activeEpisodeNumber = activeAniEpisode?.ordinal ?? activeEpisode?.mal_id ?? 1
