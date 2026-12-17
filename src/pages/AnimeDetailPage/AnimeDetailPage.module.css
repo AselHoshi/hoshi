@@ -35,6 +35,10 @@
   justify-content: space-between;
 }
 
+.topbarLinks { display: flex; align-items: center; gap: 24px; }
+.profileNav { color: #a9c4dc; text-decoration: none; font-size: 12px; transition: color .2s; }
+.profileNav:hover { color: #fff; }
+
 .brand,
 .footer > a:first-child {
   color: #f1f8ff;
@@ -282,6 +286,8 @@
   .topbar,
   .content { width: min(100% - 32px, 520px); }
   .topbar { height: 65px; }
+  .topbarLinks { gap: 13px; }
+  .profileNav, .backLink { font-size: 11px; }
   .hero { min-height: 590px; align-items: end; border-radius: 14px; }
   .heroImage { background-position: 62% center; opacity: .55; }
   .heroShade { background: linear-gradient(0deg, #071526 0%, #09192be8 46%, #08182c55 100%); }

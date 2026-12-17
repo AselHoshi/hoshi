@@ -113,6 +113,9 @@
 .navigation a { position: relative; display: inline-flex; align-items: center; gap: 7px; height: 100%; color: #8fa3c0; text-decoration: none; font-size: 12px; transition: color .2s ease; }
 .navigation a:hover, .navigation .navActive { color: #edf7ff; }
 .navigation .navActive::after { position: absolute; right: 0; bottom: -1px; left: 0; height: 2px; background: #80d5ff; content: ''; box-shadow: 0 0 12px rgba(128, 213, 255, .65); }
+.profileLink { display: inline-flex; align-items: center; gap: 8px; color: #c8d9ed; text-decoration: none; font-size: 11px; transition: color .2s; }
+.profileLink:hover { color: #fff; }
+.profileAvatar { display: grid; place-items: center; width: 32px; height: 32px; color: #e9faff; border: 1px solid rgba(154, 221, 255, .45); border-radius: 50%; background: linear-gradient(145deg, #457ba0, #243f6b 58%, #5d3977); box-shadow: 0 0 19px rgba(111, 190, 235, .18); font-family: serif; font-size: 15px; }
 .favoriteCount { display: grid; place-items: center; width: 17px; height: 17px; color: #0a1b32; border-radius: 50%; background: #a3e4ff; font-size: 10px; font-weight: 700; }
 
 .searchBox {
@@ -335,6 +338,7 @@
 @media (max-width: 1040px) {
   .header, .content { width: min(100% - 48px, 900px); }
   .navigation { gap: 21px; }
+  .profileLink { gap: 6px; }
   .hero { min-height: 410px; }
   .heroCopy { padding-left: 40px; }
   .cardGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 23px 17px; }
@@ -350,6 +354,8 @@
   .brandMark { width: 28px; height: 28px; }
   .navigation { order: 3; width: 100%; height: 35px; justify-content: space-between; gap: 10px; margin-top: 10px; }
   .navigation a { font-size: 10px; }
+  .profileLink { order: 2; margin-left: auto; margin-right: 12px; font-size: 9px; }
+  .profileAvatar { width: 28px; height: 28px; }
   .searchBox { width: min(190px, 53%); height: 34px; }
   .hero { min-height: 494px; margin-top: 17px; border-radius: 13px; }
   .heroScene { background: radial-gradient(ellipse at 78% 35%, rgba(101, 182, 233, .58), transparent 39%), linear-gradient(180deg, #15375b 0%, #214f76 55%, #1a4567 100%); }

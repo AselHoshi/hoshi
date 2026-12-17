@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import styles from './HomePage.module.css'
 import { fetchTenrai } from '../../api/tenrai'
 
@@ -310,6 +310,9 @@ const HomePage = () => {
           <a href="#catalog" onClick={() => { setFavoritesOnly(false); setActiveFilter('Фантастика') }}>Жанры</a>
           <a href="#catalog" onClick={() => { setFavoritesOnly(true); setActiveFilter('Все') }}>Избранное{favorites.length > 0 && <span className={styles.favoriteCount}>{favorites.length}</span>}</a>
         </nav>
+        <Link className={styles.profileLink} to="/profile" aria-label="Открыть профиль">
+          <span className={styles.profileAvatar}>星</span><span>Профиль</span>
+        </Link>
         <label className={styles.searchBox}>
           <SearchIcon />
           <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Найти аниме..." aria-label="Найти аниме" />

@@ -182,7 +182,10 @@ function AnimeDetailPage() {
       <div className={styles.stars} aria-hidden="true" />
       <header className={styles.topbar}>
         <Link to="/" className={styles.brand}><span className={styles.brandStar}>✦</span>hoshi<span>.</span></Link>
-        <Link to="/" className={styles.backLink}><span>←</span> Назад в каталог</Link>
+        <div className={styles.topbarLinks}>
+          <Link to="/profile" className={styles.profileNav}>Профиль</Link>
+          <Link to="/" className={styles.backLink}><span>←</span> Назад в каталог</Link>
+        </div>
       </header>
 
       {state.status === 'loading' && <div className={styles.stateCard}><span className={styles.loader} /><p>Собираем историю из звёзд…</p></div>}
