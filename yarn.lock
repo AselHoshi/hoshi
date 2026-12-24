@@ -230,6 +230,442 @@
     "@eslint/core" "^1.2.1"
     levn "^0.4.1"
 
+"@firebase/ai@3.2.0":
+  version "3.2.0"
+  resolved "https://registry.npmjs.org/@firebase/ai/-/ai-3.2.0.tgz"
+  integrity sha512-PPLVFRpyHi0Iow5a8BO8s1QI94tBKGQyL9jUG/Z+m/nrtdwyKLM1F+rTh00CI+MFsMw6gjf87ca8Q6FKwKFQJg==
+  dependencies:
+    "@firebase/app-check-interop-types" "0.3.6"
+    "@firebase/component" "0.7.6"
+    "@firebase/logger" "0.5.2"
+    "@firebase/util" "1.15.4"
+    tslib "^2.1.0"
+
+"@firebase/analytics-compat@0.2.33":
+  version "0.2.33"
+  resolved "https://registry.npmjs.org/@firebase/analytics-compat/-/analytics-compat-0.2.33.tgz"
+  integrity sha512-gixGR0fDBH+PA7D4iPqhQvGhx5EflyPXpAwyQNeOhhyh3GHa5YpDYY/s2In7l0OqWkBDZnkCbnckL6kqHyZnSg==
+  dependencies:
+    "@firebase/analytics" "0.10.27"
+    "@firebase/analytics-types" "0.8.5"
+    "@firebase/component" "0.7.6"
+    "@firebase/util" "1.15.4"
+    tslib "^2.1.0"
+
+"@firebase/analytics-types@0.8.5":
+  version "0.8.5"
+  resolved "https://registry.npmjs.org/@firebase/analytics-types/-/analytics-types-0.8.5.tgz"
+  integrity sha512-kdnooE7Bis2jEnsqcerRwn/UQpH5D3uvHpku7OdUM9TJN3omlu6iYtbyAQ6XkAJRgJtO0aNf9OOkW8J6D59oCA==
+
+"@firebase/analytics@0.10.27":
+  version "0.10.27"
+  resolved "https://registry.npmjs.org/@firebase/analytics/-/analytics-0.10.27.tgz"
+  integrity sha512-RTglABwfhWoa6smZiDgjioDi5G+D7QfGU6/PMaU8BdFt6VeRMETpdJK2VluKeZwdQBU1WWgWlGWEpZHV2I369Q==
+  dependencies:
+    "@firebase/component" "0.7.6"
+    "@firebase/installations" "0.6.25"
+    "@firebase/logger" "0.5.2"
+    "@firebase/util" "1.15.4"
+    tslib "^2.1.0"
+
+"@firebase/app-check-compat@0.5.0":
+  version "0.5.0"
+  resolved "https://registry.npmjs.org/@firebase/app-check-compat/-/app-check-compat-0.5.0.tgz"
+  integrity sha512-OxIuBqn9FOMvxKlbCsi3zsW6XQWi5MlAPWRz/OYKur+fh89G+jXpDzj2EOtFVBJEIQolL2PnF9QrzPurjGDq/g==
+  dependencies:
+    "@firebase/app-check" "0.14.0"
+    "@firebase/app-check-types" "0.6.0"
+    "@firebase/component" "0.7.6"
+    "@firebase/logger" "0.5.2"
+    "@firebase/util" "1.15.4"
+    tslib "^2.1.0"
+
+"@firebase/app-check-interop-types@0.3.6":
+  version "0.3.6"
+  resolved "https://registry.npmjs.org/@firebase/app-check-interop-types/-/app-check-interop-types-0.3.6.tgz"
+  integrity sha512-XH0ap2SWWUivxMhy4s3yPWpu5q+6qHwo2cAMET8WkUSYM6cmqIGTkE7OvKt5xVswTdtROF3MkvDSCciJZ5BvJQ==
+
+"@firebase/app-check-types@0.6.0":
+  version "0.6.0"
+  resolved "https://registry.npmjs.org/@firebase/app-check-types/-/app-check-types-0.6.0.tgz"
+  integrity sha512-67be9hV1W1Tc4av/tPSNwk9IX22sVsnOfJLQnZu08vz41vRHVKlatAgmB6q8XiuDzOBTCxHthY2RZjkI1DLjeg==
+
+"@firebase/app-check@0.14.0":
+  version "0.14.0"
+  resolved "https://registry.npmjs.org/@firebase/app-check/-/app-check-0.14.0.tgz"
+  integrity sha512-gidCtpXxMlkNy/VSTzDpL8+fDD5OW/xT+41OV05EDl0zZeEThS0HOq2tXc7umY4hp9GhXeWZfGaLIJmUu3jiog==
+  dependencies:
+    "@firebase/component" "0.7.6"
+    "@firebase/logger" "0.5.2"
+    "@firebase/util" "1.15.4"
+    tslib "^2.1.0"
+
+"@firebase/app-compat@0.5.24", "@firebase/app-compat@0.x":
+  version "0.5.24"
+  resolved "https://registry.npmjs.org/@firebase/app-compat/-/app-compat-0.5.24.tgz"
+  integrity sha512-0RtW6DmLQ+ICYG0t4wt3xhodDoYXwJmaAVfrvBW6p77I3PAemB+64zQxxpm1eG8BgE+CW6L4nYGTxNfeF3hIEQ==
+  dependencies:
+    "@firebase/app" "0.16.8"
+    "@firebase/component" "0.7.6"
+    "@firebase/logger" "0.5.2"
+    "@firebase/util" "1.15.4"
+    tslib "^2.1.0"
+
+"@firebase/app-types@0.9.6", "@firebase/app-types@0.x":
+  version "0.9.6"
+  resolved "https://registry.npmjs.org/@firebase/app-types/-/app-types-0.9.6.tgz"
+  integrity sha512-yPLahy7Esfu2w/yme3msVK4xTkDXQqq6szfQn8yVOQpCKiT5GVFjqNpLbuz6NkX0WuTwUidkmPewW3r4xkvpeg==
+  dependencies:
+    "@firebase/logger" "0.5.2"
+
+"@firebase/app@0.16.8", "@firebase/app@0.x":
+  version "0.16.8"
+  resolved "https://registry.npmjs.org/@firebase/app/-/app-0.16.8.tgz"
+  integrity sha512-S2FpkaySmG+sUTJ93c8GwySfUOKSLaHJVuQokWHoZmH3qrQQKvWk3A3lYfKu7ytpBbsppNB/+WbJDzOvaoGKlA==
+  dependencies:
+    "@firebase/component" "0.7.6"
+    "@firebase/logger" "0.5.2"
+    "@firebase/util" "1.15.4"
+    idb "7.1.1"
+    tslib "^2.1.0"
+
+"@firebase/auth-compat@0.6.17":
+  version "0.6.17"
+  resolved "https://registry.npmjs.org/@firebase/auth-compat/-/auth-compat-0.6.17.tgz"
+  integrity sha512-0fxZi+smUYFdjPwl4dX0x7HfASMhClYJGZ6H3lzArmtGk0eUCUDJJDMAI8UREd+5rbXPX1bdOW6bKm+/CdLYGA==
+  dependencies:
+    "@firebase/auth" "1.13.12"
+    "@firebase/auth-types" "0.13.2"
+    "@firebase/component" "0.7.6"
+    "@firebase/util" "1.15.4"
+    tslib "^2.1.0"
+
+"@firebase/auth-interop-types@0.2.6":
+  version "0.2.6"
+  resolved "https://registry.npmjs.org/@firebase/auth-interop-types/-/auth-interop-types-0.2.6.tgz"
+  integrity sha512-FgwZqDrBqgK0BHI70QTv1v/5wmuDF9f8fsJFvKSxoRlK2PPfSQtZAk2jhXu4pe9BZzFi/e4UYusU/bEQHdf6Qg==
+
+"@firebase/auth-types@0.13.2":
+  version "0.13.2"
+  resolved "https://registry.npmjs.org/@firebase/auth-types/-/auth-types-0.13.2.tgz"
+  integrity sha512-OU+miuoSxIWYN7GT291d2ylVJBL3k/OePo7/JDSoQtkFQoEiGBc4AHuMjj/seqFIsHrqnjrAfRCk4pfufoJolQ==
+
+"@firebase/auth@1.13.12":
+  version "1.13.12"
+  resolved "https://registry.npmjs.org/@firebase/auth/-/auth-1.13.12.tgz"
+  integrity sha512-2s7LplM5LShicsE1F1YanJoZnFO5uAtFeIdbKOl16RdCOS1QQFmSUKVtY1m5y9eKhxiLY/YKAZ7BJJg0VLEYsQ==
+  dependencies:
+    "@firebase/component" "0.7.6"
+    "@firebase/logger" "0.5.2"
+    "@firebase/util" "1.15.4"
+    tslib "^2.1.0"
+
+"@firebase/component@0.7.6":
+  version "0.7.6"
+  resolved "https://registry.npmjs.org/@firebase/component/-/component-0.7.6.tgz"
+  integrity sha512-M9+ay4ux2loCZdhZtzTiQZCuP3TSfJRQ4jBKRUj5iPZyJj7Rxch/9PL2DijRV8142Ma8fpdo7tu0Bh1IGtDi5w==
+  dependencies:
+    "@firebase/util" "1.15.4"
+    tslib "^2.1.0"
+
+"@firebase/crashlytics@0.2.1":
+  version "0.2.1"
+  resolved "https://registry.npmjs.org/@firebase/crashlytics/-/crashlytics-0.2.1.tgz"
+  integrity sha512-S7XU53L5KmeKx2wJOngWhfmIUMt8AdNdxBYIo1ag5tZBHt2bA3Ml3xlacqZ4r9HaRsU6X2dO+dLHEl/fTcnvzg==
+  dependencies:
+    "@firebase/component" "0.7.6"
+    "@firebase/installations" "0.6.25"
+    "@firebase/util" "1.15.4"
+    "@opentelemetry/api" "^1.10.0"
+    "@opentelemetry/browser-api" "^0.1.0"
+    "@opentelemetry/browser-instrumentation" "^0.11.0"
+    "@opentelemetry/core" "^3.1.1"
+    "@opentelemetry/instrumentation" "^0.301.2"
+    "@opentelemetry/instrumentation-document-load" "^0.70.0"
+    "@opentelemetry/instrumentation-fetch" "^0.301.2"
+    "@opentelemetry/instrumentation-xml-http-request" "^0.301.2"
+    "@opentelemetry/otlp-exporter-base" "^0.301.2"
+    "@opentelemetry/otlp-transformer" "^0.301.2"
+    "@opentelemetry/resources" "^3.1.1"
+    "@opentelemetry/sdk-logs" "^3.1.1"
+    "@opentelemetry/sdk-trace" "^3.1.1"
+    "@opentelemetry/semantic-conventions" "^1.45.0"
+    tslib "^2.1.0"
+
+"@firebase/data-connect@0.7.5":
+  version "0.7.5"
+  resolved "https://registry.npmjs.org/@firebase/data-connect/-/data-connect-0.7.5.tgz"
+  integrity sha512-YLUGiUqqAcW8IXv2Q3mPmeGBKVwY4pn1StGwyGPJbuRdPG03aYTf+EVsbB7pUkYf1w46sfQuvEmfyIFfHf6ZXg==
+  dependencies:
+    "@firebase/auth-interop-types" "0.2.6"
+    "@firebase/component" "0.7.6"
+    "@firebase/logger" "0.5.2"
+    "@firebase/util" "1.15.4"
+    tslib "^2.1.0"
+
+"@firebase/database-compat@2.1.9":
+  version "2.1.9"
+  resolved "https://registry.npmjs.org/@firebase/database-compat/-/database-compat-2.1.9.tgz"
+  integrity sha512-BMLyRFVS0lqMEQm4fvH5sPzD7QvmrRfp/QoK0+V6mw75HG5JXA4PMpTmeOn0V2TKFiv1nVNU5IO6MJPU86Ph+A==
+  dependencies:
+    "@firebase/component" "0.7.6"
+    "@firebase/database" "1.1.7"
+    "@firebase/database-types" "1.0.23"
+    "@firebase/logger" "0.5.2"
+    "@firebase/util" "1.15.4"
+    tslib "^2.1.0"
+
+"@firebase/database-types@1.0.23":
+  version "1.0.23"
+  resolved "https://registry.npmjs.org/@firebase/database-types/-/database-types-1.0.23.tgz"
+  integrity sha512-+nSXjrjM7nGvixjfv6nlXDd2El0UC1HVb86TO3rOzVGk/BV/qyfsrBKLZlMfa0q/W1/RIGK0VDStcf/jZ7XpRg==
+  dependencies:
+    "@firebase/app-types" "0.9.6"
+    "@firebase/util" "1.15.4"
+
+"@firebase/database@1.1.7":
+  version "1.1.7"
+  resolved "https://registry.npmjs.org/@firebase/database/-/database-1.1.7.tgz"
+  integrity sha512-5NDqCxRUxh39hsL90+vqI3vJJWQtV/jrkoulaKybvuh9Hc91RMMUyZ1EWaHH6oSGOSoXTj4BK3AzbiRevheTeA==
+  dependencies:
+    "@firebase/app-check-interop-types" "0.3.6"
+    "@firebase/auth-interop-types" "0.2.6"
+    "@firebase/component" "0.7.6"
+    "@firebase/logger" "0.5.2"
+    "@firebase/util" "1.15.4"
+    faye-websocket "0.11.4"
+    tslib "^2.1.0"
+
+"@firebase/firestore-compat@0.4.19":
+  version "0.4.19"
+  resolved "https://registry.npmjs.org/@firebase/firestore-compat/-/firestore-compat-0.4.19.tgz"
+  integrity sha512-wjFbpKYHOvFVh62pXh1GpPKDx+LTZabHQqcxKJY3+gC+t53eJXP2FdJYXJAAoPyxPD8AZHaYPXVFBw350VwZVg==
+  dependencies:
+    "@firebase/component" "0.7.6"
+    "@firebase/firestore" "4.21.0"
+    "@firebase/firestore-types" "3.0.5"
+    "@firebase/util" "1.15.4"
+    tslib "^2.1.0"
+
+"@firebase/firestore-types@3.0.5":
+  version "3.0.5"
+  resolved "https://registry.npmjs.org/@firebase/firestore-types/-/firestore-types-3.0.5.tgz"
+  integrity sha512-dbdMAQkMd5dwWc48eupz/Y6/E9ruat3+gY5lhVKscvvT/HnDBEEMzJW38zdKhgdnglZHGk2vUsJMOHAphMHGMA==
+
+"@firebase/firestore@4.21.0":
+  version "4.21.0"
+  resolved "https://registry.npmjs.org/@firebase/firestore/-/firestore-4.21.0.tgz"
+  integrity sha512-2TxqkBA//xFACRZhFkq86E91IgzAwh8VXRYrlbeMT05f7xsaNxojVbmwNZZa1FsSq+rQGInAUfFZIyS5oCUAFA==
+  dependencies:
+    "@firebase/component" "0.7.6"
+    "@firebase/logger" "0.5.2"
+    "@firebase/util" "1.15.4"
+    "@firebase/webchannel-wrapper" "1.0.7"
+    "@grpc/grpc-js" "~1.14.7"
+    "@grpc/proto-loader" "^0.8.0"
+    re2js "^2.8.3"
+    tslib "^2.1.0"
+
+"@firebase/functions-compat@0.5.1":
+  version "0.5.1"
+  resolved "https://registry.npmjs.org/@firebase/functions-compat/-/functions-compat-0.5.1.tgz"
+  integrity sha512-jdV8MupxUt77VGwN6OiOboZx50u7NrjJRFXv32jNJnr2ZEiwOT5sHJcwWf4Y6Pe0aHwlYnXOts7ri3PyrYV0GQ==
+  dependencies:
+    "@firebase/component" "0.7.6"
+    "@firebase/functions" "0.15.0"
+    "@firebase/functions-types" "0.6.5"
+    "@firebase/util" "1.15.4"
+    tslib "^2.1.0"
+
+"@firebase/functions-types@0.6.5":
+  version "0.6.5"
+  resolved "https://registry.npmjs.org/@firebase/functions-types/-/functions-types-0.6.5.tgz"
+  integrity sha512-Zc0pURjthHXzSj54ZivCkzKDSV1r/wIpnmHdhq82q2yFFPVoncG/ZJjnVMiANvQfeww/QnElhzODpfwUucVwdA==
+
+"@firebase/functions@0.15.0":
+  version "0.15.0"
+  resolved "https://registry.npmjs.org/@firebase/functions/-/functions-0.15.0.tgz"
+  integrity sha512-5dPAoVUxn0GuSWeGhi2E7yLJk5kcE+GgZcXB25jH9tQRYkX9LwliK2g0NqG4AzVFX+TwRPtcDv4taHDOiG8wzA==
+  dependencies:
+    "@firebase/app-check-interop-types" "0.3.6"
+    "@firebase/auth-interop-types" "0.2.6"
+    "@firebase/component" "0.7.6"
+    "@firebase/messaging-interop-types" "0.2.6"
+    "@firebase/util" "1.15.4"
+    tslib "^2.1.0"
+
+"@firebase/installations-compat@0.2.25":
+  version "0.2.25"
+  resolved "https://registry.npmjs.org/@firebase/installations-compat/-/installations-compat-0.2.25.tgz"
+  integrity sha512-WajrcjskfJH0Zx944fNHjdQOoiTPsYgs8RnaBATBtNoaxQrf3XDiHEg2T5RLirfCBH5n5XiCkZYZIfLKBuhDAw==
+  dependencies:
+    "@firebase/component" "0.7.6"
+    "@firebase/installations" "0.6.25"
+    "@firebase/installations-types" "0.5.5"
+    "@firebase/util" "1.15.4"
+    tslib "^2.1.0"
+
+"@firebase/installations-types@0.5.5":
+  version "0.5.5"
+  resolved "https://registry.npmjs.org/@firebase/installations-types/-/installations-types-0.5.5.tgz"
+  integrity sha512-e9UYcju3puDl1vdrcKIi5dExzHLameOT/Tc61Q48PYwxtsM1NzZh/ikGbdBQTsbRgg0EMZqdPr0/m5ODUBobrg==
+
+"@firebase/installations@0.6.25":
+  version "0.6.25"
+  resolved "https://registry.npmjs.org/@firebase/installations/-/installations-0.6.25.tgz"
+  integrity sha512-FY8+T2unLWEhyO3j9gdUV1/alEBjuN96jbl+KrgHXChGdgKtTdB9Imd14Ya+VXaZimi2H2gtR33fXVLPtl+UEg==
+  dependencies:
+    "@firebase/component" "0.7.6"
+    "@firebase/util" "1.15.4"
+    idb "7.1.1"
+    tslib "^2.1.0"
+
+"@firebase/logger@0.5.2":
+  version "0.5.2"
+  resolved "https://registry.npmjs.org/@firebase/logger/-/logger-0.5.2.tgz"
+  integrity sha512-J2VO4NFTc0xQFrxV1B/lm5balicm9cwuX2acR9Yn41fN8KgUeQFo+VJV222IqW2FPSXKDu9uo5WdQFWf9TPbYg==
+  dependencies:
+    tslib "^2.1.0"
+
+"@firebase/messaging-compat@0.2.31":
+  version "0.2.31"
+  resolved "https://registry.npmjs.org/@firebase/messaging-compat/-/messaging-compat-0.2.31.tgz"
+  integrity sha512-JPVsBmIMFXxgD5sBPioPElfOG/YnVQTfyU2z9Gar66JMBKRf3JKMLbf5Jh3BR02bk2z6SFcHt0wkv7OML0hRJg==
+  dependencies:
+    "@firebase/component" "0.7.6"
+    "@firebase/messaging" "0.13.4"
+    "@firebase/util" "1.15.4"
+    tslib "^2.1.0"
+
+"@firebase/messaging-interop-types@0.2.6":
+  version "0.2.6"
+  resolved "https://registry.npmjs.org/@firebase/messaging-interop-types/-/messaging-interop-types-0.2.6.tgz"
+  integrity sha512-MVzvkKe2V4H2dHu5oOxRfeKQcfTwWmCgnzsC4V1q3ixun5iiL8riCZ2qI35rDhCL4glPGiu0jHxDbpVNuTKfow==
+
+"@firebase/messaging@0.13.4":
+  version "0.13.4"
+  resolved "https://registry.npmjs.org/@firebase/messaging/-/messaging-0.13.4.tgz"
+  integrity sha512-fRRdUoMl4+C/v1VH1XifdMXCGYWHf8uuUdjK4PTgRDhdc/kypfJS885zx46brZJhRjvdAMmQcJrFZSvf3cva4g==
+  dependencies:
+    "@firebase/component" "0.7.6"
+    "@firebase/installations" "0.6.25"
+    "@firebase/messaging-interop-types" "0.2.6"
+    "@firebase/util" "1.15.4"
+    idb "7.1.1"
+    tslib "^2.1.0"
+
+"@firebase/performance-compat@0.2.28":
+  version "0.2.28"
+  resolved "https://registry.npmjs.org/@firebase/performance-compat/-/performance-compat-0.2.28.tgz"
+  integrity sha512-4c5v7iA4t674U4UJ9PMZvdd7ey9X2vTUnaCz6vDMjDsv+SFoz2jUlHI3RD9ySwcwsbe/mkoaWxz3iUSxZt+9+A==
+  dependencies:
+    "@firebase/component" "0.7.6"
+    "@firebase/logger" "0.5.2"
+    "@firebase/performance" "0.7.15"
+    "@firebase/performance-types" "0.2.5"
+    "@firebase/util" "1.15.4"
+    tslib "^2.1.0"
+
+"@firebase/performance-types@0.2.5":
+  version "0.2.5"
+  resolved "https://registry.npmjs.org/@firebase/performance-types/-/performance-types-0.2.5.tgz"
+  integrity sha512-PRzOgB+/M+6AKlEkY8a9xy5Ff5SfZPIh4iShXhn2WAcL/euSbK7bdLqWysHduunNJhGFsXa22Ag3ixqL6rQtYg==
+
+"@firebase/performance@0.7.15":
+  version "0.7.15"
+  resolved "https://registry.npmjs.org/@firebase/performance/-/performance-0.7.15.tgz"
+  integrity sha512-1XpCEvOH+Cn2qdqmvkHq21I+EqlYwlyU+18v6ISrtKKxMFxJ2mYambiot0YOb+oD6f5neBQaB8azNgy94Bll6g==
+  dependencies:
+    "@firebase/component" "0.7.6"
+    "@firebase/installations" "0.6.25"
+    "@firebase/logger" "0.5.2"
+    "@firebase/util" "1.15.4"
+    tslib "^2.1.0"
+    web-vitals "^4.2.4"
+
+"@firebase/remote-config-compat@0.2.32":
+  version "0.2.32"
+  resolved "https://registry.npmjs.org/@firebase/remote-config-compat/-/remote-config-compat-0.2.32.tgz"
+  integrity sha512-b5WUUoRqrSrC7TSfyCeU2ptcfTQZwl5J8hyOH3Pw2BOhKhnwi5S47qF5KIEY7YpDZ7nfv8JA71u9WbSo2O5Ahw==
+  dependencies:
+    "@firebase/component" "0.7.6"
+    "@firebase/logger" "0.5.2"
+    "@firebase/remote-config" "0.10.1"
+    "@firebase/remote-config-types" "0.5.2"
+    "@firebase/util" "1.15.4"
+    tslib "^2.1.0"
+
+"@firebase/remote-config-types@0.5.2":
+  version "0.5.2"
+  resolved "https://registry.npmjs.org/@firebase/remote-config-types/-/remote-config-types-0.5.2.tgz"
+  integrity sha512-i8k1omVfoAnaT1ZPv2FFjxMZrATYsO/GnFgHEj5+7fAJLzi8wLnGGv1WK06oEAD6ltrWXSO1HzeNyajn/NjMWw==
+
+"@firebase/remote-config@0.10.1":
+  version "0.10.1"
+  resolved "https://registry.npmjs.org/@firebase/remote-config/-/remote-config-0.10.1.tgz"
+  integrity sha512-nIxZeuH6WigiEPPjdRbtINC3iVCdwXYRpl6pT8Pj4lk18w4+QT3i+IkSQVfD9oPV51+k2NE1nOohCrL68vL+hA==
+  dependencies:
+    "@firebase/component" "0.7.6"
+    "@firebase/installations" "0.6.25"
+    "@firebase/logger" "0.5.2"
+    "@firebase/util" "1.15.4"
+    tslib "^2.1.0"
+
+"@firebase/storage-compat@0.4.7":
+  version "0.4.7"
+  resolved "https://registry.npmjs.org/@firebase/storage-compat/-/storage-compat-0.4.7.tgz"
+  integrity sha512-tPFfN+azcQPQQz5ZsDNRtV2LMTzkSLyZ7SAWP3ZbXRxvmVqYdZ8sWWiFGABIQ1f9M4Z109pd6734dCIp7tv9EA==
+  dependencies:
+    "@firebase/component" "0.7.6"
+    "@firebase/storage" "0.14.7"
+    "@firebase/storage-types" "0.8.5"
+    "@firebase/util" "1.15.4"
+    tslib "^2.1.0"
+
+"@firebase/storage-types@0.8.5":
+  version "0.8.5"
+  resolved "https://registry.npmjs.org/@firebase/storage-types/-/storage-types-0.8.5.tgz"
+  integrity sha512-GEDs5P+rNUfNcS+wxIdOLAHficife2YXtvTJnyi3ssrX11AAtBg+nDUdbYh8vuBzWehVQZPmztGUUnud4L+4yg==
+
+"@firebase/storage@0.14.7":
+  version "0.14.7"
+  resolved "https://registry.npmjs.org/@firebase/storage/-/storage-0.14.7.tgz"
+  integrity sha512-RZoRd6JKjSCcH9p6t8WXhPo/yNZBqUZULE7OhkrdWtB6DAKFH5N0CxfvNWxaRGl2Mt7sphMGxGXS4/Lgtpo+zg==
+  dependencies:
+    "@firebase/component" "0.7.6"
+    "@firebase/util" "1.15.4"
+    tslib "^2.1.0"
+
+"@firebase/util@1.15.4", "@firebase/util@1.x":
+  version "1.15.4"
+  resolved "https://registry.npmjs.org/@firebase/util/-/util-1.15.4.tgz"
+  integrity sha512-gH8uzWK4Iar/utbiSDqYTaCFVI9rGDGgbGt6eebInKmobQ+jm5aWvDPsFG8YJ9aP+rk/gOYNWa7XFSTS1+aXbA==
+  dependencies:
+    tslib "^2.1.0"
+
+"@firebase/webchannel-wrapper@1.0.7":
+  version "1.0.7"
+  resolved "https://registry.npmjs.org/@firebase/webchannel-wrapper/-/webchannel-wrapper-1.0.7.tgz"
+  integrity sha512-phBFwieDLvkZGYN9CE9ZFNEIoBVksprzsnCzQejCmCHtgwCXReeuRpoEGN9C4EbhONztv8NRV1tau6Rb9pONwQ==
+
+"@grpc/grpc-js@~1.14.7":
+  version "1.14.7"
+  resolved "https://registry.npmjs.org/@grpc/grpc-js/-/grpc-js-1.14.7.tgz"
+  integrity sha512-W4W/fcBMGRVtG6dW2c7cw2mnpS3hvbBd+oQXjh2iYFTZDk1JJmcNqkM5KSaPubQpamlUUurrlb7G1s9NJeERmQ==
+  dependencies:
+    "@grpc/proto-loader" "^0.8.0"
+    "@js-sdsl/ordered-map" "^4.4.2"
+
+"@grpc/proto-loader@^0.8.0":
+  version "0.8.1"
+  resolved "https://registry.npmjs.org/@grpc/proto-loader/-/proto-loader-0.8.1.tgz"
+  integrity sha512-wtF6h+DY6M3YaDBPAmvuuA6jV8Sif9MjtOI5euKFWRgCDl5PeDpPsHR9u2l6St5ceY8AZgoNDww5+HvEsXFsGg==
+  dependencies:
+    lodash.camelcase "^4.3.0"
+    long "^5.0.0"
+    protobufjs "^7.5.5"
+    yargs "^17.7.2"
+
 "@humanfs/core@^0.19.2":
   version "0.19.2"
   resolved "https://registry.npmjs.org/@humanfs/core/-/core-0.19.2.tgz"
@@ -295,6 +731,11 @@
     "@jridgewell/resolve-uri" "^3.1.0"
     "@jridgewell/sourcemap-codec" "^1.4.14"
 
+"@js-sdsl/ordered-map@^4.4.2":
+  version "4.4.2"
+  resolved "https://registry.npmjs.org/@js-sdsl/ordered-map/-/ordered-map-4.4.2.tgz"
+  integrity sha512-iUKgm52T8HOE/makSxjqoWhe95ZJA1/G1sYsGev2JDKUSS14KAgg1LHb+Ba+IPow0xflbnSkOsZcO08C7w1gYw==
+
 "@keyv/bigmap@^1.3.1":
   version "1.3.1"
   resolved "https://registry.npmjs.org/@keyv/bigmap/-/bigmap-1.3.1.tgz"
@@ -313,10 +754,231 @@
   dependencies:
     "@tybys/wasm-util" "^0.10.3"
 
+"@opentelemetry/api-logs@^0.223.0":
+  version "0.223.0"
+  resolved "https://registry.npmjs.org/@opentelemetry/api-logs/-/api-logs-0.223.0.tgz"
+  integrity sha512-Oepm6etVPFCn0VWB1t833iOTgz1eYBDUPxcrOR/XvwzD1+Ag9VzSPSrrKAFNJ/haatj+8CXbG47pZXvdNQKDJw==
+  dependencies:
+    "@opentelemetry/api" "^1.3.0"
+
+"@opentelemetry/api@^1.10.0", "@opentelemetry/api@^1.3.0", "@opentelemetry/api@^1.9.1", "@opentelemetry/api@>=1.10.0 <1.11.0":
+  version "1.10.0"
+  resolved "https://registry.npmjs.org/@opentelemetry/api/-/api-1.10.0.tgz"
+  integrity sha512-lMkyes8iHrG+mk6WH7X70MdCLI2RS0FwNBY1PyQ8UemaijE2m5mv5A0Niy3HtbYTFrgkUEQjFMXmSAk2hQDuPQ==
+
+"@opentelemetry/browser-api@^0.1.0":
+  version "0.1.0"
+  resolved "https://registry.npmjs.org/@opentelemetry/browser-api/-/browser-api-0.1.0.tgz"
+  integrity sha512-EA+F9TBWCb48esI8TiQuFA9RscHy2ZAq3n65AHl/FuxxrxG/LgkuRoWnO3TRE2v+yIqvrMUPChDd8FyW3vWb5g==
+  dependencies:
+    "@opentelemetry/api-logs" "^0.223.0"
+
+"@opentelemetry/browser-instrumentation@^0.11.0":
+  version "0.11.0"
+  resolved "https://registry.npmjs.org/@opentelemetry/browser-instrumentation/-/browser-instrumentation-0.11.0.tgz"
+  integrity sha512-9brrVpA5YQ8k2O2Bq5GwZR2yQ/RXlRzvFUVCJhuBFR4TdAnRRlSP9b6/G7Qv5aXUKjK7EN9PiHPUWteCj3F3SQ==
+  dependencies:
+    "@opentelemetry/api-logs" "^0.223.0"
+    "@opentelemetry/browser-api" "^0.1.0"
+    "@opentelemetry/semantic-conventions" "^1.43.0"
+    web-vitals "^6.2.3"
+
+"@opentelemetry/core@^3.0.0", "@opentelemetry/core@^3.1.1", "@opentelemetry/core@3.1.2":
+  version "3.1.2"
+  resolved "https://registry.npmjs.org/@opentelemetry/core/-/core-3.1.2.tgz"
+  integrity sha512-Vbur9GXZq8dev/3urTac9519yJjQohCOyWBl1F2wF8oLvBmHo13QYL5VmBJUaU2GVyoGzYwv/tupCv/34s79OQ==
+  dependencies:
+    "@opentelemetry/semantic-conventions" "^1.29.0"
+
+"@opentelemetry/core@3.1.1":
+  version "3.1.1"
+  resolved "https://registry.npmjs.org/@opentelemetry/core/-/core-3.1.1.tgz"
+  integrity sha512-6wc9r0zrTsAVOd/5UrZBsrHhXWNfwisolgWxd8o3Eu1HKIz8cAxQjOdGrrJB406ceFiGV+ckTcLdXzB+y/QVTA==
+  dependencies:
+    "@opentelemetry/semantic-conventions" "^1.29.0"
+
+"@opentelemetry/instrumentation-document-load@^0.70.0":
+  version "0.70.1"
+  resolved "https://registry.npmjs.org/@opentelemetry/instrumentation-document-load/-/instrumentation-document-load-0.70.1.tgz"
+  integrity sha512-lJpnSfHRu0DaNy4/9bSL3Iuw5c1MyS2G2rbdiMdSaJGlb6GI2491E+1OL6PF/BCn9xCdBKgBqJ4FcWvObl5vXQ==
+  dependencies:
+    "@opentelemetry/core" "^3.0.0"
+    "@opentelemetry/instrumentation" "^0.301.0"
+    "@opentelemetry/semantic-conventions" "^1.23.0"
+    "@opentelemetry/web-common" "^0.301.0"
+
+"@opentelemetry/instrumentation-fetch@^0.301.2":
+  version "0.301.2"
+  resolved "https://registry.npmjs.org/@opentelemetry/instrumentation-fetch/-/instrumentation-fetch-0.301.2.tgz"
+  integrity sha512-UperJ2C8lSGnEos6IoY0g5muYmhGLvDHmkkxMlqtDsiLC+W47eGgb+j5UhUOB25vFspjUiNw6m7hqKXoqjD/Vg==
+  dependencies:
+    "@opentelemetry/core" "3.1.1"
+    "@opentelemetry/instrumentation" "0.301.2"
+    "@opentelemetry/semantic-conventions" "^1.29.0"
+    "@opentelemetry/web-common" "0.301.2"
+
+"@opentelemetry/instrumentation-xml-http-request@^0.301.2":
+  version "0.301.2"
+  resolved "https://registry.npmjs.org/@opentelemetry/instrumentation-xml-http-request/-/instrumentation-xml-http-request-0.301.2.tgz"
+  integrity sha512-6ZmhxT3rpON+ZmYfJWTE8DjlEtIv2/ocRw4pxbuGHQxuh8g/9Zqz8iyCcLhHSaSWmqIrtyNBKQlcKAxG1fiClw==
+  dependencies:
+    "@opentelemetry/core" "3.1.1"
+    "@opentelemetry/instrumentation" "0.301.2"
+    "@opentelemetry/semantic-conventions" "^1.29.0"
+    "@opentelemetry/web-common" "0.301.2"
+
+"@opentelemetry/instrumentation@^0.301.0", "@opentelemetry/instrumentation@^0.301.2", "@opentelemetry/instrumentation@0.301.2":
+  version "0.301.2"
+  resolved "https://registry.npmjs.org/@opentelemetry/instrumentation/-/instrumentation-0.301.2.tgz"
+  integrity sha512-14ZUepvK+YiMfhy3Hugh4UuY5THEfVOcsY0+L+DertoVmdh4MTR5H0JvD1IT2jGLKPZiIg+apDCM2CTuGh6UzQ==
+  dependencies:
+    import-in-the-middle "^3.0.0"
+    require-in-the-middle "^8.0.0"
+
+"@opentelemetry/otlp-exporter-base@^0.301.2":
+  version "0.301.2"
+  resolved "https://registry.npmjs.org/@opentelemetry/otlp-exporter-base/-/otlp-exporter-base-0.301.2.tgz"
+  integrity sha512-XlC8Mqeqk5vY9/jXU2No4tAPDO4g7d3QqgxznctJrM1wzF/xKUiBvQwlQguGL98nEBweq2NCkXMGj4QIGSpplg==
+  dependencies:
+    "@opentelemetry/core" "3.1.1"
+    "@opentelemetry/otlp-transformer" "0.301.2"
+
+"@opentelemetry/otlp-transformer@^0.301.2", "@opentelemetry/otlp-transformer@0.301.2":
+  version "0.301.2"
+  resolved "https://registry.npmjs.org/@opentelemetry/otlp-transformer/-/otlp-transformer-0.301.2.tgz"
+  integrity sha512-Ap4MhVvrta1YAXoLKLdX9KuEy8zfupMRaDmbOFm0afxPqe56dAo2cCe52TDN6t175E6i4hnrBMzDXpnDR843eg==
+  dependencies:
+    "@opentelemetry/core" "3.1.1"
+    "@opentelemetry/resources" "3.1.1"
+    "@opentelemetry/sdk-logs" "3.1.1"
+    "@opentelemetry/sdk-metrics" "3.1.1"
+    "@opentelemetry/sdk-trace" "3.1.1"
+
+"@opentelemetry/resources@^3.1.1", "@opentelemetry/resources@3.1.2":
+  version "3.1.2"
+  resolved "https://registry.npmjs.org/@opentelemetry/resources/-/resources-3.1.2.tgz"
+  integrity sha512-/ac9vd4ociBgZmFSJp/p6E5FR3FAf2/q0wHpybVZnw7o6Xm4HVNh83HUxvq8LzDftqREtMO8bkyl3bou6Hayiw==
+  dependencies:
+    "@opentelemetry/core" "3.1.2"
+    "@opentelemetry/semantic-conventions" "^1.29.0"
+
+"@opentelemetry/resources@3.1.1":
+  version "3.1.1"
+  resolved "https://registry.npmjs.org/@opentelemetry/resources/-/resources-3.1.1.tgz"
+  integrity sha512-dSd0FI1rfl+WHeaZxCTCEvwv6vcmUqkOHHTGWMkmyHg+PyL/wLbCqgsGKgI0wOwT0KGy9IMPAvY85hT8IPwApA==
+  dependencies:
+    "@opentelemetry/core" "3.1.1"
+    "@opentelemetry/semantic-conventions" "^1.29.0"
+
+"@opentelemetry/sdk-logs@^3.1.1":
+  version "3.1.2"
+  resolved "https://registry.npmjs.org/@opentelemetry/sdk-logs/-/sdk-logs-3.1.2.tgz"
+  integrity sha512-7v4vYf/zjc/FH42IhkDoc+cEkAGkkH+40TqOwPoA7zmWxYHFTXe4ForjdiI4jHT84SKoeIOhHLOh2HRVMhs2Ug==
+  dependencies:
+    "@opentelemetry/core" "3.1.2"
+    "@opentelemetry/resources" "3.1.2"
+    "@opentelemetry/semantic-conventions" "^1.29.0"
+
+"@opentelemetry/sdk-logs@3.1.1":
+  version "3.1.1"
+  resolved "https://registry.npmjs.org/@opentelemetry/sdk-logs/-/sdk-logs-3.1.1.tgz"
+  integrity sha512-Z2V826tjNXRaCP7EtaJGzNuk16o8rq8OWnYBS60tfCkGyUv3Eugrz3GIj7AiXb5MAyeeOR2PJ9EC8WjeGeAgbg==
+  dependencies:
+    "@opentelemetry/core" "3.1.1"
+    "@opentelemetry/resources" "3.1.1"
+    "@opentelemetry/semantic-conventions" "^1.29.0"
+
+"@opentelemetry/sdk-metrics@3.1.1":
+  version "3.1.1"
+  resolved "https://registry.npmjs.org/@opentelemetry/sdk-metrics/-/sdk-metrics-3.1.1.tgz"
+  integrity sha512-QBDkERTMERMxwtH7hHbE6esoo+5Tdb79MtF9lMh1EIFlij39prkSEWlfSD2flUGGv15b0GQ1X2jj/JqG9gQBTw==
+  dependencies:
+    "@opentelemetry/core" "3.1.1"
+    "@opentelemetry/resources" "3.1.1"
+
+"@opentelemetry/sdk-trace@^3.1.1":
+  version "3.1.2"
+  resolved "https://registry.npmjs.org/@opentelemetry/sdk-trace/-/sdk-trace-3.1.2.tgz"
+  integrity sha512-zRZ9ECT3aZnBlVW9cuvnHJzs1Vl6nMT3PeeJLzRapCrOJ/Y/MPkkSV0FYu/P3mXSmtf8MSWTxUiwLPppCiJscg==
+  dependencies:
+    "@opentelemetry/core" "3.1.2"
+    "@opentelemetry/resources" "3.1.2"
+    "@opentelemetry/semantic-conventions" "^1.29.0"
+
+"@opentelemetry/sdk-trace@3.1.1":
+  version "3.1.1"
+  resolved "https://registry.npmjs.org/@opentelemetry/sdk-trace/-/sdk-trace-3.1.1.tgz"
+  integrity sha512-DJZXZJu1H3kek9Kh9SqJ46yN3faiNiabnqkEtl9eVnBvs4KuK+ynmk9jOyB0NfWAXWGZlTivCf46uwiXyr2PGA==
+  dependencies:
+    "@opentelemetry/core" "3.1.1"
+    "@opentelemetry/resources" "3.1.1"
+    "@opentelemetry/semantic-conventions" "^1.29.0"
+
+"@opentelemetry/semantic-conventions@^1.23.0", "@opentelemetry/semantic-conventions@^1.29.0", "@opentelemetry/semantic-conventions@^1.43.0", "@opentelemetry/semantic-conventions@^1.45.0":
+  version "1.45.0"
+  resolved "https://registry.npmjs.org/@opentelemetry/semantic-conventions/-/semantic-conventions-1.45.0.tgz"
+  integrity sha512-aOP45mbcOKbQVvFWfQmgoOPT8R2iwbbbgl83k4CujGV9BrJhFr3qG55MFpwFs4YLabpuW3HhzUY9eQxPlDqaZw==
+
+"@opentelemetry/web-common@^0.301.0", "@opentelemetry/web-common@0.301.2":
+  version "0.301.2"
+  resolved "https://registry.npmjs.org/@opentelemetry/web-common/-/web-common-0.301.2.tgz"
+  integrity sha512-d7+mRF5r/wacfpOwOWRoeiGZITx+u8DD4sgsp+Zzqj34+xvT4crlEX+G5+Cm5CXBYLJGJjX6t2tWkKVN+gIeAQ==
+  dependencies:
+    "@opentelemetry/core" "3.1.1"
+    "@opentelemetry/sdk-logs" "3.1.1"
+    "@opentelemetry/sdk-trace" "3.1.1"
+
 "@oxc-project/types@=0.155.0":
   version "0.155.0"
   resolved "https://registry.npmjs.org/@oxc-project/types/-/types-0.155.0.tgz"
   integrity sha512-SeE8JPwW1xs1tHeNycjUtUBdhorRa8o4jlvjwk49R7/Z291i+4DQa7JJIgOm/TaYQZx+QrPQbVJ/9c8dMIZN8Q==
+
+"@protobufjs/aspromise@^1.1.1", "@protobufjs/aspromise@^1.1.2":
+  version "1.1.2"
+  resolved "https://registry.npmjs.org/@protobufjs/aspromise/-/aspromise-1.1.2.tgz"
+  integrity sha512-j+gKExEuLmKwvz3OgROXtrJ2UG2x8Ch2YZUxahh+s1F2HZ+wAceUNLkvy6zKCPVRkU++ZWQrdxsUeQXmcg4uoQ==
+
+"@protobufjs/base64@^1.1.2":
+  version "1.1.2"
+  resolved "https://registry.npmjs.org/@protobufjs/base64/-/base64-1.1.2.tgz"
+  integrity sha512-AZkcAA5vnN/v4PDqKyMR5lx7hZttPDgClv83E//FMNhR2TMcLUhfRUBHCmSl0oi9zMgDDqRUJkSxO3wm85+XLg==
+
+"@protobufjs/codegen@^2.0.5":
+  version "2.0.5"
+  resolved "https://registry.npmjs.org/@protobufjs/codegen/-/codegen-2.0.5.tgz"
+  integrity sha512-zgXFLzW3Ap33e6d0Wlj4MGIm6Ce8O89n/apUaGNB/jx+hw+ruWEp7EwGUshdLKVRCxZW12fp9r40E1mQrf/34g==
+
+"@protobufjs/eventemitter@^1.1.1":
+  version "1.1.1"
+  resolved "https://registry.npmjs.org/@protobufjs/eventemitter/-/eventemitter-1.1.1.tgz"
+  integrity sha512-vW1GmwMZNnL+gMRaovlh9yZX74kc+TTU3FObkkurpMaRtBfLP3ldjS9KQWlwZgraRE0+dheEEoAxdzcJQ8eXZg==
+
+"@protobufjs/fetch@^1.1.1":
+  version "1.1.1"
+  resolved "https://registry.npmjs.org/@protobufjs/fetch/-/fetch-1.1.1.tgz"
+  integrity sha512-GpptLrs57adMSuHi3VNj0mAF8dwh36LMaYF6XyJ6JMWlVsc+t42tm1HSEDmOs3A8fC9yyeisgLhsTVQokOZ0zw==
+  dependencies:
+    "@protobufjs/aspromise" "^1.1.1"
+
+"@protobufjs/float@^1.0.2":
+  version "1.0.2"
+  resolved "https://registry.npmjs.org/@protobufjs/float/-/float-1.0.2.tgz"
+  integrity sha512-Ddb+kVXlXst9d+R9PfTIxh1EdNkgoRe5tOX6t01f1lYWOvJnSPDBlG241QLzcyPdoNTsblLUdujGSE4RzrTZGQ==
+
+"@protobufjs/path@^1.1.2":
+  version "1.1.2"
+  resolved "https://registry.npmjs.org/@protobufjs/path/-/path-1.1.2.tgz"
+  integrity sha512-6JOcJ5Tm08dOHAbdR3GrvP+yUUfkjG5ePsHYczMFLq3ZmMkAD98cDgcT2iA1lJ9NVwFd4tH/iSSoe44YWkltEA==
+
+"@protobufjs/pool@^1.1.0":
+  version "1.1.0"
+  resolved "https://registry.npmjs.org/@protobufjs/pool/-/pool-1.1.0.tgz"
+  integrity sha512-0kELaGSIDBKvcgS4zkjz1PeddatrjYcmMWOlAuAPwAeccUrPHdUqo/J6LiymHHEiJT5NrF1UVwxY14f+fy4WQw==
+
+"@protobufjs/utf8@^1.1.1":
+  version "1.1.2"
+  resolved "https://registry.npmjs.org/@protobufjs/utf8/-/utf8-1.1.2.tgz"
+  integrity sha512-b1UQwcEZ4yCnMCD8DAL1VlbvBJE9/IX4FTIp7BG1xYpf29SLazLSrqUkj4w7Y5y7cCVP6E5tcqqcI0xemPkHug==
 
 "@rolldown/binding-win32-x64-msvc@1.2.15":
   version "1.2.15"
@@ -405,12 +1067,19 @@
   resolved "https://registry.npmjs.org/@types/json-schema/-/json-schema-7.0.15.tgz"
   integrity sha512-5+fP8P8MFNC+AyZCDxrB2pkZFPGzqQWUzpSeuuVLvm8VMcorNYavBqoFcxK8bQz4Qsbn4oUEEem4wDLfcysGHA==
 
+"@types/node@^20.19.0 || >=22.12.0", "@types/node@>=13.7.0":
+  version "26.6.12"
+  resolved "https://registry.npmjs.org/@types/node/-/node-26.6.12.tgz"
+  integrity sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==
+  dependencies:
+    undici-types "~8.9.0"
+
 "@types/react-dom@^19.3.0":
   version "19.3.0"
   resolved "https://registry.npmjs.org/@types/react-dom/-/react-dom-19.3.0.tgz"
   integrity sha512-ZI7bU42mZXXKHn/qNLEw2IrbiINU7X5+vfgdixBHkCNpYWXjKgfQ/P+uyGb5CjOLB9UcnTeg3rylQtV2hym44Q==
 
-"@types/react@^19.3.0", "@types/react@>=18.0.0":
+"@types/react@^19.3.0", "@types/react@>= 16.8.0", "@types/react@>=18.0.0":
   version "19.3.0"
   resolved "https://registry.npmjs.org/@types/react/-/react-19.3.0.tgz"
   integrity sha512-N0rFCuH9YoxG9/m61l9MfpJKfmLOVU0em7ipIz6TRgSSkvReLB9vL85GB+yr8Bs5leqpvg96JSwF4ZS1s4viQg==
@@ -450,6 +1119,18 @@ ajv@^6.14.0:
     fast-json-stable-stringify "^2.0.0"
     json-schema-traverse "^0.4.1"
     uri-js "^4.2.2"
+
+ansi-regex@^5.0.1:
+  version "5.0.1"
+  resolved "https://registry.npmjs.org/ansi-regex/-/ansi-regex-5.0.1.tgz"
+  integrity sha512-quJQXlTSUGL2LH9SUXo8VwsY4soanhgo6LNSm84E1LBcE8s3O0wpdiRzyR9z/ZZJMlMWv37qOOb9pdJlMUEKFQ==
+
+ansi-styles@^4.0.0:
+  version "4.3.0"
+  resolved "https://registry.npmjs.org/ansi-styles/-/ansi-styles-4.3.0.tgz"
+  integrity sha512-zbB9rCJAT1rbjiVDb2hqKFHNYLxgtk8NURxZ3IZwD3F6NtxbXZQCnnSi1Lkx+IDohdPlFp222wVALIheZJQSEg==
+  dependencies:
+    color-convert "^2.0.1"
 
 asynckit@^0.4.0:
   version "0.4.0"
@@ -518,6 +1199,32 @@ caniuse-lite@^1.0.30001816:
   resolved "https://registry.npmjs.org/caniuse-lite/-/caniuse-lite-1.0.30001819.tgz"
   integrity sha512-LFUqIIAwpzsIuevnKnsR9qnStBcgzPShTX61lBwN9uFkkf8o8zLiebEjbW8AYtZiF+1YKDWfdt/pWDtMuG8Xwg==
 
+cjs-module-lexer@^2.2.0:
+  version "2.3.0"
+  resolved "https://registry.npmjs.org/cjs-module-lexer/-/cjs-module-lexer-2.3.0.tgz"
+  integrity sha512-lmNyBzi6iYiqyrExTctfmjd8tInx+dHu9PBomTfH5RXS53c27JMFJgzNv5TyAnm3PgGf+MLy0+Ws41/HlVxdKQ==
+
+cliui@^8.0.1:
+  version "8.0.1"
+  resolved "https://registry.npmjs.org/cliui/-/cliui-8.0.1.tgz"
+  integrity sha512-BSeNnyus75C4//NQ9gQt1/csTXyo/8Sb+afLAkzAptFuMsod9HFokGNudZpi/oQV73hnVK+sR+5PVRMd+Dr7YQ==
+  dependencies:
+    string-width "^4.2.0"
+    strip-ansi "^6.0.1"
+    wrap-ansi "^7.0.0"
+
+color-convert@^2.0.1:
+  version "2.0.1"
+  resolved "https://registry.npmjs.org/color-convert/-/color-convert-2.0.1.tgz"
+  integrity sha512-RRECPsj7iu/xb5oKYcsFHSppFNnsj/52OVTRKb4zP5onXwVF3zVmmToNcOfGC+CRDpfK/U584fMg38ZHCaElKQ==
+  dependencies:
+    color-name "~1.1.4"
+
+color-name@~1.1.4:
+  version "1.1.4"
+  resolved "https://registry.npmjs.org/color-name/-/color-name-1.1.4.tgz"
+  integrity sha512-dOy+3AuW3a2wNbZHIuMZpTcgjGuLU/uBL/ubcZF9OXbDo8ff4O8yVp5Bf0efS8uEoYo5q4Fx7dY9OgQGXgAsQA==
+
 combined-stream@^1.0.8:
   version "1.0.8"
   resolved "https://registry.npmjs.org/combined-stream/-/combined-stream-1.0.8.tgz"
@@ -549,7 +1256,7 @@ csstype@^3.2.2:
   resolved "https://registry.npmjs.org/csstype/-/csstype-3.2.3.tgz"
   integrity sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ==
 
-debug@^4.1.0, debug@^4.3.1, debug@^4.3.2, debug@4:
+debug@^4.1.0, debug@^4.3.1, debug@^4.3.2, debug@^4.3.5, debug@4:
   version "4.4.3"
   resolved "https://registry.npmjs.org/debug/-/debug-4.4.3.tgz"
   integrity sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA==
@@ -585,6 +1292,11 @@ electron-to-chromium@^1.5.459:
   resolved "https://registry.npmjs.org/electron-to-chromium/-/electron-to-chromium-1.5.463.tgz"
   integrity sha512-nVWNU6ltFjopvOdD44J4zoBkgO0M+WZiFKKFV7EjebOH9z0KNphk6bCEjplXtJofL21ARIuuwWOCsFkBVklm6w==
 
+emoji-regex@^8.0.0:
+  version "8.0.0"
+  resolved "https://registry.npmjs.org/emoji-regex/-/emoji-regex-8.0.0.tgz"
+  integrity sha512-MSjYzcWNOA0ewAHpz0MxpYFvwg6yjy1NG3xteoqz644VCo/RPgnr1/GGt+ic3iJTzQ8Eu3TdM14SawnVUmGE6A==
+
 enhanced-resolve@^5.24.5:
   version "5.27.2"
   resolved "https://registry.npmjs.org/enhanced-resolve/-/enhanced-resolve-5.27.2.tgz"
@@ -603,6 +1315,11 @@ es-errors@^1.3.0:
   resolved "https://registry.npmjs.org/es-errors/-/es-errors-1.3.0.tgz"
   integrity sha512-Zf5H2Kxt2xjTvbJvP2ZWLEICxA6j+hAmMzIlypy4xcBg1vKVnx89Wy0GbS+kf5cwCVFFzdCFh2XSCFNULS6csw==
 
+es-module-lexer@^3.0.4:
+  version "3.0.5"
+  resolved "https://registry.npmjs.org/es-module-lexer/-/es-module-lexer-3.0.5.tgz"
+  integrity sha512-RNq2lKJw53c7z9QRHeiKeA6Ez0oikOqiBGdmxQhKDxEiOX1g5QJR4IoFVwicn8uCZcRWNrXC3NZaJihgK7aEbg==
+
 es-object-atoms@^1.0.0, es-object-atoms@^1.1.1:
   version "1.1.2"
   resolved "https://registry.npmjs.org/es-object-atoms/-/es-object-atoms-1.1.2.tgz"
@@ -620,7 +1337,7 @@ es-set-tostringtag@^2.1.0:
     has-tostringtag "^1.0.2"
     hasown "^2.0.2"
 
-escalade@^3.2.0:
+escalade@^3.1.1, escalade@^3.2.0:
   version "3.2.0"
   resolved "https://registry.npmjs.org/escalade/-/escalade-3.2.0.tgz"
   integrity sha512-WUj2qlxaQtO4g6Pq5c29GTcWGDyd8itL8zTlipgECz3JesAiiOKotd8JU6otB3PACgG6xkJUyVhboMS+bje/jA==
@@ -750,6 +1467,13 @@ fast-levenshtein@^2.0.6:
   resolved "https://registry.npmjs.org/fast-levenshtein/-/fast-levenshtein-2.0.6.tgz"
   integrity sha512-DCXu6Ifhqcks7TZKY3Hxp3y6qphY5SJZmrWMDrKcERSOXWQdMhU9Ig/PYrzyw/ul9jOIyh0N4M0tbC5hodg8dw==
 
+faye-websocket@0.11.4:
+  version "0.11.4"
+  resolved "https://registry.npmjs.org/faye-websocket/-/faye-websocket-0.11.4.tgz"
+  integrity sha512-CzbClwlXAuiRQAlUyfqPgvPoNKTckTPGfwZV4ZdAhVcP2lh9KUxJg2b5GkE7XbjKQ3YJnQ9z6D9ntLAlB+tP8g==
+  dependencies:
+    websocket-driver ">=0.5.1"
+
 fdir@^6.5.0:
   version "6.5.0"
   resolved "https://registry.npmjs.org/fdir/-/fdir-6.5.0.tgz"
@@ -769,6 +1493,41 @@ find-up@^5.0.0:
   dependencies:
     locate-path "^6.0.0"
     path-exists "^4.0.0"
+
+firebase@^13.5.0:
+  version "13.5.0"
+  resolved "https://registry.npmjs.org/firebase/-/firebase-13.5.0.tgz"
+  integrity sha512-9UzXCKt0Gei0zrrU5C0jGx8huEfgtcjGmKezd+a43QgPe0/E3IK4G5r8Pl76CbaurPuPFLV8N1xVK/IX+mPfkg==
+  dependencies:
+    "@firebase/ai" "3.2.0"
+    "@firebase/analytics" "0.10.27"
+    "@firebase/analytics-compat" "0.2.33"
+    "@firebase/app" "0.16.8"
+    "@firebase/app-check" "0.14.0"
+    "@firebase/app-check-compat" "0.5.0"
+    "@firebase/app-compat" "0.5.24"
+    "@firebase/app-types" "0.9.6"
+    "@firebase/auth" "1.13.12"
+    "@firebase/auth-compat" "0.6.17"
+    "@firebase/crashlytics" "0.2.1"
+    "@firebase/data-connect" "0.7.5"
+    "@firebase/database" "1.1.7"
+    "@firebase/database-compat" "2.1.9"
+    "@firebase/firestore" "4.21.0"
+    "@firebase/firestore-compat" "0.4.19"
+    "@firebase/functions" "0.15.0"
+    "@firebase/functions-compat" "0.5.1"
+    "@firebase/installations" "0.6.25"
+    "@firebase/installations-compat" "0.2.25"
+    "@firebase/messaging" "0.13.4"
+    "@firebase/messaging-compat" "0.2.31"
+    "@firebase/performance" "0.7.15"
+    "@firebase/performance-compat" "0.2.28"
+    "@firebase/remote-config" "0.10.1"
+    "@firebase/remote-config-compat" "0.2.32"
+    "@firebase/storage" "0.14.7"
+    "@firebase/storage-compat" "0.4.7"
+    "@firebase/util" "1.15.4"
 
 flat-cache@^6.1.23:
   version "6.1.23"
@@ -809,6 +1568,11 @@ gensync@^1.0.0-beta.2:
   version "1.0.0-beta.2"
   resolved "https://registry.npmjs.org/gensync/-/gensync-1.0.0-beta.2.tgz"
   integrity sha512-3hN7NaskYvMDLQY55gnW3NQ+mesEAepTqlg+VEbj7zzqEMBVNhzcGYYeqFo/TlYz6eQiFcp1HcsCZO+nGgS8zg==
+
+get-caller-file@^2.0.5:
+  version "2.0.5"
+  resolved "https://registry.npmjs.org/get-caller-file/-/get-caller-file-2.0.5.tgz"
+  integrity sha512-DyFP3BM/3YHTQOCUL/w0OZHR0lpKeGrxotcHWcqNEdnltqFwXVfhEBQ94eIo34AfQpo0rGki4cyIiftY06h2Fg==
 
 get-intrinsic@^1.2.6:
   version "1.3.0"
@@ -894,6 +1658,11 @@ hermes-parser@^0.25.1:
   dependencies:
     hermes-estree "0.25.1"
 
+hls.js@^1.7.5:
+  version "1.7.5"
+  resolved "https://registry.npmjs.org/hls.js/-/hls.js-1.7.5.tgz"
+  integrity sha512-QeE7+eC4fQ5LoeUbfg86tf6M5Nr9LMPMtRCRN42SsKM7AAKGjNULFFlWfKlNZDtBbFBmwQ8VM/pKIcx7TvNE5g==
+
 hookified@^1.15.0, hookified@^1.15.1:
   version "1.15.1"
   resolved "https://registry.npmjs.org/hookified/-/hookified-1.15.1.tgz"
@@ -904,6 +1673,11 @@ hookified@^2.1.1:
   resolved "https://registry.npmjs.org/hookified/-/hookified-2.2.0.tgz"
   integrity sha512-p/LgFzRN5FeoD3DLS6bkUapeye6E4SI6yJs6KetENd18S+FBthqYq2amJUWpt5z0EQwwHemidjY5OqJGEKm5uA==
 
+http-parser-js@>=0.5.1:
+  version "0.5.10"
+  resolved "https://registry.npmjs.org/http-parser-js/-/http-parser-js-0.5.10.tgz"
+  integrity sha512-Pysuw9XpUq5dVc/2SMHpuTY01RFl8fttgcyunjL7eEMhGM3cI4eOmiCycJDVCo/7O7ClfQD3SaI6ftDzqOXYMA==
+
 https-proxy-agent@^5.0.1:
   version "5.0.1"
   resolved "https://registry.npmjs.org/https-proxy-agent/-/https-proxy-agent-5.0.1.tgz"
@@ -912,10 +1686,24 @@ https-proxy-agent@^5.0.1:
     agent-base "6"
     debug "4"
 
+idb@7.1.1:
+  version "7.1.1"
+  resolved "https://registry.npmjs.org/idb/-/idb-7.1.1.tgz"
+  integrity sha512-gchesWBzyvGHRO9W8tzUWFDycow5gwjvFKfyV9FF32Y7F50yZMp7mP+T2mJIWFx49zicqyC4uefHM17o6xKIVQ==
+
 ignore@^5.2.0:
   version "5.3.2"
   resolved "https://registry.npmjs.org/ignore/-/ignore-5.3.2.tgz"
   integrity sha512-hsBTNUqQTDwkWtcdYI2i06Y/nUBEsNEDJKjWdigLvegy8kDuJAS8uRlpkkcQpyEXL0Z/pjDy5HBmMjRCJ2gq+g==
+
+import-in-the-middle@^3.0.0:
+  version "3.7.1"
+  resolved "https://registry.npmjs.org/import-in-the-middle/-/import-in-the-middle-3.7.1.tgz"
+  integrity sha512-Bxnb2pIpS1C2PdtpQH6rar03EPLcOWUSb1xH+3MLKcEBwe/OiKide3RzMYbTAiasYjzJriehz5rdPZ5KFJSN6w==
+  dependencies:
+    cjs-module-lexer "^2.2.0"
+    es-module-lexer "^3.0.4"
+    module-details-from-path "^1.0.4"
 
 imurmurhash@^0.1.4:
   version "0.1.4"
@@ -926,6 +1714,11 @@ is-extglob@^2.1.1:
   version "2.1.1"
   resolved "https://registry.npmjs.org/is-extglob/-/is-extglob-2.1.1.tgz"
   integrity sha512-SbKbANkN603Vi4jEZv49LeVJMn4yGwsbzZworEoyEiutsN3nJYdbO36zfhGJ6QEDpOZIFkDtnq5JRxmvl3jsoQ==
+
+is-fullwidth-code-point@^3.0.0:
+  version "3.0.0"
+  resolved "https://registry.npmjs.org/is-fullwidth-code-point/-/is-fullwidth-code-point-3.0.0.tgz"
+  integrity sha512-zymm5+u+sCsSWyD9qNaejV3DFvhCKclKdizYaJUuHA83RLjb7nSuGnddCHGv0hk+KY7BMAlsWeK4Ueg6EV6XQg==
 
 is-glob@^4.0.0, is-glob@^4.0.3:
   version "4.0.3"
@@ -1015,6 +1808,16 @@ locate-path@^6.0.0:
   dependencies:
     p-locate "^5.0.0"
 
+lodash.camelcase@^4.3.0:
+  version "4.3.0"
+  resolved "https://registry.npmjs.org/lodash.camelcase/-/lodash.camelcase-4.3.0.tgz"
+  integrity sha512-TwuEnCnxbc3rAvhf/LbG7tJUDzhqXyFnv3dtzLOPgCG/hODL7WFnsbwktkD7yUV0RrreP/l1PALq/YSg6VvjlA==
+
+long@^5.0.0, long@^5.3.2:
+  version "5.3.2"
+  resolved "https://registry.npmjs.org/long/-/long-5.3.2.tgz"
+  integrity sha512-mNAgZ1GmyNhD7AuqnTG3/VQ26o760+ZYBPKjPvugO8+nLbYfX6TVpJPseBvopbdY+qpZ/lKUnmEc1LeZYS3QAA==
+
 lru-cache@^5.1.1:
   version "5.1.1"
   resolved "https://registry.npmjs.org/lru-cache/-/lru-cache-5.1.1.tgz"
@@ -1052,6 +1855,11 @@ minimatch@^10.2.4, minimatch@^10.2.5:
   integrity sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==
   dependencies:
     brace-expansion "^5.0.8"
+
+module-details-from-path@^1.0.3, module-details-from-path@^1.0.4:
+  version "1.0.4"
+  resolved "https://registry.npmjs.org/module-details-from-path/-/module-details-from-path-1.0.4.tgz"
+  integrity sha512-EGWKgxALGMgzvxYF1UyGTy0HXX/2vHLkw6+NvDKW2jypWbHpjQuj4UMcqQWXHERJhVGKikolT06G3bcKe4fi7w==
 
 ms@^2.1.3:
   version "2.1.3"
@@ -1133,6 +1941,23 @@ prelude-ls@^1.2.1:
   resolved "https://registry.npmjs.org/prelude-ls/-/prelude-ls-1.2.1.tgz"
   integrity sha512-vkcDPrRZo1QZLbn5RLGPpg/WmIQ65qoWWhcGKf/b5eplkkarX0m9z8ppCat4mlOqUsWpyNuYgO3VRyrYHSzX5g==
 
+protobufjs@^7.5.5:
+  version "7.6.6"
+  resolved "https://registry.npmjs.org/protobufjs/-/protobufjs-7.6.6.tgz"
+  integrity sha512-dYDWdjSl5RNb7SgPxGQcRU+GtvP7s2fpkrY0r432PcOIaZ0/rBcxEZnQN67iJhFuQiVw754JDoPruPCNdGsbjg==
+  dependencies:
+    "@protobufjs/aspromise" "^1.1.2"
+    "@protobufjs/base64" "^1.1.2"
+    "@protobufjs/codegen" "^2.0.5"
+    "@protobufjs/eventemitter" "^1.1.1"
+    "@protobufjs/fetch" "^1.1.1"
+    "@protobufjs/float" "^1.0.2"
+    "@protobufjs/path" "^1.1.2"
+    "@protobufjs/pool" "^1.1.0"
+    "@protobufjs/utf8" "^1.1.1"
+    "@types/node" ">=13.7.0"
+    long "^5.3.2"
+
 proxy-from-env@^2.1.0:
   version "2.1.0"
   resolved "https://registry.npmjs.org/proxy-from-env/-/proxy-from-env-2.1.0.tgz"
@@ -1150,6 +1975,11 @@ qified@^0.10.1:
   dependencies:
     hookified "^2.1.1"
 
+re2js@^2.8.3:
+  version "2.10.0"
+  resolved "https://registry.npmjs.org/re2js/-/re2js-2.10.0.tgz"
+  integrity sha512-/P6FNnLbHjXJMRF1dPoZoVTyHvFcuVhbDpzml9DPMlbeErYlZ18GueAaG9GhYhAm/9AN7i7Y6crmDrLX0DeJ4Q==
+
 react-dom@^19.3.1, react-dom@>=18:
   version "19.3.1"
   resolved "https://registry.npmjs.org/react-dom/-/react-dom-19.3.1.tgz"
@@ -1157,7 +1987,7 @@ react-dom@^19.3.1, react-dom@>=18:
   dependencies:
     scheduler "^0.28.0"
 
-react-router-dom@^7.18.4:
+react-router-dom@^7.18.4, "react-router-dom@>= 6.0.0":
   version "7.18.4"
   resolved "https://registry.npmjs.org/react-router-dom/-/react-router-dom-7.18.4.tgz"
   integrity sha512-yrfmJHIpDG7taCpqKjT1G5B6q3O2K+RN8/fgNf0lTjCwiPbQ0ei6vXX9ZjQR+7ld8Tr7Z5xmyMnZ8YJrphWQUw==
@@ -1172,10 +2002,23 @@ react-router@7.18.4:
     cookie "^1.0.1"
     set-cookie-parser "^2.6.0"
 
-react@^19.3.1, react@>=18, react@>=18.0.0:
+react@^19.3.1, "react@>= 16.8.0", react@>=18, react@>=18.0.0:
   version "19.3.1"
   resolved "https://registry.npmjs.org/react/-/react-19.3.1.tgz"
   integrity sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw==
+
+require-directory@^2.1.1:
+  version "2.1.1"
+  resolved "https://registry.npmjs.org/require-directory/-/require-directory-2.1.1.tgz"
+  integrity sha512-fGxEI7+wsG9xrvdjsrlmL22OMTTiHRwAMroiEeMgq8gzoLC/PQr7RsRDSTLUg/bZAZtF+TVIkHc6/4RIKrui+Q==
+
+require-in-the-middle@^8.0.0:
+  version "8.0.1"
+  resolved "https://registry.npmjs.org/require-in-the-middle/-/require-in-the-middle-8.0.1.tgz"
+  integrity sha512-QT7FVMXfWOYFbeRBF6nu+I6tr2Tf3u0q8RIEjNob/heKY/nh7drD/k7eeMFmSQgnTtCzLDcCu/XEnpW2wk4xCQ==
+  dependencies:
+    debug "^4.3.5"
+    module-details-from-path "^1.0.3"
 
 rolldown@~1.2.14:
   version "1.2.15"
@@ -1200,6 +2043,11 @@ rolldown@~1.2.14:
     "@rolldown/binding-openharmony-arm64" "1.2.15"
     "@rolldown/binding-win32-arm64-msvc" "1.2.15"
     "@rolldown/binding-win32-x64-msvc" "1.2.15"
+
+safe-buffer@>=5.1.0:
+  version "5.2.1"
+  resolved "https://registry.npmjs.org/safe-buffer/-/safe-buffer-5.2.1.tgz"
+  integrity sha512-rp3So07KcdmmKbGvgaNxQSJr7bGVSVk5S9Eq1F+ppbRo70+YeaDxkw5Dd8NPN+GD6bjnYm2VuPuCXmpuYvmCXQ==
 
 scheduler@^0.28.0:
   version "0.28.0"
@@ -1233,6 +2081,22 @@ source-map-js@^1.2.1, source-map-js@^1.2.2:
   resolved "https://registry.npmjs.org/source-map-js/-/source-map-js-1.2.2.tgz"
   integrity sha512-KGj/8Y43x35aZVDtt+J4mK1hoLGHULMYfSkODJNQjNDC3oW1PqPoxMwo0pLUsWM/UEGzON/NxeHywEfNXNP3Vw==
 
+string-width@^4.1.0, string-width@^4.2.0, string-width@^4.2.3:
+  version "4.2.3"
+  resolved "https://registry.npmjs.org/string-width/-/string-width-4.2.3.tgz"
+  integrity sha512-wKyQRQpjJ0sIp62ErSZdGsjMJWsap5oRNihHhu6G7JVO/9jIB6UyevL+tXuOqrng8j/cxKTWyWUwvSTriiZz/g==
+  dependencies:
+    emoji-regex "^8.0.0"
+    is-fullwidth-code-point "^3.0.0"
+    strip-ansi "^6.0.1"
+
+strip-ansi@^6.0.0, strip-ansi@^6.0.1:
+  version "6.0.1"
+  resolved "https://registry.npmjs.org/strip-ansi/-/strip-ansi-6.0.1.tgz"
+  integrity sha512-Y38VPSHcqkFrCpFnQ9vuSXmquuv5oXOKpGeT6aGrr3o3Gc9AlVa6JBfUSOCnbxGGZF+/0ooI7KrPuUSztUdU5A==
+  dependencies:
+    ansi-regex "^5.0.1"
+
 tailwindcss@^4.3.3, tailwindcss@4.3.5:
   version "4.3.5"
   resolved "https://registry.npmjs.org/tailwindcss/-/tailwindcss-4.3.5.tgz"
@@ -1251,6 +2115,11 @@ tinyglobby@^0.2.17:
     fdir "^6.5.0"
     picomatch "^4.0.4"
 
+tslib@^2.1.0:
+  version "2.9.1"
+  resolved "https://registry.npmjs.org/tslib/-/tslib-2.9.1.tgz"
+  integrity sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==
+
 tslib@^2.4.0, tslib@^2.8.1:
   version "2.8.1"
   resolved "https://registry.npmjs.org/tslib/-/tslib-2.8.1.tgz"
@@ -1262,6 +2131,11 @@ type-check@^0.4.0, type-check@~0.4.0:
   integrity sha512-XleUoc9uwGXqjWwXaUTZAmzMcFZ5858QA2vvx1Ur5xIcixXIP+8LnFDgRplU30us6teqdlskFfu+ae4K79Ooew==
   dependencies:
     prelude-ls "^1.2.1"
+
+undici-types@~8.9.0:
+  version "8.9.0"
+  resolved "https://registry.npmjs.org/undici-types/-/undici-types-8.9.0.tgz"
+  integrity sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==
 
 update-browserslist-db@^1.3.4:
   version "1.3.4"
@@ -1291,6 +2165,30 @@ uri-js@^4.2.2:
   optionalDependencies:
     fsevents "~2.3.3"
 
+web-vitals@^4.2.4:
+  version "4.2.4"
+  resolved "https://registry.npmjs.org/web-vitals/-/web-vitals-4.2.4.tgz"
+  integrity sha512-r4DIlprAGwJ7YM11VZp4R884m0Vmgr6EAKe3P+kO0PPj3Unqyvv59rczf6UiGcb9Z8QxZVcqKNwv/g0WNdWwsw==
+
+web-vitals@^6.2.3:
+  version "6.2.3"
+  resolved "https://registry.npmjs.org/web-vitals/-/web-vitals-6.2.3.tgz"
+  integrity sha512-Dmy+vdO1UPMqXiAtZSNayhl4f794Bxfd94W4HIj2HlYtczEQfEOon969memlcpcHrTuOKLa5baFjX7WbgmOq+A==
+
+websocket-driver@>=0.5.1:
+  version "0.8.3"
+  resolved "https://registry.npmjs.org/websocket-driver/-/websocket-driver-0.8.3.tgz"
+  integrity sha512-p8+UX0d2H+gKfbaHOhr201sNQ/+vmkCULSGqRJp5pOxzOG8KKGnbuzqDuhoPqnKNC/vgM1c0COdMKSTjasDNpA==
+  dependencies:
+    http-parser-js ">=0.5.1"
+    safe-buffer ">=5.1.0"
+    websocket-extensions ">=0.2.0"
+
+websocket-extensions@>=0.2.0:
+  version "0.3.0"
+  resolved "https://registry.npmjs.org/websocket-extensions/-/websocket-extensions-0.3.0.tgz"
+  integrity sha512-BPYQfFy0QTIibncavBZWTnHn1SpJzq1f+2u6qPN6SnoaTwKNV5U/PKhgddcmGdPZuPnXXw41AYi0u8BqOkbEbA==
+
 which@^2.0.1:
   version "2.0.2"
   resolved "https://registry.npmjs.org/which/-/which-2.0.2.tgz"
@@ -1303,10 +2201,42 @@ word-wrap@^1.2.5:
   resolved "https://registry.npmjs.org/word-wrap/-/word-wrap-1.2.5.tgz"
   integrity sha512-BN22B5eaMMI9UMtjrGd5g5eCYPpCPDUy0FJXbYsaT5zYxjFOckS53SQDE3pWkVoWpHXVb3BrYcEN4Twa55B5cA==
 
+wrap-ansi@^7.0.0:
+  version "7.0.0"
+  resolved "https://registry.npmjs.org/wrap-ansi/-/wrap-ansi-7.0.0.tgz"
+  integrity sha512-YVGIj2kamLSTxw6NsZjoBxfSwsn0ycdesmc4p+Q21c5zPuZ1pl+NfxVdxPtdHvmNVOQ6XSYG4AUtyt/Fi7D16Q==
+  dependencies:
+    ansi-styles "^4.0.0"
+    string-width "^4.1.0"
+    strip-ansi "^6.0.0"
+
+y18n@^5.0.5:
+  version "5.0.8"
+  resolved "https://registry.npmjs.org/y18n/-/y18n-5.0.8.tgz"
+  integrity sha512-0pfFzegeDWJHJIAmTLRP2DwHjdF5s7jo9tuztdQxAhINCdvS+3nGINqPd00AphqJR/0LhANUS6/+7SCb98YOfA==
+
 yallist@^3.0.2:
   version "3.1.1"
   resolved "https://registry.npmjs.org/yallist/-/yallist-3.1.1.tgz"
   integrity sha512-a4UGQaWPH59mOXUYnAG2ewncQS4i4F43Tv3JoAM+s2VDAmS9NsK8GpDMLrCHPksFT7h3K6TOoUNn2pb7RoXx4g==
+
+yargs-parser@^21.1.1:
+  version "21.1.1"
+  resolved "https://registry.npmjs.org/yargs-parser/-/yargs-parser-21.1.1.tgz"
+  integrity sha512-tVpsJW7DdjecAiFpbIB1e3qxIQsE6NoPc5/eTdrbbIC4h0LVsWhnoa3g+m2HclBIujHzsxZ4VJVA+GUuc2/LBw==
+
+yargs@^17.7.2:
+  version "17.7.3"
+  resolved "https://registry.npmjs.org/yargs/-/yargs-17.7.3.tgz"
+  integrity sha512-GZtjxm/J/4TSxuL3FNYjCmLktBTnIw/rVmKSIyKeYAZpmJB2ig9VauCC5xsa82GNKVKDAqpOn3KVzNt0zmrU0g==
+  dependencies:
+    cliui "^8.0.1"
+    escalade "^3.1.1"
+    get-caller-file "^2.0.5"
+    require-directory "^2.1.1"
+    string-width "^4.2.3"
+    y18n "^5.0.5"
+    yargs-parser "^21.1.1"
 
 yocto-queue@^0.1.0:
   version "0.1.0"

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import styles from './HomePage.module.css'
 import { fetchTenrai } from '../../api/tenrai'
+import { useAuth } from '../../auth/useAuth'
 
 const fallbackAnime = [
   {
@@ -99,6 +100,14 @@ const RUSSIAN_TITLES = {
   33352: 'Вайолет Эвергарден',
   52991: 'Провожающая в последний путь Фрирен',
 }
+const RUSSIAN_SYNOPSIS = {
+  28851: 'Повзрослев, Сёя пытается загладить ошибки прошлого и заново научиться слышать тех, кто рядом.',
+  32281: 'Таки и Мицуха неожиданно начинают меняться телами. Их странная связь превращается в поиски, которые пересекают расстояние и время.',
+  33352: 'Вайолет пишет письма, помогая людям выразить чувства, и пытается понять последние слова человека, которого любила.',
+  52299: 'Слабейший охотник Сон Джину получает шанс становиться сильнее после каждого испытания.',
+  52991: 'После победы над Королём демонов Фрирен отправляется в новое путешествие и учится понимать людей, с которыми провела годы.',
+  57334: 'Момо верит в призраков, а Окарун — в пришельцев. После спора о сверхъестественном их ждёт череда невероятных встреч.',
+}
 
 function normalizeAnime(anime, index) {
   const genres = (anime.genres || []).map((genre) => GENRE_LABELS[genre.name] || genre.name)
@@ -117,7 +126,7 @@ function normalizeAnime(anime, index) {
     art: ART_STYLES[index % ART_STYLES.length],
     artLabel: ART_LABELS[index % ART_LABELS.length],
     image: anime.images?.webp?.large_image_url || anime.images?.jpg?.large_image_url || anime.images?.jpg?.image_url,
-    synopsis: anime.synopsis || 'Описание для этой истории пока не добавлено.',
+    synopsis: RUSSIAN_SYNOPSIS[anime.mal_id] || (/\p{Script=Cyrillic}/u.test(anime.synopsis || '') ? anime.synopsis : ''),
   }
 }
 
@@ -179,6 +188,7 @@ function AnimeCard({ anime, isFavorite, onFavorite, onDetails }) {
 
 const HomePage = () => {
   const navigate = useNavigate()
+  const { user, openAuth, logout } = useAuth()
   const [activeFilter, setActiveFilter] = useState('Все')
   const [search, setSearch] = useState('')
   const [animeList, setAnimeList] = useState(fallbackAnime)
@@ -193,15 +203,20 @@ const HomePage = () => {
   const [requestedPage, setRequestedPage] = useState(null)
   const pageController = useRef(null)
 
-  useEffect(() => {
-    const controller = new AbortController()
+  const resetPagination = () => {
     pageController.current?.abort()
+    pageController.current = null
     setCurrentPage(1)
     setPageCount(1)
     setCatalogTotal(null)
     setIsLoadingPage(false)
     setPageLoadError(false)
     setRequestedPage(null)
+  }
+
+  useEffect(() => {
+    const controller = new AbortController()
+    pageController.current?.abort()
     const timeout = window.setTimeout(async () => {
       setApiStatus('loading')
 
@@ -306,34 +321,26 @@ const HomePage = () => {
         </a>
         <nav className={styles.navigation} aria-label="Основная навигация">
           <a className={styles.navActive} href="#top">Главная</a>
-          <a href="#catalog" onClick={() => setFavoritesOnly(false)}>Каталог</a>
-          <a href="#catalog" onClick={() => { setFavoritesOnly(false); setActiveFilter('Фантастика') }}>Жанры</a>
+          <a href="/catalog">Каталог</a>
+          <a href="#catalog" onClick={() => { setFavoritesOnly(false); setActiveFilter('Фантастика'); resetPagination() }}>Жанры</a>
           <a href="#catalog" onClick={() => { setFavoritesOnly(true); setActiveFilter('Все') }}>Избранное{favorites.length > 0 && <span className={styles.favoriteCount}>{favorites.length}</span>}</a>
+          <button className={styles.accountButton} type="button" onClick={user ? logout : openAuth}>{user ? 'Выйти' : 'Войти'}</button>
         </nav>
         <Link className={styles.profileLink} to="/profile" aria-label="Открыть профиль">
-          <span className={styles.profileAvatar}>星</span><span>Профиль</span>
+          <span className={styles.profileAvatar}>星</span>
+          <span>Профиль</span>
         </Link>
         <label className={styles.searchBox}>
           <SearchIcon />
-          <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Найти аниме..." aria-label="Найти аниме" />
-          {search && <button type="button" onClick={() => setSearch('')} aria-label="Очистить поиск">×</button>}
+          <input value={search} onChange={(event) => { setSearch(event.target.value); resetPagination() }} placeholder="Найти аниме..." aria-label="Найти аниме" />
+          {search && <button type="button" onClick={() => { setSearch(''); resetPagination() }} aria-label="Очистить поиск">×</button>}
         </label>
       </header>
 
       <div className={styles.content} id="top">
         <section className={styles.hero} aria-labelledby="hero-title">
           <div className={styles.heroScene} aria-hidden="true">
-            {featuredAnime.image && <div className={styles.heroImage} style={{ backgroundImage: `url("${featuredAnime.image}")` }} />}
-            <div className={styles.heroStars} />
-            <div className={styles.heroMoon} />
-            <div className={styles.heroOrbit} />
-            <div className={`${styles.heroCloud} ${styles.heroCloudOne}`} />
-            <div className={`${styles.heroCloud} ${styles.heroCloudTwo}`} />
-            <div className={styles.heroMountainBack} />
-            <div className={styles.heroMountainFront} />
-            <div className={styles.heroWater} />
-            <div className={styles.heroReflection} />
-            <span className={styles.heroKanji} lang="ja">星の旅</span>
+            <img className={styles.heroImage} src="/images/hoshi-hero.jpg" alt="" />
           </div>
           <div className={styles.heroShade} />
           <div className={styles.heroCopy}>
@@ -341,7 +348,7 @@ const HomePage = () => {
             <p className={styles.heroLabel}>МИР, КОТОРЫЙ ХОЧЕТСЯ ПОМНИТЬ</p>
             <h1 id="hero-title">{featuredAnime.title}</h1>
             <div className={styles.heroMeta}><span>{featuredAnime.year}</span><i /><span>{featuredAnime.genre}</span><i /><span>{featuredAnime.episodes}</span><span className={styles.heroRating}><StarIcon filled size={13} /> {featuredAnime.rating}</span></div>
-            <p className={styles.heroDescription}>{featuredAnime.synopsis}</p>
+            {featuredAnime.synopsis && <p className={styles.heroDescription}>{featuredAnime.synopsis}</p>}
             <div className={styles.heroActions}>
               <button className={styles.primaryButton} onClick={() => navigate(`/anime/${featuredAnime.id}`)}><PlayIcon /> Подробнее</button>
               <button className={styles.secondaryButton} onClick={scrollToCatalog}>Открыть каталог <span>↗</span></button>
@@ -355,7 +362,7 @@ const HomePage = () => {
           <div className={styles.collectionIcon}><StarIcon filled size={15} /></div>
           <p><strong>Истории под настроение</strong><span>Тёплые миры, сильные чувства и немного магии.</span></p>
           <button onClick={scrollToCatalog}>Найти своё <span>→</span></button>
-          <div className={styles.stripStars} aria-hidden="true">✦　·　✧　 ·　✦</div>
+          <div className={styles.stripStars} aria-hidden="true">✦ · ✧ · ✦</div>
         </section>
 
         <section className={styles.catalog} id="catalog">
@@ -370,7 +377,7 @@ const HomePage = () => {
           <div className={styles.filterRow}>
             <div className={styles.filters} role="group" aria-label="Фильтр по жанру">
               {filters.map((filter) => (
-                <button key={filter} className={!favoritesOnly && activeFilter === filter ? styles.filterActive : ''} onClick={() => { setFavoritesOnly(false); setActiveFilter(filter) }} aria-pressed={!favoritesOnly && activeFilter === filter}>{filter}</button>
+                <button key={filter} className={!favoritesOnly && activeFilter === filter ? styles.filterActive : ''} onClick={() => { setFavoritesOnly(false); setActiveFilter(filter); resetPagination() }} aria-pressed={!favoritesOnly && activeFilter === filter}>{filter}</button>
               ))}
             </div>
             <span className={styles.filterHint}>ПОДБОРКА <span>✳</span> 2024—25</span>
@@ -381,7 +388,7 @@ const HomePage = () => {
               <AnimeCard key={anime.id} anime={anime} isFavorite={favorites.includes(anime.id)} onFavorite={toggleFavorite} onDetails={(item) => navigate(`/anime/${item.id}`)} />
             ))}
           </div>
-          {visibleAnime.length === 0 && <div className={styles.emptyState}><span>✧</span><strong>{favoritesOnly && favorites.length === 0 ? 'Здесь пока пусто' : 'Пока ничего не найдено'}</strong><p>{favoritesOnly && favorites.length === 0 ? 'Добавляй понравившееся аниме в избранное — оно появится здесь.' : 'Попробуй другой запрос или выбери другой жанр.'}</p><button onClick={() => { setSearch(''); setActiveFilter('Все'); setFavoritesOnly(false) }}>Сбросить фильтры</button></div>}
+          {visibleAnime.length === 0 && <div className={styles.emptyState}><span>✧</span><strong>{favoritesOnly && favorites.length === 0 ? 'Здесь пока пусто' : 'Пока ничего не найдено'}</strong><p>{favoritesOnly && favorites.length === 0 ? 'Добавляй понравившееся аниме в избранное — оно появится здесь.' : 'Попробуй другой запрос или выбери другой жанр.'}</p><button onClick={() => { setSearch(''); setActiveFilter('Все'); setFavoritesOnly(false); resetPagination() }}>Сбросить фильтры</button></div>}
           {!favoritesOnly && apiStatus === 'ready' && animeList.length > 0 && <nav className={styles.pagination} aria-label="Страницы каталога">
             <p>Страница {currentPage.toLocaleString('ru-RU')} из {pageCount.toLocaleString('ru-RU')}<span aria-hidden="true"> · </span>{(catalogTotal || animeList.length).toLocaleString('ru-RU')} аниме</p>
             <div className={styles.paginationPages}>

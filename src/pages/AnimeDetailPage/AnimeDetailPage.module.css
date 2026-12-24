@@ -35,9 +35,9 @@
   justify-content: space-between;
 }
 
-.topbarLinks { display: flex; align-items: center; gap: 24px; }
-.profileNav { color: #a9c4dc; text-decoration: none; font-size: 12px; transition: color .2s; }
-.profileNav:hover { color: #fff; }
+.topbarActions { display: flex; align-items: center; gap: 22px; }
+.accountButton { min-height: 31px; padding: 0 12px; border: 1px solid rgba(167, 255, 217, .3); border-radius: 7px; color: #a7ffd9; background: rgba(30, 220, 139, .08); cursor: pointer; font: inherit; font-size: 10px; transition: color .18s, border-color .18s, background .18s; }
+.accountButton:hover { color: #f2fff9; border-color: rgba(167, 255, 217, .6); background: rgba(30, 220, 139, .15); }
 
 .brand,
 .footer > a:first-child {
@@ -184,7 +184,9 @@
 }
 
 .featuredCharacter::after { content: '✦'; position: absolute; right: 26%; top: -27px; color: #b6e4ff12; font-size: 135px; pointer-events: none; }
-.featuredImage { align-self: stretch; min-height: 173px; border-radius: 8px; background-color: #163954; background-size: cover; background-position: center 22%; display: grid; place-items: center; color: #abdfff; font-size: 40px; }
+.featuredImage { position: relative; align-self: stretch; min-height: 173px; overflow: hidden; border-radius: 8px; background-color: #163954; display: grid; place-items: center; color: #abdfff; font-size: 40px; }
+.featuredPhoto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+.featuredFallback { position: relative; z-index: 1; }
 .featuredCopy { position: relative; z-index: 1; }
 .featuredCopy h2 { margin: 11px 0 7px; font-family: Georgia, serif; font-size: 28px; font-weight: 500; }
 .featuredCopy > p:last-child { margin: 0; color: #99b3cb; font-size: 12px; }
@@ -202,9 +204,11 @@
 
 .characterGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
 .characterCard { min-width: 0; overflow: hidden; border: 1px solid #a8d6f51b; border-radius: 9px; background: #0c2034; }
-.characterImage { aspect-ratio: 1.15 / 1; position: relative; display: grid; place-items: center; color: #9bd8ff; background: radial-gradient(circle at 50% 24%, #285577, #102941 60%, #0c2034); background-size: cover; background-position: center 25%; font-size: 30px; }
-.characterImage::after { content: ''; position: absolute; inset: 38% 0 0; background: linear-gradient(0deg, #071625dd, transparent); }
-.characterRole { position: absolute; z-index: 1; top: 9px; left: 9px; padding: 5px 6px; border-radius: 3px; color: #e0f4ff; background: #081a2bc7; font-size: 7px; letter-spacing: .13em; }
+.characterImage { aspect-ratio: 1.15 / 1; position: relative; display: grid; place-items: center; overflow: hidden; color: #9bd8ff; background: radial-gradient(circle at 50% 24%, #285577, #102941 60%, #0c2034); font-size: 30px; }
+.characterPhoto { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
+.characterFallback { position: relative; z-index: 2; }
+.characterImage::after { content: ''; position: absolute; z-index: 1; inset: 38% 0 0; background: linear-gradient(0deg, #071625dd, transparent); pointer-events: none; }
+.characterRole { position: absolute; z-index: 3; top: 9px; left: 9px; padding: 5px 6px; border-radius: 3px; color: #e0f4ff; background: #081a2bc7; font-size: 7px; letter-spacing: .13em; }
 .characterInfo { min-height: 62px; padding: 10px 11px 11px; }
 .characterInfo h3 { overflow: hidden; margin: 0; color: #e5f2fc; font-size: 12px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
 .characterInfo p { overflow: hidden; margin: 5px 0 0; color: #8faac2; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
@@ -230,6 +234,17 @@
 
 .watchSection { scroll-margin-top: 24px; }
 .watchPanel { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(220px, .65fr); overflow: hidden; border: 1px solid #a5d5f52b; border-radius: 10px; background: #0a1c2d; }
+.watchMedia { min-width: 0; }
+.playerWrap { min-width: 0; background: #020a11; }
+.playerFrame { width: 100%; aspect-ratio: 16 / 9; background: #020a11; }
+.playerFrame video { display: block; width: 100%; height: 100%; background: #020a11; object-fit: contain; }
+.playerTools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; border-top: 1px solid #a5d5f51a; background: #091a2a; }
+.playerTools label { display: inline-flex; align-items: center; gap: 7px; color: #8faac2; font-size: 9px; }
+.playerTools select, .playerTools button { min-height: 29px; padding: 0 9px; color: #cfe8f8; border: 1px solid #9bd8ff2b; border-radius: 5px; background: #102c44; font: inherit; font-size: 9px; }
+.playerTools select { cursor: pointer; }
+.playerTools button { cursor: pointer; }
+.playerTools button:hover { border-color: #9bd8ff66; background: #163b59; }
+.streamError { margin: 0; padding: 9px 12px; color: #f4c9c9; background: #341c25; font-size: 10px; }
 .watchScreen { min-height: 255px; aspect-ratio: 16 / 9; position: relative; display: flex; align-items: center; justify-content: center; background-color: #0e2a42; background-image: radial-gradient(ellipse at 55% 35%, #255674, #0c2035 72%); background-size: cover; background-position: center 30%; }
 .watchScreenTag,
 .watchEpisodeNumber { position: absolute; top: 14px; padding: 6px 8px; border: 1px solid #d2edff2e; border-radius: 4px; color: #d7eeff; background: #061625a8; font-size: 7px; letter-spacing: .14em; }
@@ -286,8 +301,8 @@
   .topbar,
   .content { width: min(100% - 32px, 520px); }
   .topbar { height: 65px; }
-  .topbarLinks { gap: 13px; }
-  .profileNav, .backLink { font-size: 11px; }
+  .topbarActions { gap: 11px; }
+  .accountButton { min-height: 29px; padding: 0 9px; font-size: 9px; }
   .hero { min-height: 590px; align-items: end; border-radius: 14px; }
   .heroImage { background-position: 62% center; opacity: .55; }
   .heroShade { background: linear-gradient(0deg, #071526 0%, #09192be8 46%, #08182c55 100%); }
