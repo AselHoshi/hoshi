@@ -3,6 +3,7 @@ import Hls from 'hls.js'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { fetchAniLiberty } from '../../api/aniliberty'
 import { useAuth } from '../../auth/AuthContext'
+import { getAnimeDetailsPath } from '../../utils/animeRoutes'
 import styles from './WatchPage.module.css'
 
 function textValue(value) {
@@ -191,6 +192,11 @@ export default function WatchPage() {
     fetchAniLiberty(`/anime/releases/${encodeURIComponent(releaseId)}?${query}`, { signal: controller.signal })
       .then((result) => {
         const release = { ...(location.state?.release || {}), ...(result.data || result) }
+        const detailPath = getAnimeDetailsPath(release)
+        if (detailPath?.startsWith('/anime/')) {
+          navigate(detailPath, { replace: true, state: { release } })
+          return
+        }
         const episodes = [...(release.episodes || [])].sort((a, b) => Number(a.ordinal) - Number(b.ordinal))
         setState({ status: 'ready', release, episodes })
         setActiveId(episodes[0]?.id || null)
@@ -215,7 +221,7 @@ export default function WatchPage() {
       .then((result) => setRelated((result.data || []).filter((item) => String(item.id) !== String(releaseId))))
       .catch((error) => { if (error.name !== 'AbortError') setRelated([]) })
     return () => controller.abort()
-  }, [releaseId, location.state])
+  }, [releaseId, location.state, navigate])
 
   const activeEpisode = state.episodes.find((episode) => episode.id === activeId) || state.episodes[0]
   const options = useMemo(() => activeEpisode ? ['1080', '720', '480'].map((value) => ({ value, url: activeEpisode[`hls_${value}`] })).filter((item) => item.url) : [], [activeEpisode])
@@ -275,7 +281,7 @@ export default function WatchPage() {
   const nextEpisode = state.episodes[currentIndex + 1]
   const currentSeasonId = String(release?.id || releaseId)
   const watchToolbar = <>
-    {seasons.length > 1 && <label className={styles.seasonSelect}><span className={styles.srOnly}>Выбрать сезон</span><select aria-label="Выбрать сезон" value={currentSeasonId} onChange={(event) => { const selected = seasons.find((season) => String(season.id) === event.target.value); if (selected) navigate(`/watch/${encodeURIComponent(selected.id)}`, { state: { release: selected } }) }}>{seasons.map((season) => <option key={season.id} value={season.id}>{seasonLabel(season) || 'Сезон 1'}</option>)}</select></label>}
+    {seasons.length > 1 && <label className={styles.seasonSelect}><span className={styles.srOnly}>Выбрать сезон</span><select aria-label="Выбрать сезон" value={currentSeasonId} onChange={(event) => { const selected = seasons.find((season) => String(season.id) === event.target.value); if (selected) navigate(getAnimeDetailsPath(selected), { state: { release: selected } }) }}>{seasons.map((season) => <option key={season.id} value={season.id}>{seasonLabel(season) || 'Сезон 1'}</option>)}</select></label>}
     {seasons.length <= 1 && seasonLabel(release) && <span className={styles.seasonBadge}>{seasonLabel(release)}</span>}
     <label className={styles.episodeSelect}><span className={styles.srOnly}>Выбрать серию</span><select aria-label="Выбрать серию" value={activeEpisode?.id || ''} onChange={(event) => selectEpisode(state.episodes.find((episode) => String(episode.id) === event.target.value))}>{state.episodes.map((episode) => <option key={episode.id} value={episode.id}>{episode.ordinal} серия</option>)}</select></label>
     <button type="button" onClick={() => nextEpisode && selectEpisode(nextEpisode)} disabled={!nextEpisode}>Дальше <span>›</span></button>
@@ -323,7 +329,7 @@ export default function WatchPage() {
           <p className={styles.sideTitle}>Сейчас смотрят<span>.</span></p>
           <div className={styles.topList}>{related.slice(0, showAllTrending ? 10 : 5).map((item, index) => {
             const itemTitle = releaseTitle(item)
-            return <Link className={styles.topItem} key={item.id || item.alias} to={`/watch/${encodeURIComponent(item.id || item.alias)}`} state={{ release: item }}><span className={styles.topRank}>{String(index + 1).padStart(2, '0')}</span><span className={styles.topPoster}>{imageFor(item) ? <img src={imageFor(item)} alt="" /> : '✦'}</span><span className={styles.topCopy}><strong>{itemTitle}</strong><small>{textValue(item.year)} · {textValue(item.type) || 'Аниме'}</small></span></Link>
+            return <Link className={styles.topItem} key={item.id || item.alias} to={getAnimeDetailsPath(item)} state={{ release: item }}><span className={styles.topRank}>{String(index + 1).padStart(2, '0')}</span><span className={styles.topPoster}>{imageFor(item) ? <img src={imageFor(item)} alt="" /> : '✦'}</span><span className={styles.topCopy}><strong>{itemTitle}</strong><small>{textValue(item.year)} · {textValue(item.type) || 'Аниме'}</small></span></Link>
           })}</div>
           {related.length > 5 && <button type="button" className={styles.topExpand} aria-expanded={showAllTrending} onClick={() => setShowAllTrending((value) => !value)}>{showAllTrending ? 'Свернуть' : 'Показать ещё 5'}</button>}
         </aside>
@@ -340,7 +346,7 @@ export default function WatchPage() {
       </section>
       <section className={styles.relatedSection}>
         <div className={styles.sectionHead}><div><p className={styles.eyebrow}>ЕЩЁ ОДНА ИСТОРИЯ</p><h2><span>Смотрите</span> также</h2></div><Link to="/catalog">Весь каталог ↗</Link></div>
-        <div className={styles.relatedGrid}>{related.slice(0, 6).map((item) => <Link className={styles.relatedCard} key={item.id || item.alias} to={`/watch/${encodeURIComponent(item.id || item.alias)}`} state={{ release: item }}><span className={styles.relatedPoster}>{imageFor(item) ? <img src={imageFor(item)} alt={`Постер ${releaseTitle(item)}`} /> : <span>✦</span>}</span><strong>{releaseTitle(item)}</strong><small>{textValue(item.year)} · {textValue(item.type) || 'Аниме'}</small></Link>)}</div>
+        <div className={styles.relatedGrid}>{related.slice(0, 6).map((item) => <Link className={styles.relatedCard} key={item.id || item.alias} to={getAnimeDetailsPath(item)} state={{ release: item }}><span className={styles.relatedPoster}>{imageFor(item) ? <img src={imageFor(item)} alt={`Постер ${releaseTitle(item)}`} /> : <span>✦</span>}</span><strong>{releaseTitle(item)}</strong><small>{textValue(item.year)} · {textValue(item.type) || 'Аниме'}</small></Link>)}</div>
       </section>
       <section className={styles.communitySection}>
         <div className={styles.sectionHead}><div><p className={styles.eyebrow}>МНЕНИЯ ЗРИТЕЛЕЙ</p><h2><span>Рецензии</span> и отзывы</h2></div><button type="button" className={styles.communityButton} onClick={user ? () => openAuth() : openAuth}>✎ Написать отзыв</button></div>
