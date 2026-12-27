@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { fetchAniLiberty } from '../../api/aniliberty'
-import { getAnimeDetailsPath } from '../../utils/animeRoutes'
 import styles from './CatalogPage.module.css'
 
 const FORMATS = [['Все форматы', ''], ['Сериал', 'TV'], ['Фильм', 'MOVIE'], ['OVA', 'OVA'], ['ONA', 'ONA'], ['WEB', 'WEB'], ['Спецвыпуск', 'SPECIAL']]
@@ -31,7 +30,6 @@ function mapRelease(release) {
     rating: Number(release.mal?.rating || release.rating?.average || 0).toFixed(1),
     genre: genres[0]?.name || 'Аниме',
     image: posterFor(release),
-    detailsPath: getAnimeDetailsPath(release),
     release,
   }
 }
@@ -187,11 +185,11 @@ export default function CatalogPage() {
           {status === 'error' && <div className={styles.message} role="status"><strong>Каталог пока не загрузился</strong><p>Проверь подключение и попробуй ещё раз.</p><button type="button" onClick={() => setRetry((current) => current + 1)}>Повторить</button></div>}
           {status === 'loading' && animeList.length === 0 && <div className={styles.skeletonGrid} role="status" aria-label="Загружаем аниме…">{Array.from({ length: 10 }, (_, index) => <div className={styles.skeletonCard} key={index}><div className={styles.skeletonPoster} /><div className={styles.skeletonLine} /><div className={styles.skeletonLineShort} /></div>)}</div>}
           {(status === 'ready' || (status === 'loading' && animeList.length > 0)) && animeList.length > 0 && <div className={styles.grid} aria-busy={status === 'loading'}>{animeList.map((anime, index) => <article className={styles.card} key={anime.id}>
-            <Link to={anime.detailsPath} state={{ release: anime.release }} className={`${styles.poster} ${anime.image ? styles.posterHasImage : ''}`} aria-label={`Открыть: ${anime.title}`}>
+            <Link to={`/watch/${encodeURIComponent(anime.id)}`} state={{ release: anime.release }} className={`${styles.poster} ${anime.image ? styles.posterHasImage : ''}`} aria-label={`Открыть: ${anime.title}`}>
               {anime.image && <img className={styles.posterImage} src={anime.image} alt="" loading="lazy" decoding="async" fetchPriority={index < 5 ? 'high' : 'auto'} />}
               <span className={styles.posterTexture} /><span className={styles.posterGlyph} aria-hidden="true">✦</span><span className={styles.posterEyebrow}>{anime.genre}</span><span className={styles.posterTitle}>{anime.title}</span><span className={styles.posterBottom}>{anime.year}<i /> HOSHI SELECTION</span><span className={styles.posterPlay} aria-hidden="true">▶</span>
             </Link>
-            <div className={styles.cardInfo}><div className={styles.cardHeading}><Link to={anime.detailsPath} state={{ release: anime.release }} className={styles.title}>{anime.title}</Link><span className={styles.rating}><span aria-hidden="true">✦</span> {anime.rating}</span></div><span className={styles.originalTitle}>{anime.originalTitle}</span><p>{anime.year}<span />{anime.episodes}<span />{anime.genre}</p><button type="button" className={`${styles.favoriteButton} ${favorites.includes(anime.id) ? styles.favoriteActive : ''}`} onClick={() => toggleFavorite(anime.id)} aria-pressed={favorites.includes(anime.id)} aria-label={favorites.includes(anime.id) ? `Убрать ${anime.title} из избранного` : `Добавить ${anime.title} в избранное`}><span aria-hidden="true">{favorites.includes(anime.id) ? '★' : '☆'}</span>{favorites.includes(anime.id) ? 'В избранном' : 'В избранное'}</button></div>
+            <div className={styles.cardInfo}><div className={styles.cardHeading}><Link to={`/watch/${encodeURIComponent(anime.id)}`} state={{ release: anime.release }} className={styles.title}>{anime.title}</Link><span className={styles.rating}><span aria-hidden="true">✦</span> {anime.rating}</span></div><span className={styles.originalTitle}>{anime.originalTitle}</span><p>{anime.year}<span />{anime.episodes}<span />{anime.genre}</p><button type="button" className={`${styles.favoriteButton} ${favorites.includes(anime.id) ? styles.favoriteActive : ''}`} onClick={() => toggleFavorite(anime.id)} aria-pressed={favorites.includes(anime.id)} aria-label={favorites.includes(anime.id) ? `Убрать ${anime.title} из избранного` : `Добавить ${anime.title} в избранное`}><span aria-hidden="true">{favorites.includes(anime.id) ? '★' : '☆'}</span>{favorites.includes(anime.id) ? 'В избранном' : 'В избранное'}</button></div>
           </article>)}</div>}
           {status === 'ready' && animeList.length === 0 && <div className={styles.message}><strong>Пока ничего не нашлось</strong><p>Попробуй другое название или выбери другой жанр.</p><button type="button" onClick={clearFilters}>Сбросить фильтры</button></div>}
           {(status === 'ready' || (status === 'loading' && animeList.length > 0)) && pageCount > 1 && <nav className={styles.pagination} aria-label="Страницы каталога" aria-busy={status === 'loading'}><button type="button" aria-label="Предыдущая страница" disabled={page <= 1 || status === 'loading'} onClick={() => goToPage(page - 1)}>←</button>{visiblePages.map((item, index) => typeof item === 'number' ? <button type="button" key={`${item}-${index}`} className={item === page ? styles.pageActive : ''} aria-current={item === page ? 'page' : undefined} disabled={status === 'loading'} onClick={() => goToPage(item)}>{item}</button> : <span key={`${item}-${index}`} aria-hidden="true">…</span>)}<button type="button" aria-label="Следующая страница" disabled={page >= pageCount || status === 'loading'} onClick={() => goToPage(page + 1)}>→</button></nav>}
