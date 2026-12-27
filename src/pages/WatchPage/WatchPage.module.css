@@ -126,8 +126,8 @@
 .episode i { margin-left: auto; color: #a7ffd9; font-size: 11px; font-style: normal; }
 .relatedSection, .communitySection { margin-top: 47px; }
 .relatedSection .sectionHead > a { color: #8ddcff; text-decoration: none; font-size: 10px; }
-.relatedGrid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
-.relatedCard { min-width: 0; display: grid; align-content: start; gap: 7px; color: #e9f5fc; text-decoration: none; }
+.relatedGrid { display: flex; gap: 14px; overflow-x: auto; padding: 2px 2px 12px; overscroll-behavior-inline: contain; scroll-snap-type: inline proximity; scrollbar-width: thin; scrollbar-color: rgba(141, 220, 255, .42) rgba(158, 195, 235, .08); }
+.relatedCard { flex: 0 0 calc((100% - 70px) / 6); min-width: 0; display: grid; align-content: start; gap: 7px; color: #e9f5fc; text-decoration: none; scroll-snap-align: start; }
 .relatedPoster { display: grid; aspect-ratio: .7; place-items: center; overflow: hidden; color: #8ddcff; border: 1px solid rgba(158, 195, 235, .13); border-radius: 8px; background: linear-gradient(145deg, #204966, #0b2031 68%); transition: transform .2s, border-color .2s; }
 .relatedPoster img { width: 100%; height: 100%; object-fit: cover; }
 .relatedCard:hover .relatedPoster { transform: translateY(-3px); border-color: rgba(141, 220, 255, .45); }
@@ -167,7 +167,8 @@
   .metadata > div { grid-template-columns: minmax(92px, 125px) minmax(0, 1fr); gap: 8px; padding: 8px; font-size: 10px; }
   .detailActions { grid-template-columns: 1fr; gap: 8px; }
   .detailActions button { min-height: 40px; }
-  .relatedGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .relatedGrid { gap: 12px; }
+  .relatedCard { flex-basis: calc((100% - 24px) / 3); }
   .episodeGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .description { padding: 18px; }
   .footer { flex-direction: column; }
@@ -184,19 +185,37 @@
   .dubBadge { flex: 1 1 auto; }
   .ageInline { margin-left: 0; }
   .episodeGrid { grid-template-columns: 1fr; }
-  .relatedGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .relatedGrid { gap: 10px; }
+  .relatedCard { flex-basis: 46%; }
   .description { margin-top: 18px; padding: 16px; }
   .description > p:last-child { font-size: 11px; }
 }
 
 .videoOverlayControls { position: absolute; z-index: 4; top: 12px; left: 12px; display: flex; max-width: calc(100% - 24px); align-items: center; flex-wrap: wrap; gap: 6px; padding: 6px; border: 1px solid rgba(166, 215, 245, .2); border-radius: 8px; background: rgba(5, 18, 31, .78); box-shadow: 0 5px 18px rgba(0, 0, 0, .24); backdrop-filter: blur(8px); }
+.videoOverlayControls { max-height: calc(100% - 84px); overflow-y: auto; scrollbar-width: thin; }
+.controlsHidden .videoOverlayControls, .controlsHidden .skipOverlay, .controlsHidden .customControls, .controlsHidden .videoTitle { opacity: 0; pointer-events: none; }
+.controlsHidden .skipOverlay:disabled { opacity: 0; }
+.controlsHidden .videoOverlayControls { transform: translateY(-8px); }
+.controlsHidden .skipOverlay { transform: translateY(8px); }
+.videoOverlayControls, .skipOverlay, .customControls, .videoTitle { transition: opacity .22s ease, transform .22s ease; }
+.skipOverlay { position: absolute; z-index: 5; right: 18px; bottom: 56px; min-height: 38px; padding: 0 14px; color: #082035; border: 1px solid rgba(212, 249, 255, .82); border-radius: 6px; background: linear-gradient(135deg, #c0f1ff, #80cdf4); box-shadow: 0 5px 18px rgba(0, 0, 0, .28); font: 700 12px 'DM Sans', sans-serif; white-space: nowrap; cursor: pointer; }
+.skipOverlay:hover:not(:disabled) { border-color: #d7f8ff; background: #ddf8ff; }
+.skipOverlay:disabled { cursor: default; opacity: .58; }
+.fullscreenActive .skipOverlay { right: 26px; bottom: 70px; }
+.customControls { position: absolute; z-index: 5; right: 0; bottom: 0; left: 0; display: flex; min-height: 46px; align-items: center; gap: 11px; padding: 5px 14px; color: #f3faff; background: linear-gradient(180deg, transparent, rgba(0, 7, 12, .86) 32%); }
+.playToggle, .muteToggle, .fullscreenToggle { display: grid; flex: 0 0 auto; place-items: center; width: 32px; height: 32px; padding: 0; color: #f4faff; border: 0; border-radius: 6px; background: transparent; font: 700 16px/1 'DM Sans', sans-serif; cursor: pointer; }
+.muteToggle svg { width: 18px; height: 18px; }
+.playToggle:hover, .muteToggle:hover, .fullscreenToggle:hover { color: #bfefff; background: rgba(139, 211, 245, .12); }
+.timeLabel { flex: 0 0 auto; min-width: 33px; color: #f4faff; font: 500 11px 'DM Sans', sans-serif; font-variant-numeric: tabular-nums; text-shadow: 0 1px 4px #000; }
+.seekSlider, .volumeSlider { height: 18px; margin: 0; accent-color: #a7e5ff; cursor: pointer; }
+.seekSlider { flex: 1 1 auto; min-width: 40px; background: transparent; }
+.volumeSlider { flex: 0 0 72px; width: 72px; }
+.fullscreenToggle { font-size: 23px; }
 .videoOverlayControls .episodeSelect { display: inline-flex; }
 .videoOverlayControls .qualityControl { display: inline-flex; align-items: center; gap: 5px; color: #b9cede; font-size: 9px; white-space: nowrap; }
 .videoOverlayControls select, .videoOverlayControls button { min-height: 32px; padding: 0 10px; color: #e4f5ff; border: 1px solid rgba(162, 216, 247, .22); border-radius: 5px; background: rgba(12, 38, 57, .92); font: 600 11px 'DM Sans', sans-serif; }
 .videoOverlayControls select { min-width: 112px; cursor: pointer; }
 .videoOverlayControls .qualityControl select { min-width: 68px; padding-inline: 7px; }
-.videoOverlayControls .skipButton { padding-inline: 11px; color: #082035; border-color: rgba(212, 249, 255, .82); background: linear-gradient(135deg, #c0f1ff, #80cdf4); font-weight: 700; white-space: nowrap; }
-.videoOverlayControls .skipButton:hover { border-color: #d7f8ff; background: #ddf8ff; }
 .videoOverlayControls .seasonSelect { display: inline-flex; }
 .videoOverlayControls .seasonSelect select { min-width: 95px; }
 .videoOverlayControls .seasonBadge { min-height: 30px; display: inline-flex; align-items: center; padding: 0 9px; color: #bfe8fa; border: 1px solid rgba(141, 220, 255, .18); border-radius: 5px; background: rgba(12, 38, 57, .92); font-size: 9px; }
@@ -222,6 +241,13 @@
   .videoOverlayControls .seasonSelect select { min-width: 75px; }
   .videoOverlayControls .dubBadge, .videoOverlayControls .ageInline { padding: 5px 6px; font-size: 8px; }
   .videoTitle { top: 51px; left: 11px; font-size: 9px; }
+  .customControls { min-height: 40px; gap: 5px; padding: 4px 6px; }
+  .playToggle, .muteToggle, .fullscreenToggle { width: 27px; height: 27px; font-size: 14px; }
+  .fullscreenToggle { font-size: 20px; }
+  .timeLabel { min-width: 28px; font-size: 9px; }
+  .volumeSlider { flex-basis: 48px; width: 48px; }
+  .skipOverlay { right: 8px; bottom: 48px; min-height: 32px; padding: 0 9px; font-size: 10px; }
+  .fullscreenActive .skipOverlay { right: 8px; bottom: 50px; }
 }
 .description { align-self: start; max-width: none; margin: 0; padding: 23px 24px; border: 1px solid rgba(158, 195, 235, .12); border-radius: 12px; background: rgba(10, 29, 44, .57); }
 .description > p:last-child { margin: 0; color: #aec1d2; font-size: 12px; line-height: 1.9; white-space: pre-line; }

@@ -37,18 +37,33 @@
 .intro h1 > span { color: #8ddcff; }
 .catalog { padding: 27px 0 0; }
 .advancedFilters { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin: 0 0 20px; padding: 15px; border: 1px solid rgba(158, 195, 235, .12); border-radius: 11px; background: rgba(12, 31, 48, .48); }
-.selectFilter { display: grid; min-width: 135px; gap: 7px; color: #8098b4; font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
-.selectFilter select { width: 100%; height: 36px; padding: 0 29px 0 10px; color: #dff1ff; border: 1px solid rgba(158, 195, 235, .16); border-radius: 7px; outline: 0; background-color: #102838; font: inherit; font-size: 10px; letter-spacing: normal; text-transform: none; cursor: pointer; }
-.selectFilter select:focus { border-color: rgba(141, 220, 255, .5); }
-.selectFilter option { color: #e7f4ff; background: #102838; }
+.selectFilter { position: relative; display: grid; min-width: 135px; gap: 7px; color: #8098b4; font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
+.selectFilterOpen { z-index: 5; }
+.filterLabel { display: block; }
+.filterTrigger { display: flex; width: 100%; height: 36px; align-items: center; justify-content: space-between; gap: 9px; padding: 0 10px; color: #dff1ff; border: 1px solid rgba(158, 195, 235, .16); border-radius: 7px; outline: 0; background-color: #102838; cursor: pointer; font: inherit; font-size: 10px; letter-spacing: normal; text-align: left; text-transform: none; }
+.filterTrigger:hover, .filterTrigger:focus-visible, .selectFilterOpen .filterTrigger { border-color: rgba(141, 220, 255, .5); }
+.filterTrigger > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.filterChevron { flex: 0 0 auto; color: #dff1ff; font-size: 16px; line-height: 1; transform: translateY(-2px); transition: transform .16s; }
+.selectFilterOpen .filterChevron { transform: translateY(2px) rotate(180deg); }
+.filterOptions { position: absolute; z-index: 10; top: calc(100% + 7px); right: 0; left: 0; display: grid; max-height: min(280px, 55vh); padding: 5px; overflow-y: auto; overscroll-behavior: contain; border: 1px solid rgba(141, 220, 255, .25); border-radius: 8px; background: #0d2332; box-shadow: 0 14px 30px rgba(0, 8, 18, .48); scrollbar-color: rgba(141, 220, 255, .36) #0d2332; scrollbar-width: thin; }
+.filterOption { width: 100%; min-height: 32px; padding: 7px 9px; color: #b9cde0; border: 0; border-radius: 5px; background: transparent; cursor: pointer; font: inherit; font-size: 10px; letter-spacing: normal; text-align: left; text-transform: none; }
+.filterOption:hover, .filterOption:focus-visible { color: #effaff; outline: 0; background: rgba(141, 220, 255, .1); }
+.filterOptionSelected { color: #a7ffd9; background: rgba(141, 220, 255, .08); }
 .resetFilters { height: 36px; padding: 0 12px; color: #a7ffd9; border: 1px solid rgba(167, 255, 217, .23); border-radius: 7px; background: rgba(167, 255, 217, .06); cursor: pointer; font: inherit; font-size: 10px; }
 .resetFilters:hover { background: rgba(167, 255, 217, .12); }
 .toolbar { display: flex; align-items: center; justify-content: flex-end; gap: 15px; margin-bottom: 24px; }
 .resultCount { flex: 0 0 auto; color: #728ba8; font-size: 9px; letter-spacing: .09em; text-transform: uppercase; }
 .grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
+.skeletonGrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
+.skeletonCard { min-width: 0; padding: 6px 6px 14px; overflow: hidden; border: 1px solid rgba(141, 220, 255, .12); border-radius: 13px; background: rgba(10, 34, 51, .8); }
+.skeletonPoster, .skeletonLine, .skeletonLineShort { position: relative; overflow: hidden; border-radius: 7px; background: linear-gradient(115deg, rgba(20, 54, 75, .75) 25%, rgba(40, 81, 105, .55) 45%, rgba(20, 54, 75, .75) 65%); background-size: 220% 100%; animation: skeletonShimmer 1.5s ease-in-out infinite; }
+.skeletonPoster { aspect-ratio: .735; }
+.skeletonLine { width: 76%; height: 9px; margin: 12px 3px 0; }
+.skeletonLineShort { width: 48%; height: 7px; margin: 8px 3px 0; }
 .card { min-width: 0; padding: 6px 6px 10px; overflow: hidden; border: 1px solid rgba(167, 255, 217, .24); border-radius: 13px; background: #028ccf; box-shadow: 0 8px 24px rgba(0, 30, 54, .22); transition: transform .25s, box-shadow .25s, border-color .25s; }
 .card:hover { transform: translateY(-3px); border-color: rgba(167, 255, 217, .58); box-shadow: 0 14px 32px rgba(0, 27, 51, .34), 0 0 20px rgba(2, 140, 207, .2); }
 .poster { position: relative; isolation: isolate; display: flex; width: 100%; aspect-ratio: .735; flex-direction: column; align-items: flex-start; justify-content: flex-end; padding: 16px 14px; overflow: hidden; color: white; text-align: left; text-decoration: none; border: 1px solid rgba(191, 230, 255, .14); border-radius: 9px; background: radial-gradient(circle at 50% 26%, rgba(196, 233, 255, .48), transparent 37%), linear-gradient(145deg, #1e5c7d, #0d1d35); cursor: pointer; transition: box-shadow .28s, border-color .28s, transform .28s; }
+.posterImage { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 24%; background: linear-gradient(145deg, #1e5c7d, #0d1d35); }
 .poster:hover, .poster:focus-visible { z-index: 2; transform: translateY(-5px); border-color: rgba(164, 226, 255, .52); box-shadow: 0 14px 30px rgba(0, 0, 0, .32), 0 0 24px rgba(87, 177, 235, .15); }
 .poster::before, .poster::after { position: absolute; z-index: -1; inset: 0; content: ''; pointer-events: none; }
 .poster::before { background: linear-gradient(180deg, rgba(7, 19, 37, .02) 23%, rgba(7, 19, 37, .2) 47%, rgba(5, 15, 29, .91) 100%); }
@@ -93,9 +108,11 @@
 .footer span span { margin-left: 4px; color: #a7ffd9; }
 
 @keyframes spin { to { transform: rotate(360deg); } }
+@keyframes skeletonShimmer { to { background-position: -220% 0; } }
 
 @media (max-width: 900px) {
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 16px; }
+  .skeletonGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 16px; }
   .poster { aspect-ratio: .82; }
   .posterGlyph { font-size: clamp(40px, 6vw, 66px); }
   .posterTitle { font-size: 16px; }
@@ -119,6 +136,7 @@
   .advancedFilters { gap: 9px; padding: 11px; }
   .selectFilter { min-width: calc(50% - 5px); flex: 1 1 calc(50% - 5px); }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 21px 12px; }
+  .skeletonGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 21px 12px; }
   .poster { aspect-ratio: .75; padding: 13px 11px; }
   .posterGlyph { font-size: 45px; }
   .posterTitle { font-size: 14px; }

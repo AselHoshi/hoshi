@@ -25,6 +25,14 @@ function timeValue(value) {
   return parts.length === 1 ? parts[0] : parts.reduce((seconds, part) => seconds * 60 + part, 0)
 }
 
+function clockLabel(value) {
+  if (!Number.isFinite(value) || value < 0) return '0:00'
+  const seconds = Math.floor(value)
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
+}
+
+const DEFAULT_OPENING_SKIP_SECONDS = 90
+
 function seasonBase(value) {
   return textValue(value).toLowerCase()
     .replace(/\b\d+(?:st|nd|rd|th)?\s+season\b|\bseason\s+\d+\b|\bсезон\s*\d+\b/gi, ' ')
@@ -44,23 +52,36 @@ function seasonLabel(release) {
 }
 
 function imageFor(release) {
-  const poster = release?.poster || {}
-  const candidate = poster.optimized?.preview || poster.optimized?.thumbnail || poster.optimized?.src || poster.preview || poster.thumbnail || poster.src || poster.url
-  const image = typeof candidate === 'string' ? candidate : candidate?.url || candidate?.src
-  return image ? (image.startsWith('http') ? image : `https://anilibria.top${image.startsWith('/') ? '' : '/'}${image}`) : ''
+  const sources = [release?.poster, release?.preview, release].filter(Boolean)
+  for (const poster of sources) {
+    const candidate = poster.optimized?.preview || poster.optimized?.thumbnail || poster.optimized?.src || poster.preview || poster.thumbnail?.url || poster.thumbnail || poster.src || poster.url
+    const image = typeof candidate === 'string' ? candidate : candidate?.url || candidate?.src
+    if (image) return image.startsWith('//') ? `https:${image}` : image.startsWith('http') ? image : `https://anilibria.top${image.startsWith('/') ? '' : '/'}${image}`
+  }
+  return ''
 }
 
 function HlsVideo({ src, poster, title, opening, ending, quality, onQualityChange, options, onSourceError, onEnded, toolbar }) {
   const videoRef = useRef(null)
   const videoFrameRef = useRef(null)
   const hlsRef = useRef(null)
+  const sourcePlaybackRef = useRef({ time: 0, wasPlaying: true })
   const recoveryRef = useRef({ network: false, media: false })
   const handledRef = useRef(false)
+  const controlsTimerRef = useRef(null)
+  const skipTimerRef = useRef(null)
   const [attempt, setAttempt] = useState(0)
   const [error, setError] = useState('')
   const [currentTime, setCurrentTime] = useState(0)
+  const [duration, setDuration] = useState(0)
+  const [paused, setPaused] = useState(true)
+  const [muted, setMuted] = useState(false)
+  const [volume, setVolume] = useState(1)
   const [videoReady, setVideoReady] = useState(false)
   const [pseudoFullscreen, setPseudoFullscreen] = useState(false)
+  const [fullscreenActive, setFullscreenActive] = useState(false)
+  const [controlsVisible, setControlsVisible] = useState(true)
+  const [skipPending, setSkipPending] = useState(false)
   useEffect(() => {
     const video = videoRef.current
     if (!video || !src) return undefined
@@ -74,14 +95,23 @@ function HlsVideo({ src, poster, title, opening, ending, quality, onQualityChang
       setError('Поток не запустился в этом качестве.')
       onSourceError?.()
     }
+    const restorePlayback = () => {
+      const { time, wasPlaying } = sourcePlaybackRef.current
+      if (Number.isFinite(time) && time > 0 && time < video.duration) video.currentTime = time
+      sourcePlaybackRef.current = { time: 0, wasPlaying: true }
+      if (wasPlaying) video.play().catch(() => {})
+    }
     video.crossOrigin = 'anonymous'
-    if (video.canPlayType('application/vnd.apple.mpegurl')) video.src = src
+    if (video.canPlayType('application/vnd.apple.mpegurl')) {
+      video.addEventListener('loadedmetadata', restorePlayback, { once: true })
+      video.src = src
+    }
     else if (Hls.isSupported()) {
       const hls = new Hls({ enableWorker: true, lowLatencyMode: false, xhrSetup: (xhr) => { xhr.withCredentials = false } })
       hlsRef.current = hls
       hls.loadSource(src)
       hls.attachMedia(video)
-      hls.on(Hls.Events.MANIFEST_PARSED, () => video.play().catch(() => {}))
+      hls.on(Hls.Events.MANIFEST_PARSED, restorePlayback)
       hls.on(Hls.Events.ERROR, (_event, data) => {
         if (!data.fatal) return
         if (data.type === Hls.ErrorTypes.NETWORK_ERROR && !recoveryRef.current.network) {
@@ -100,17 +130,73 @@ function HlsVideo({ src, poster, title, opening, ending, quality, onQualityChang
       handleFatal()
     }
     video.addEventListener('error', handleFatal)
-    return () => { video.removeEventListener('error', handleFatal); hlsRef.current?.destroy(); hlsRef.current = null; video.pause(); video.removeAttribute('src'); video.load() }
+    return () => {
+      window.clearTimeout(skipTimerRef.current)
+      sourcePlaybackRef.current = { time: video.currentTime || 0, wasPlaying: !video.paused }
+      video.removeEventListener('loadedmetadata', restorePlayback)
+      video.removeEventListener('error', handleFatal)
+      hlsRef.current?.destroy()
+      hlsRef.current = null
+      video.pause()
+      video.removeAttribute('src')
+      video.load()
+    }
   }, [src, attempt, onSourceError])
+  const revealControls = useCallback(() => {
+    window.clearTimeout(controlsTimerRef.current)
+    setControlsVisible(true)
+    controlsTimerRef.current = window.setTimeout(() => {
+      setControlsVisible(false)
+    }, 3200)
+  }, [])
+  useEffect(() => {
+    revealControls()
+    return () => window.clearTimeout(controlsTimerRef.current)
+  }, [revealControls])
   const skip = (targetTime) => {
     const video = videoRef.current
     if (Number.isFinite(targetTime) && targetTime > 0 && video) {
+      window.clearTimeout(skipTimerRef.current)
+      setSkipPending(true)
       video.currentTime = targetTime
-      setCurrentTime(targetTime)
-      video.play().catch(() => {})
+      video.play().catch(() => {
+        window.clearTimeout(skipTimerRef.current)
+        setSkipPending(false)
+      })
+      // Keep the action visible while HLS fetches and decodes the target segment.
+      skipTimerRef.current = window.setTimeout(() => setSkipPending(false), 15000)
     }
   }
+  const togglePlayback = () => {
+    const video = videoRef.current
+    if (!video) return
+    if (video.paused) video.play().catch(() => {})
+    else video.pause()
+  }
+  const changeTime = (event) => {
+    const nextTime = Number(event.currentTarget.value)
+    if (Number.isFinite(nextTime) && videoRef.current) {
+      videoRef.current.currentTime = nextTime
+      setCurrentTime(nextTime)
+    }
+  }
+  const toggleMute = () => {
+    const video = videoRef.current
+    if (!video) return
+    video.muted = !video.muted
+    setMuted(video.muted)
+  }
+  const changeVolume = (event) => {
+    const nextVolume = Number(event.currentTarget.value)
+    const video = videoRef.current
+    if (!video || !Number.isFinite(nextVolume)) return
+    video.volume = nextVolume
+    video.muted = nextVolume === 0
+    setVolume(nextVolume)
+    setMuted(video.muted)
+  }
   const toggleFullscreen = () => {
+    revealControls()
     const frame = videoFrameRef.current
     const video = videoRef.current
     if (document.fullscreenElement) {
@@ -132,33 +218,47 @@ function HlsVideo({ src, poster, title, opening, ending, quality, onQualityChang
     const exitPseudoFullscreen = (event) => {
       if (event.key === 'Escape') setPseudoFullscreen(false)
     }
-    const clearPseudoFullscreen = () => setPseudoFullscreen(false)
+    const syncFullscreen = () => {
+      setFullscreenActive(document.fullscreenElement === videoFrameRef.current)
+      if (document.fullscreenElement) setPseudoFullscreen(false)
+    }
     document.addEventListener('keydown', exitPseudoFullscreen)
-    document.addEventListener('fullscreenchange', clearPseudoFullscreen)
+    document.addEventListener('fullscreenchange', syncFullscreen)
+    syncFullscreen()
     return () => {
       document.removeEventListener('keydown', exitPseudoFullscreen)
-      document.removeEventListener('fullscreenchange', clearPseudoFullscreen)
+      document.removeEventListener('fullscreenchange', syncFullscreen)
     }
   }, [])
-  const openingStart = timeValue(opening?.start ?? opening?.from ?? opening?.start_time)
   const openingStop = timeValue(opening?.stop ?? opening?.end ?? opening?.stop_time ?? opening?.end_time)
   const hasOpeningTiming = Number.isFinite(openingStop) && openingStop > 0
-  const openingStartAt = Number.isFinite(openingStart) ? openingStart : 0
-  const openingEndAt = hasOpeningTiming ? openingStop : 90
+  const openingEndAt = hasOpeningTiming ? openingStop : DEFAULT_OPENING_SKIP_SECONDS
   const endingStart = timeValue(ending?.start ?? ending?.from ?? ending?.start_time)
   const endingStop = timeValue(ending?.stop ?? ending?.end ?? ending?.stop_time ?? ending?.end_time)
-  const inOpening = currentTime >= openingStartAt && currentTime < openingEndAt
+  const inOpening = currentTime < openingEndAt
   const inEnding = Number.isFinite(endingStop) && endingStop > 0 && currentTime >= (Number.isFinite(endingStart) ? endingStart : 0) && currentTime < endingStop
   const skipTarget = inOpening ? openingEndAt : inEnding ? endingStop : null
   const skipLabel = inOpening ? 'Пропустить опенинг' : 'Пропустить эндинг'
+  const isFullscreen = fullscreenActive || pseudoFullscreen
   return <div className={styles.player}>
-    <div className={`${styles.videoFrame} ${pseudoFullscreen ? styles.pseudoFullscreen : ''}`} ref={videoFrameRef}>
-      <video ref={videoRef} controls playsInline preload="metadata" poster={poster || undefined} aria-label={title} onDoubleClick={toggleFullscreen} onCanPlay={() => setVideoReady(true)} onPlaying={() => setVideoReady(true)} onTimeUpdate={(event) => setCurrentTime(event.currentTarget.currentTime)} onSeeking={(event) => setCurrentTime(event.currentTarget.currentTime)} onEnded={onEnded} />
+    <div className={`${styles.videoFrame} ${pseudoFullscreen ? styles.pseudoFullscreen : ''} ${isFullscreen ? styles.fullscreenActive : ''} ${controlsVisible ? '' : styles.controlsHidden}`} ref={videoFrameRef} onPointerMove={revealControls} onPointerDown={revealControls} onTouchStart={revealControls} onKeyDown={revealControls} onFocusCapture={revealControls}>
+      <video ref={videoRef} playsInline preload="metadata" poster={poster || undefined} aria-label={title} onClick={revealControls} onDoubleClick={toggleFullscreen} onCanPlay={(event) => { setVideoReady(true); setDuration(event.currentTarget.duration || 0) }} onPlaying={() => { window.clearTimeout(skipTimerRef.current); setSkipPending(false); setVideoReady(true); setPaused(false) }} onPause={() => setPaused(true)} onDurationChange={(event) => setDuration(event.currentTarget.duration || 0)} onTimeUpdate={(event) => setCurrentTime(event.currentTarget.currentTime)} onSeeking={(event) => setCurrentTime(event.currentTarget.currentTime)} onVolumeChange={(event) => { setVolume(event.currentTarget.volume); setMuted(event.currentTarget.muted) }} onEnded={() => { setPaused(true); onEnded?.() }} />
       {!videoReady && !error && <div className={styles.playerSplash} aria-label="Hoshi загружает серию"><span>✦</span><strong>hoshi.</strong><small>ПРИЯТНОГО ПРОСМОТРА</small></div>}
       {toolbar && <div className={styles.videoOverlayControls}>{toolbar}
         {options.length > 1 && <label className={styles.qualityControl}>Качество<select aria-label="Качество" value={quality} onChange={(event) => onQualityChange(event.target.value)}>{options.map((option) => <option key={option.value} value={option.value}>{option.value}p</option>)}</select></label>}
-        {skipTarget !== null && <button type="button" className={styles.skipButton} onClick={() => skip(skipTarget)}>{skipLabel}</button>}
       </div>}
+      {(skipTarget !== null || skipPending) && <button type="button" className={styles.skipOverlay} disabled={skipPending} aria-busy={skipPending} aria-label={skipPending ? 'Загружаю сцену после опенинга' : skipLabel} onClick={() => { revealControls(); if (skipTarget !== null) skip(skipTarget) }}>{skipPending ? 'Загружаю сцену…' : skipLabel}</button>}
+      <div className={styles.customControls} aria-label="Управление видео">
+        <button type="button" className={styles.playToggle} aria-label={paused ? 'Воспроизвести' : 'Пауза'} onClick={togglePlayback}>{paused ? '▶' : 'Ⅱ'}</button>
+        <span className={styles.timeLabel}>{clockLabel(currentTime)}</span>
+        <input className={styles.seekSlider} type="range" min="0" max={Math.max(duration, 0.1)} step="0.1" value={Math.min(currentTime, duration || 0)} aria-label="Перемотка видео" onChange={changeTime} style={{ '--seek-progress': duration > 0 ? `${(currentTime / duration) * 100}%` : '0%' }} />
+        <span className={styles.timeLabel}>{clockLabel(duration)}</span>
+        <button type="button" className={styles.muteToggle} aria-label={muted || volume === 0 ? 'Включить звук' : 'Выключить звук'} onClick={toggleMute}>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" />{muted || volume === 0 ? <path d="m16 9 5 6m0-6-5 6" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="2" /> : <path d="M15 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="2" />}</svg>
+        </button>
+        <input className={styles.volumeSlider} type="range" min="0" max="1" step="0.02" value={muted ? 0 : volume} aria-label="Громкость" onChange={changeVolume} />
+        <button type="button" className={styles.fullscreenToggle} aria-label={isFullscreen ? 'Выйти из полноэкранного режима' : 'На весь экран'} title={isFullscreen ? 'Выйти из полноэкранного режима' : 'На весь экран'} onClick={toggleFullscreen}>{isFullscreen ? '⤢' : '⛶'}</button>
+      </div>
       <span className={styles.videoTitle}>{title}</span>
     </div>
     {error && <div className={styles.playerError} role="status"><span>{error}</span><button type="button" onClick={() => { setError(''); setAttempt((current) => current + 1) }}>Попробовать снова</button></div>}
@@ -235,7 +335,7 @@ export default function WatchPage() {
   }, [options, activeQuality])
   const release = state.release
   const title = releaseTitle(release)
-  const poster = imageFor(release)
+  const poster = imageFor(release) || imageFor(state.episodes[0]?.preview)
   const episodeTitle = activeEpisode?.name || `Серия ${activeEpisode?.ordinal || 1}`
   const episodeCount = state.episodes.length
   const episodeCountLabel = episodeCount % 10 === 1 && episodeCount % 100 !== 11 ? 'серия' : episodeCount % 10 >= 2 && episodeCount % 10 <= 4 && (episodeCount % 100 < 12 || episodeCount % 100 > 14) ? 'серии' : 'серий'
@@ -336,7 +436,7 @@ export default function WatchPage() {
       </div>
       <section className={styles.watchSection} id="watch">
         <div className={styles.watchHeader}><div><p className={styles.eyebrow}>ПРИЯТНОГО ПРОСМОТРА</p><h2>{title}<span>.</span></h2></div><button className={styles.trailerButton} type="button" disabled={!release.trailer}>Трейлер</button></div>
-        {activeEpisode && stream && !playbackError ? <HlsVideo key={`${activeEpisode.id}-${activeQuality}`} src={stream} poster={activeEpisode.preview?.optimized?.thumbnail || activeEpisode.preview?.thumbnail || ''} title={episodeTitle} opening={activeEpisode.opening} ending={activeEpisode.ending} quality={activeQuality} onQualityChange={(value) => { setPlaybackError(false); setQuality(value) }} options={options} onSourceError={handleSourceError} onEnded={() => { if (nextEpisode) selectEpisode(nextEpisode) }} toolbar={watchToolbar} />
+        {activeEpisode && stream && !playbackError ? <HlsVideo key={activeEpisode.id} src={stream} poster={imageFor(activeEpisode.preview)} title={episodeTitle} opening={activeEpisode.opening} ending={activeEpisode.ending} quality={activeQuality} onQualityChange={(value) => { setPlaybackError(false); setQuality(value) }} options={options} onSourceError={handleSourceError} onEnded={() => { if (nextEpisode) selectEpisode(nextEpisode) }} toolbar={watchToolbar} />
           : activeEpisode ? <><div className={styles.watchToolbar}>{watchToolbar}</div><div className={styles.noStream}><span>✧</span><strong>{playbackError ? 'Не удалось запустить поток' : 'Поток этой серии пока недоступен'}</strong><p>Выбери другую серию или повтори попытку позже.</p>{playbackError && <button type="button" onClick={() => { setPlaybackError(false); setQuality('720') }}>Повторить</button>}</div></>
             : <div className={styles.noStream}><span>✧</span><strong>Серии пока не опубликованы</strong><p>Вернись позже, когда AniLiberty добавит выпуск.</p></div>}
       </section>
@@ -346,7 +446,7 @@ export default function WatchPage() {
       </section>
       <section className={styles.relatedSection}>
         <div className={styles.sectionHead}><div><p className={styles.eyebrow}>ЕЩЁ ОДНА ИСТОРИЯ</p><h2><span>Смотрите</span> также</h2></div><Link to="/catalog">Весь каталог ↗</Link></div>
-        <div className={styles.relatedGrid}>{related.slice(0, 6).map((item) => <Link className={styles.relatedCard} key={item.id || item.alias} to={getAnimeDetailsPath(item)} state={{ release: item }}><span className={styles.relatedPoster}>{imageFor(item) ? <img src={imageFor(item)} alt={`Постер ${releaseTitle(item)}`} /> : <span>✦</span>}</span><strong>{releaseTitle(item)}</strong><small>{textValue(item.year)} · {textValue(item.type) || 'Аниме'}</small></Link>)}</div>
+        <div className={styles.relatedGrid}>{related.map((item) => <Link className={styles.relatedCard} key={item.id || item.alias} to={getAnimeDetailsPath(item)} state={{ release: item }}><span className={styles.relatedPoster}>{imageFor(item) ? <img src={imageFor(item)} alt={`Постер ${releaseTitle(item)}`} /> : <span>✦</span>}</span><strong>{releaseTitle(item)}</strong><small>{textValue(item.year)} · {textValue(item.type) || 'Аниме'}</small></Link>)}</div>
       </section>
       <section className={styles.communitySection}>
         <div className={styles.sectionHead}><div><p className={styles.eyebrow}>МНЕНИЯ ЗРИТЕЛЕЙ</p><h2><span>Рецензии</span> и отзывы</h2></div><button type="button" className={styles.communityButton} onClick={user ? () => openAuth() : openAuth}>✎ Написать отзыв</button></div>
