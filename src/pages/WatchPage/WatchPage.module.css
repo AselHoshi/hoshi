@@ -211,7 +211,6 @@
 .seekSlider { flex: 1 1 auto; min-width: 40px; background: transparent; }
 .volumeSlider { flex: 0 0 72px; width: 72px; }
 .fullscreenToggle { font-size: 23px; }
-.videoOverlayControls .episodeSelect { display: inline-flex; }
 .videoOverlayControls .qualityControl { display: inline-flex; align-items: center; gap: 5px; color: #b9cede; font-size: 9px; white-space: nowrap; }
 .videoOverlayControls select, .videoOverlayControls button { min-height: 32px; padding: 0 10px; color: #e4f5ff; border: 1px solid rgba(162, 216, 247, .22); border-radius: 5px; background: rgba(12, 38, 57, .92); font: 600 11px 'DM Sans', sans-serif; }
 .videoOverlayControls select { min-width: 112px; cursor: pointer; }

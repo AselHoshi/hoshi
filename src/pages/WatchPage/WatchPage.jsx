@@ -377,7 +377,6 @@ export default function WatchPage() {
   const watchToolbar = <>
     {seasons.length > 1 && <label className={styles.seasonSelect}><span className={styles.srOnly}>Выбрать сезон</span><select aria-label="Выбрать сезон" value={currentSeasonId} onChange={(event) => { const selected = seasons.find((season) => String(season.id) === event.target.value); if (selected) navigate(`/watch/${encodeURIComponent(selected.id)}`, { state: { release: selected } }) }}>{seasons.map((season) => <option key={season.id} value={season.id}>{seasonLabel(season) || 'Сезон 1'}</option>)}</select></label>}
     {seasons.length <= 1 && seasonLabel(release) && <span className={styles.seasonBadge}>{seasonLabel(release)}</span>}
-    <label className={styles.episodeSelect}><span className={styles.srOnly}>Выбрать серию</span><select aria-label="Выбрать серию" value={activeEpisode?.id || ''} onChange={(event) => selectEpisode(state.episodes.find((episode) => String(episode.id) === event.target.value))}>{state.episodes.map((episode) => <option key={episode.id} value={episode.id}>{episode.ordinal} серия</option>)}</select></label>
     <button type="button" onClick={() => nextEpisode && selectEpisode(nextEpisode)} disabled={!nextEpisode}>Дальше <span>›</span></button>
     <span className={styles.dubBadge}>Озвучка · {dubbing}</span>
     {activeEpisode && ageRating && <span className={styles.ageInline}>{ageRating}</span>}
